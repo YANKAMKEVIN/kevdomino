@@ -4,6 +4,7 @@ import dev.kevin.kevdomino.domain.model.End
 import dev.kevin.kevdomino.domain.model.Line
 import dev.kevin.kevdomino.domain.model.MatchConfig
 import dev.kevin.kevdomino.domain.model.MatchState
+import dev.kevin.kevdomino.domain.model.Placed
 import dev.kevin.kevdomino.domain.model.RoundState
 import dev.kevin.kevdomino.domain.model.Tile
 import dev.kevin.kit.random.Mulberry32
@@ -75,14 +76,25 @@ object Deal {
             }
         }
         if (rig != null) {
-            var line = Line()
-            rig.line.forEach { line = line.add(it, End.RIGHT, -1) }
-            return RoundState(config, round, hands, deck.toList(), line, rig.starter)
+            return RoundState(config, round, hands, deck.toList(), chain(rig.line), rig.starter)
         }
         if (starter != null) return RoundState(config, round, hands, deck.toList(), Line(), starter)
         val opener = opener(hands)
         val first = hands.indexOfFirst { opener in it }
         return RoundState(config, round, hands, deck.toList(), Line(), first, opener = opener)
+    }
+
+    /**
+     * La chaîne déjà posée d'une manche arrangée, de gauche à droite : le premier domino est tourné
+     * pour toucher le deuxième, chacun des suivants s'ajoute à droite.
+     */
+    fun chain(tiles: List<Tile>): Line {
+        val first = tiles.firstOrNull() ?: return Line()
+        val second = tiles.getOrNull(1)
+        val flip = second != null && !first.isDouble && second.has(first.low) && !second.has(first.high)
+        var line = Line(listOf(Placed(first, if (flip) first.high else first.low, if (flip) first.low else first.high, -1)))
+        tiles.drop(1).forEach { line = line.add(it, End.RIGHT, -1) }
+        return line
     }
 
     /** Le domino qui ouvre la première manche : le plus gros double distribué, sinon le plus lourd. */

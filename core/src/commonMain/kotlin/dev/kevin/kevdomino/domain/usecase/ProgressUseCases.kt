@@ -112,12 +112,12 @@ class SaveSetupUseCase(
     }
 }
 
-/** Choisit le dos des cartes, parmi ceux ouverts par les coffres. */
-class ChooseBackUseCase(
+/** Choisit la nappe de la table, parmi celles ouvertes par les coffres. */
+class ChooseClothUseCase(
     private val repository: ProgressRepository,
 ) {
-    operator fun invoke(back: Int): Boolean =
-        repository.update { p -> if (back in 0 until FreeTable.backsOpen(p.won)) p.copy(back = back) else p }
+    operator fun invoke(cloth: Int): Boolean =
+        repository.update { p -> if (cloth in 0 until FreeTable.clothsOpen(p.won)) p.copy(cloth = cloth) else p }
 }
 
 class UpdateSettingsUseCase(
