@@ -14,8 +14,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevdomino.domain.model.Dest
-import dev.kevin.kevdomino.ui.theme.colors
+import dev.kevin.kevdomino.ui.theme.QuartierColors
 import kotlin.random.Random
 
 private class Piece(
@@ -28,7 +27,7 @@ private class Piece(
     val color: Color,
 )
 
-/** Pluie de confettis aux couleurs des destinations : deux secondes, puis plus rien n'est dessiné. */
+/** Pluie de confettis aux couleurs du quartier : deux secondes, puis plus rien n'est dessiné. */
 @Composable
 fun Confetti(modifier: Modifier = Modifier) {
     val pieces =
@@ -42,7 +41,7 @@ fun Confetti(modifier: Modifier = Modifier) {
                     sway = random.nextFloat() * 2f - 1f,
                     spin = random.nextFloat() * MAX_SPIN,
                     size = MIN_SIZE + random.nextFloat() * (1f - MIN_SIZE),
-                    color = Dest.entries[it % Dest.entries.size].colors.main,
+                    color = CONFETTI[it % CONFETTI.size],
                 )
             }
         }
@@ -89,3 +88,7 @@ private const val MIN_SIZE = 0.5f
 private const val PIECE_WIDTH = 0.035f
 private const val FALL = 0.75f
 private const val SWAY = 1.5f
+
+/** Les couleurs des confettis : les deux équipes, le soleil, l'ivoire et le bleu-vert. */
+private val CONFETTI =
+    listOf(QuartierColors.Us, QuartierColors.Them, QuartierColors.Sun, QuartierColors.TileFace, QuartierColors.ActionLight)

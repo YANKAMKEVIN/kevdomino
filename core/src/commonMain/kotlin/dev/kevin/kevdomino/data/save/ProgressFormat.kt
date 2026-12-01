@@ -1,8 +1,14 @@
 package dev.kevin.kevdomino.data.save
 
+import dev.kevin.kevdomino.domain.campaign.FreeTable
 import dev.kevin.kevdomino.domain.model.DailyProgress
+import dev.kevin.kevdomino.domain.model.Format
 import dev.kevin.kevdomino.domain.model.GameSettings
+import dev.kevin.kevdomino.domain.model.Opponent
 import dev.kevin.kevdomino.domain.model.Progress
+import dev.kevin.kevdomino.domain.model.SavedTable
+import dev.kevin.kevdomino.domain.model.TableSetup
+import dev.kevin.kevdomino.domain.session.ActionCodec
 import dev.kevin.kevdomino.domain.session.SavedRun
 import dev.kevin.kit.save.Lenient
 import dev.kevin.kit.save.SaveFormat
@@ -24,10 +30,12 @@ object ProgressFormat : SaveFormat<Progress> {
     override val migrations: Map<Int, (JsonObject) -> JsonObject> = emptyMap()
 
     private const val MAX_LEVEL = 100_000L
-    private const val MAX_MOVES = 60
-    private const val MAX_COUNT = 9_999L
+    private const val MAX_ACTIONS = 2_000
+    private const val MAX_COUNT = 999_999L
     private const val MAX_DAY = 1_000_000L
+    private const val MAX_SEED = 1_000_000_000_000L
     private const val MAX_WRITES = 1_000_000_000_000L
+    private const val MAX_TARGET = 100L
 
     override fun default(): Progress = Progress()
 
@@ -43,7 +51,7 @@ object ProgressFormat : SaveFormat<Progress> {
         val daily = raw["daily"] as? JsonObject
         return Progress(
             level = level,
-            // Les étoiles manquantes (sauvegarde tronquée) valent une étoile : le niveau reste gagné.
+            // Les étoiles manquantes (sauvegarde tronquée) valent une étoile : le défi reste gagné.
             stars = stars + List(level - 1 - stars.size) { 1 },
             run = run(raw["run"]),
             daily =
@@ -54,6 +62,12 @@ object ProgressFormat : SaveFormat<Progress> {
                     streak = Lenient.int(daily?.get("streak"), 0, MAX_COUNT, 0).toInt(),
                     bestStreak = Lenient.int(daily?.get("bestStreak"), 0, MAX_COUNT, 0).toInt(),
                 ),
+            table = table(raw["table"]),
+            solo = setup(raw["solo"], defaults.solo),
+            duo = setup(raw["duo"], defaults.duo),
+            cloth = Lenient.int(raw["cloth"], 0, FreeTable.CLOTHS - 1L, 0).toInt(),
+            tableWins = Lenient.int(raw["tableWins"], 0, MAX_COUNT, 0).toInt(),
+            tablePlayed = Lenient.int(raw["tablePlayed"], 0, MAX_COUNT, 0).toInt(),
             settings =
                 GameSettings(
                     music = Lenient.num(settings?.get("music"), 0.0, 1.0, defaults.settings.music),
@@ -61,18 +75,51 @@ object ProgressFormat : SaveFormat<Progress> {
                     haptics = Lenient.bool(settings?.get("haptics"), defaults.settings.haptics),
                 ),
             writes = Lenient.int(raw["writes"], 0, MAX_WRITES, 0),
-        )
+        ).let { p ->
+            p.copy(tableWins = p.tableWins.coerceAtMost(p.tablePlayed), cloth = p.cloth.coerceAtMost(FreeTable.clothsOpen(p.won) - 1))
+        }
     }
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_MOVES } }
-        if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
-        return SavedRun(
-            moves = moves,
-            undos = Lenient.int(o["undos"], 0, MAX_COUNT, 0).toInt(),
-            hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
+        val actions =
+            (o["actions"] as? JsonArray)?.mapNotNull { a ->
+                Lenient.integer(a)?.toInt()?.takeIf { ActionCodec.isValid(it) }
+            }
+        val hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt()
+        if (actions == null || actions.size > MAX_ACTIONS || (actions.isEmpty() && hints == 0)) return null
+        return SavedRun(actions, hints)
+    }
+
+    private fun setup(
+        e: JsonElement?,
+        fallback: TableSetup,
+    ): TableSetup {
+        val o = e as? JsonObject ?: return fallback
+        val opponents =
+            (o["opponents"] as? JsonArray)
+                ?.mapNotNull { Lenient.string(it)?.let { name -> Opponent.entries.firstOrNull { op -> op.name == name } } }
+                ?: fallback.opponents
+        val format = Lenient.string(o["format"])?.let { name -> Format.entries.firstOrNull { it.name == name } } ?: fallback.format
+        val partner = Lenient.string(o["partner"])?.let { name -> Opponent.entries.firstOrNull { it.name == name } } ?: fallback.partner
+        return FreeTable.normalize(
+            TableSetup(
+                format = format,
+                opponents = opponents,
+                partner = partner,
+                duo = fallback.duo,
+                target = Lenient.int(o["target"], 0, MAX_TARGET, fallback.target.toLong()).toInt(),
+            ),
         )
+    }
+
+    private fun table(e: JsonElement?): SavedTable? {
+        val o = e as? JsonObject ?: return null
+        val run = run(o["run"]) ?: return null
+        val duo = Lenient.isTrue(o["duo"])
+        val seed = Lenient.integer(o["seed"])?.takeIf { it in 0..MAX_SEED } ?: return null
+        val setup = setup(o["setup"], if (duo) TableSetup.DUO else TableSetup())
+        return SavedTable(setup, seed, run)
     }
 
     override fun encode(data: Progress): String =
@@ -91,6 +138,22 @@ object ProgressFormat : SaveFormat<Progress> {
                     put("bestStreak", data.daily.bestStreak)
                 },
             )
+            data.table?.let { t ->
+                put(
+                    "table",
+                    buildJsonObject {
+                        put("duo", t.setup.duo)
+                        put("seed", t.seed)
+                        put("setup", encodeSetup(t.setup))
+                        put("run", encodeRun(t.run))
+                    },
+                )
+            }
+            put("solo", encodeSetup(data.solo))
+            put("duo", encodeSetup(data.duo))
+            put("cloth", data.cloth)
+            put("tableWins", data.tableWins)
+            put("tablePlayed", data.tablePlayed)
             put(
                 "settings",
                 buildJsonObject {
@@ -102,10 +165,17 @@ object ProgressFormat : SaveFormat<Progress> {
             put("writes", data.writes)
         }.toString()
 
+    private fun encodeSetup(setup: TableSetup): JsonObject =
+        buildJsonObject {
+            put("opponents", buildJsonArray { setup.opponents.forEach { add(JsonPrimitive(it.name)) } })
+            put("format", setup.format.name)
+            put("partner", setup.partner.name)
+            put("target", setup.target)
+        }
+
     private fun encodeRun(run: SavedRun): JsonObject =
         buildJsonObject {
-            put("moves", buildJsonArray { run.moves.forEach { add(JsonPrimitive(it)) } })
-            put("undos", run.undos)
+            put("actions", buildJsonArray { run.actions.forEach { add(JsonPrimitive(it)) } })
             put("hints", run.hints)
         }
 }

@@ -1,13 +1,17 @@
 package dev.kevin.kevdomino
 
-import dev.kevin.kevdomino.domain.model.Bus
-import dev.kevin.kevdomino.domain.model.Dest
-import dev.kevin.kevdomino.domain.model.Dir
-import dev.kevin.kevdomino.domain.model.GameState
-import dev.kevin.kevdomino.domain.model.Level
-import dev.kevin.kevdomino.domain.model.MoveResult
+import dev.kevin.kevdomino.domain.model.Action
+import dev.kevin.kevdomino.domain.model.End
+import dev.kevin.kevdomino.domain.model.MatchConfig
+import dev.kevin.kevdomino.domain.model.MatchState
+import dev.kevin.kevdomino.domain.model.Opponent
+import dev.kevin.kevdomino.domain.model.Outcome
 import dev.kevin.kevdomino.domain.model.Progress
+import dev.kevin.kevdomino.domain.model.Rig
+import dev.kevin.kevdomino.domain.model.Seat
+import dev.kevin.kevdomino.domain.model.Tile
 import dev.kevin.kevdomino.domain.repository.ProgressRepository
+import dev.kevin.kevdomino.domain.rules.Deal
 import dev.kevin.kevdomino.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,35 +34,37 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+/** Raccourci : `t(3, 5)`. */
+fun t(
+    a: Int,
+    b: Int,
+): Tile = Tile.of(a, b)
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+/** Une première manche arrangée : mains et chaîne imposées. */
+fun rigged(
+    hands: List<List<Tile>>,
+    line: List<Tile> = emptyList(),
+    target: Int = 0,
+    starter: Int = 0,
+    seed: Long = 1,
+    bots: List<Opponent> = List(hands.size - 1) { Opponent.SEKOU },
+): MatchState {
+    val seats = listOf<Seat>(Seat.Human()) + bots.map { Seat.Bot(it) }
+    return Deal.initial(MatchConfig(seats, target, seed, Rig(hands, line, starter)))
+}
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+fun duel(
+    seed: Long,
+    target: Int = 100,
+    bot: Opponent = Opponent.SEKOU,
+) = MatchConfig(listOf(Seat.Human(), Seat.Bot(bot)), target, seed)
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+fun MatchState.done(action: Action): Outcome.Done = Rules.apply(this, action) as Outcome.Done
 
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+fun MatchState.then(action: Action): MatchState = done(action).state
+
+fun play(
+    a: Int,
+    b: Int,
+    end: End = End.LEFT,
+) = Action.Play(t(a, b), end)

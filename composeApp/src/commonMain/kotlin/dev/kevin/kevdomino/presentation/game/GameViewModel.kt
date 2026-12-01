@@ -2,6 +2,7 @@ package dev.kevin.kevdomino.presentation.game
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.kevin.kevdomino.domain.usecase.NewSeedUseCase
 import dev.kevin.kevdomino.game.GameController
 import dev.kevin.kevdomino.game.GameDeps
 import dev.kevin.kevdomino.game.GameEvent
@@ -12,7 +13,7 @@ import dev.kevin.kevdomino.presentation.GameClock
 import dev.kevin.kevdomino.presentation.feedback.GameFeedback
 import dev.kevin.kevdomino.presentation.navigation.AppNavigator
 import dev.kevin.kevdomino.presentation.navigation.Route
-import dev.kevin.kevdomino.scene.BoardScene
+import dev.kevin.kevdomino.scene.TableScene
 import kotlinx.coroutines.flow.StateFlow
 
 /** Une partie à l'écran : le déroulé vit dans [GameController] (Kotlin pur), ici la navigation. */
@@ -22,12 +23,19 @@ class GameViewModel(
     private val navigator: AppNavigator,
     private val feedback: GameFeedback,
     private val clock: GameClock,
+    private val newSeed: NewSeedUseCase,
 ) : ViewModel() {
     private val controller = GameController(mode, deps, viewModelScope)
 
     val state: StateFlow<GameUiState> = controller.state
 
-    val scene: BoardScene get() = controller.scene
+    val scene: TableScene get() = controller.scene
+
+    /** Nappe choisie dans le carnet. */
+    val cloth: Int =
+        deps.store
+            .observeProgress()
+            .value.cloth
 
     fun now(): Long = clock.now()
 
@@ -39,7 +47,7 @@ class GameViewModel(
         }
     }
 
-    /** Retour système : ouvre la pause, ou la referme. */
+    /** Retour système : ouvre la pause, ou la referme ; ailleurs, retour à l'accueil. */
     fun onBack() {
         when (state.value.overlay) {
             Overlay.None -> controller.onEvent(GameEvent.PauseClicked)
@@ -52,12 +60,16 @@ class GameViewModel(
 
     fun chestShown() = feedback.chest()
 
+    /** Après une victoire : défi suivant, nouvelle partie libre (même table), ou accueil après le défi du jour. */
     private fun next() {
-        val mode = controller.mode
-        if (mode is GameMode.Route && state.value.overlay is Overlay.Won) {
-            navigator.replace(Route.Game(GameMode.Route(mode.number + 1)))
-        } else {
+        if (state.value.overlay !is Overlay.Won) {
             navigator.home()
+            return
+        }
+        when (val mode = controller.mode) {
+            is GameMode.Challenge -> navigator.replace(Route.Game(GameMode.Challenge(mode.number + 1)))
+            is GameMode.Table -> navigator.replace(Route.Game(GameMode.Table(mode.setup, newSeed())))
+            is GameMode.Daily -> navigator.home()
         }
     }
 }

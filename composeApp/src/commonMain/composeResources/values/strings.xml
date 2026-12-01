@@ -1,113 +1,204 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Dominos\ndu quartier</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_resume">Reprendre le défi %1$d</string>
+    <string name="home_daily_locked">Défi du jour après %1$d défis</string>
+    <string name="home_daily_done">Défi du jour gagné</string>
+    <string name="upcoming">Bientôt : %1$s (défi %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre dans %1$d défi</item>
+        <item quantity="other">Coffre dans %1$d défis</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">La cour</string>
+    <string name="stage_1">Sous le manguier</string>
+    <string name="stage_2">Le grin du soir</string>
+    <string name="stage_3">La vraie partie</string>
+    <string name="stage_4">La table à quatre</string>
+    <string name="stage_5">Le grand tournoi</string>
 
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_boude">bouder</string>
+    <string name="feature_boude_text">Quand rien ne va, on boude, et la partie peut se fermer.</string>
+    <string name="feature_points">les points</string>
+    <string name="feature_points_text">Faire domino rapporte les points de l’autre : parties en 50.</string>
+    <string name="feature_hundred">la partie en 100</string>
+    <string name="feature_hundred_text">La vraie partie : le premier à 100 points gagne.</string>
+    <string name="feature_teams">la table à quatre</string>
+    <string name="feature_teams_text">Deux contre deux : ton partenaire est assis en face.</string>
+    <string name="feature_tournament">le grand tournoi</string>
+    <string name="feature_tournament_text">À quatre en 100, face à Mami Adjoa qui compte tout.</string>
 
-    <!-- Partie -->
-    <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <!-- Barre de partie -->
+    <string name="game_challenge">Défi %1$d</string>
+    <string name="game_daily">Défi du jour</string>
+    <string name="game_free">Partie libre</string>
+    <string name="game_duo">À deux</string>
+    <string name="game_hard">Défi corsé</string>
+    <string name="game_beyond">Au-delà du tournoi</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
-    </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
-    <string name="tool_undo">Annuler</string>
-    <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="game_single_round">En une manche</string>
+    <string name="game_score">%1$s %2$d – %3$d %4$s · en %5$d</string>
 
-    <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
-    <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <!-- Outils -->
+    <string name="tool_hint">Indice</string>
+    <string name="tool_pass">Je boude</string>
+    <string name="tool_restart">Recommencer</string>
+
+    <!-- Dominos et table -->
+    <string name="tile_label">le %1$d-%2$d</string>
+    <string name="tile_double">le double %1$d</string>
+    <string name="end_left">à gauche</string>
+    <string name="end_right">à droite</string>
+    <string name="end_target">Poser %1$s, sur le %2$d</string>
+    <string name="line_empty">Table vide : le premier domino se pose au milieu</string>
+    <string name="line_label">Chaîne de %3$d dominos, bouts ouverts : %1$d et %2$d</string>
+    <string name="state_playable">va sur la chaîne</string>
+    <string name="state_waiting">ne va pas maintenant</string>
+    <string name="player_name">Joueur %1$d</string>
+    <string name="team_us">Nous</string>
+    <string name="team_them">Eux</string>
+    <string name="bubble_pass">Boudé !</string>
+    <string name="bubble_domino">Domino !</string>
+    <string name="bubble_blocked">Fermé !</string>
+
+    <!-- Voisins -->
+    <string name="opponent_sekou">Sékou</string>
+    <string name="opponent_bintou">Bintou</string>
+    <string name="opponent_ablaye">Tonton Ablaye</string>
+    <string name="opponent_adjoa">Mami Adjoa</string>
+    <string name="opponent_sekou_text">Il joue au feeling : un domino au hasard, de préférence un gros.</string>
+    <string name="opponent_bintou_text">Pressée : elle se débarrasse de ses plus gros dominos d’abord.</string>
+    <string name="opponent_ablaye_text">Il garde une main variée pour ne jamais bouder.</string>
+    <string name="opponent_adjoa_text">Elle compte les dominos sortis : elle sait qui va bouder, et quand fermer.</string>
+
+    <!-- Bandeau -->
+    <string name="status_turn">À toi : un %1$d ou un %2$d</string>
+    <string name="status_turn_same">À toi : un %1$d, d’un côté ou de l’autre</string>
+    <string name="status_open">À toi d’ouvrir : pose %1$s</string>
+    <string name="status_open_any">À toi d’ouvrir : pose le domino que tu veux</string>
+    <string name="status_choose_end">Ce domino va des deux côtés : touche le bout où le poser</string>
+    <string name="status_must_pass">Rien ne va sur le %1$d ni sur le %2$d : touche « Je boude »</string>
+    <string name="status_thinking">%1$s réfléchit…</string>
+
+    <!-- Refus -->
+    <string name="refused_no_match">Il faut le même numéro qu’un bout : %1$d ou %2$d</string>
+    <string name="refused_not_your_turn">Attends ton tour</string>
+    <string name="refused_wrong_end">Ce domino va à l’autre bout</string>
+    <string name="refused_must_open">La manche s’ouvre avec %1$s</string>
+    <string name="refused_must_play">Tu as un domino qui va : on ne boude que si rien ne va</string>
+    <string name="refused_not_in_hand">Ce domino n’est pas dans ta main</string>
+    <string name="refused_round_over">La manche est finie : on compte</string>
+    <string name="refused_game_over">La partie est finie</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_play">Même numéro contre même numéro : touche le domino qui brille.</string>
+    <string name="lesson_two_ends">La chaîne a deux bouts : touche le domino, puis le bout où il va.</string>
+    <string name="lesson_boude">Rien ne va ? Touche « Je boude » : c’est au suivant.</string>
+    <string name="lesson_points">Pose ton dernier domino : tu marques les points restés chez l’autre.</string>
+    <string name="lesson_closed">Si plus personne ne peut jouer, la partie est fermée : la main la plus légère gagne.</string>
+    <string name="lesson_partner">À quatre, ton partenaire est en face : ses points comptent avec les tiens.</string>
+    <string name="lesson_count">Compte les dominos sortis : pose celui qui fait bouder ton voisin.</string>
+
+    <!-- Indices -->
+    <string name="hint_must_pass">Aucun domino ne va sur les deux bouts : boude.</string>
+    <string name="hint_open">Ouvre la manche avec %1$s, ton plus gros double.</string>
+    <string name="hint_only">Un seul coup possible : %1$s %2$s.</string>
+    <string name="hint_last">Pose %1$s : c’est ton dernier, domino !</string>
+    <string name="hint_starve">Pose %1$s %2$s : %3$s n’a plus de %4$d, il va bouder.</string>
+    <string name="hint_close">Pose %1$s : plus personne ne pourra jouer, et ta main est la plus légère.</string>
+    <string name="hint_double">Pose %1$s %2$s : un double se case mal, place-le tant qu’il trouve sa place.</string>
+    <string name="hint_heavy">Pose %1$s %2$s : débarrasse-toi des gros points avant la fin.</string>
+    <string name="hint_keep">Pose %1$s %2$s : tu gardes des numéros variés pour la suite.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_doubles">Un double est resté dans ta main. Pose tes doubles tôt : ils se casent mal.</string>
+    <string name="tip_variety">Tu as souvent boudé. Garde des numéros variés pour pouvoir suivre.</string>
+    <string name="tip_count">La partie s’est fermée contre toi. Compte les dominos sortis avant de fermer.</string>
+    <string name="tip_heavy">Trop de points dans ta main à la fin. Pose les gros dominos d’abord.</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">La partie est gardée : tu la retrouveras telle quelle.</string>
+    <string name="pause_rules">Règles de la table</string>
+    <string name="rule_match">Pose un domino qui a le même numéro qu’un des deux bouts de la chaîne.</string>
+    <string name="rule_boude">Si rien ne va, tu boudes. Quand plus personne ne peut jouer, la partie est fermée.</string>
+    <string name="rule_points">Qui pose son dernier domino marque les points restés chez les autres. Partie fermée : la main la plus légère marque.</string>
+    <string name="rule_partner">À quatre, ton partenaire est en face : vous comptez ensemble.</string>
+    <string name="rule_single">Une seule manche : qui la gagne gagne la partie.</string>
+    <string name="rule_target">Le premier à %1$d points gagne la partie.</string>
     <string name="pause_resume">Reprendre</string>
-    <string name="pause_restart">Recommencer</string>
+    <string name="pause_restart">Recommencer la partie</string>
     <string name="pause_home">Accueil</string>
 
-    <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">Au prochain niveau : %1$s.</string>
-    <string name="win_continue">Continuer</string>
+    <!-- À deux -->
+    <string name="handover_title">Au tour du joueur %1$d</string>
+    <string name="handover_text">Passe le téléphone sans regarder : ta main est cachée.</string>
+    <string name="handover_go">C’est moi, je joue</string>
 
-    <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
-    <string name="lost_restart">Recommencer</string>
+    <!-- Comptage d'une manche -->
+    <string name="round_title">Manche %1$d</string>
+    <string name="round_domino">%1$s fait domino : +%2$d</string>
+    <string name="round_blocked">Partie fermée, %1$s plus légers : +%2$d</string>
+    <string name="round_blocked_tie">Partie fermée à égalité : personne ne marque</string>
+    <string name="round_hand">%1$s garde %2$d points</string>
+    <string name="round_score">%1$s : %2$d points sur %3$d</string>
+    <string name="round_next">Manche suivante</string>
+
+    <!-- Issue -->
+    <string name="seed_line">Partie n° %1$s · empreinte %2$s</string>
+    <string name="lost_title">%1$s gagne cette partie</string>
+    <string name="lost_score">Score : %1$d à %2$d</string>
+    <string name="lost_replay">Rejouer la même partie</string>
+    <string name="win_title_0">Domino !</string>
+    <string name="win_title_1">Bien joué !</string>
+    <string name="win_title_2">Chapeau !</string>
+    <string name="win_title_3">Trop fort !</string>
+    <string name="win_title_4">Imbattable !</string>
+    <string name="win_title_5">Quelle main !</string>
+    <string name="win_title_6">Le patron !</string>
+    <string name="win_title_7">Champion !</string>
+    <string name="win_praise_single">Sans indice, du premier coup.</string>
+    <string name="win_praise_3">%1$d à %2$d, sans indice ni manche perdue.</string>
+    <string name="win_praise_hints">%1$d à %2$d, avec un coup de pouce.</string>
+    <plurals name="win_praise_lost">
+        <item quantity="one">%1$d à %2$d, malgré %3$d manche perdue.</item>
+        <item quantity="other">%1$d à %2$d, malgré %3$d manches perdues.</item>
+    </plurals>
+    <string name="win_continue">Continuer</string>
+    <string name="win_new_deal">Nouvelle partie</string>
+    <string name="win_duo">Bravo, joueur %1$d ! %2$d à %3$d.</string>
+    <string name="win_chest_open">Coffre de l’étape « %1$s » ouvert : une nouvelle nappe !</string>
+    <string name="win_unlock">Au prochain défi : %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Deux joueurs sur le même téléphone : vous vous le passez à chaque tour, la main de l’autre reste cachée.</string>
+    <string name="setup_format">La table</string>
+    <string name="setup_duel">En duel</string>
+    <string name="setup_duel_text">Un contre un, sept dominos chacun, quatorze dorment.</string>
+    <string name="setup_teams">À quatre</string>
+    <string name="setup_teams_text">Deux contre deux, le partenaire en face.</string>
+    <string name="setup_opponent">Ton adversaire</string>
+    <string name="setup_opponents">Tes deux adversaires</string>
+    <string name="setup_partner">Ton partenaire</string>
+    <string name="setup_target">Score visé</string>
+    <string name="setup_target_single">Une seule manche</string>
+    <string name="setup_target_points">%1$d points</string>
+    <string name="setup_play">Jouer</string>
+    <string name="setup_resume">Reprendre la partie en cours</string>
+    <string name="setup_score">Parties libres : %1$d gagnées sur %2$d</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -115,27 +206,31 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Pose un domino qui a le même numéro qu’un des deux bouts de la chaîne. Les dominos qui vont se soulèvent.</string>
+    <string name="how_2">Rien ne va ? Touche « Je boude ». Quand plus personne ne peut jouer, la partie est fermée.</string>
+    <string name="how_3">Qui pose son dernier domino marque les points restés chez les autres. La partie se joue en 100.</string>
+    <string name="how_4">Chaque partie a son numéro : le même numéro redonne exactement les mêmes dominos.</string>
+    <string name="settings_fair">Ici, pas de pub, pas d’achat, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
-    <string name="album_locked">S’ouvre au niveau %1$d</string>
+    <!-- Carnet -->
+    <string name="album_title">Carnet</string>
+    <string name="album_progress">%1$d / %2$d défis</string>
+    <string name="album_locked">S’ouvre au défi %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
     <string name="album_stamp_todo">Tampon à gagner</string>
+    <string name="album_cloths">Nappes</string>
+    <string name="album_cloths_text">Chaque coffre ouvre une nouvelle nappe de pagne. Touche celle que tu veux.</string>
+    <string name="album_cloth">Nappe n° %1$d</string>
+    <string name="album_cloth_locked">Nappe n° %1$d, encore fermée</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">%1$d défi gagné au-delà du tournoi</item>
+        <item quantity="other">%1$d défis gagnés au-delà du tournoi</item>
     </plurals>
 </resources>

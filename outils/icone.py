@@ -3,8 +3,9 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est Pinta, la pintade mascotte, qui tient le double-six (le même dessin que dans le jeu, voir
+ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année
+(un foulard de fête noué et une guirlande de perles).
 """
 import json
 import pathlib
@@ -19,62 +20,92 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+INK = "#3B2414"
+ACTION = "#0F7173"
+ACTION_LIGHT = "#3A9A9C"
+SAND = "#FAF0DC"
+BODY = "#5B6478"
+BODY_DARK = "#3F4658"
+PEARL = "#F4F1EA"
+HEAD = "#9FCBEB"
+HEAD_DARK = "#5E93C2"
+NECK = "#7FB6E0"
+CASQUE = "#C98A4B"
+BEAK = "#E7B66A"
+WATTLE = "#D9412B"
+LEG = "#E08A3A"
+TILE = "#FFFAEC"
+TILE_EDGE = "#D5C39E"
+PIP = "#26170C"
+
+PEARLS = [(30, 50), (38, 46), (64, 46), (72, 50), (26, 60), (34, 56), (68, 56), (76, 60),
+          (30, 70), (38, 76), (64, 76), (72, 70), (44, 82), (58, 82)]
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
+def double_six(cx: float, cy: float, u: float) -> str:
+    """Le double-six debout, de côté court [u], centré en (cx, cy)."""
+    w, h = u, 2 * u
+    out = (f'<rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" rx="{u * .16}" fill="{TILE_EDGE}"/>'
+           f'<rect x="{cx - w / 2 + u * .035}" y="{cy - h / 2 + u * .035}" width="{w - u * .07}" height="{h - u * .1}" '
+           f'rx="{u * .13}" fill="{TILE}"/>'
+           f'<line x1="{cx - w / 2 + u * .14}" y1="{cy}" x2="{cx + w / 2 - u * .14}" y2="{cy}" stroke="{PIP}" '
+           f'stroke-width="{u * .04}" opacity=".55"/>')
+    for half in (-u / 2, u / 2):
+        for dx in (-1, 1):
+            for dy in (-1, 0, 1):
+                out += f'<circle cx="{cx + dx * u * .26}" cy="{cy + half + dy * u * .26}" r="{u * .085}" fill="{PIP}"/>'
+    return out
+
+
+def pinta(saison: bool = False) -> str:
+    """Pinta dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
+    legs = "".join(
+        f'<path d="M{x} 78V92M{x} 92l-5 2M{x} 92l5 2" stroke="{LEG}" stroke-width="3.500" stroke-linecap="round" fill="none"/>'
+        for x in (40, 58)
     )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
+    pearls = "".join(f'<circle cx="{x}" cy="{y}" r="1.700" fill="{PEARL}"/>' for x, y in PEARLS)
     eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
+        f'<circle cx="{x}" cy="25" r="5" fill="#fff"/><circle cx="{x}" cy="25" r="2.600" fill="{INK}"/>'
+        f'<circle cx="{x - .9}" cy="24" r=".900" fill="#fff"/>'
+        for x in (43, 59)
     )
-    garland = ""
+    head = (
+        f'<ellipse cx="51" cy="37" rx="11" ry="11" fill="{NECK}"/>'
+        f'<ellipse cx="51" cy="27" rx="18" ry="15" fill="{HEAD_DARK}"/>'
+        f'<ellipse cx="51" cy="27" rx="16.500" ry="13.500" fill="{HEAD}"/>'
+        f'<path d="M44 15Q50 -1 58 15Z" fill="{CASQUE}"/>'
+        f'<path d="M46 31H56L51 38Z" fill="{BEAK}"/>'
+        f'<ellipse cx="44.500" cy="38.500" rx="3.500" ry="4.500" fill="{WATTLE}"/>'
+        f'<ellipse cx="57.500" cy="38.500" rx="3.500" ry="4.500" fill="{WATTLE}"/>'
+    )
+    fete = ""
     if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
+        # Le foulard de fête, noué sur le casque, et une guirlande de perles sur la poitrine.
+        fete = (
+            '<path d="M35 20Q51 6 67 20Q51 14 35 20Z" fill="#D9412B"/>'
+            '<path d="M64 17l9-6-2 9z" fill="#D9412B"/><path d="M64 17l10 2-7 5z" fill="#F2A81D"/>'
+            '<circle cx="42" cy="15" r="1.400" fill="#FFC53D"/><circle cx="51" cy="11" r="1.400" fill="#FFC53D"/>'
+            '<circle cx="60" cy="15" r="1.400" fill="#FFC53D"/>'
+        ) + "".join(
+            f'<circle cx="{30 + i * 6}" cy="{50 + abs(i - 3.5) * -1.4 + 6}" r="1.800" fill="{c}"/>'
+            for i, c in enumerate(("#FFC53D", "#D9412B", "#FFFAEC", "#3A9A9C", "#FFC53D", "#D9412B", "#FFFAEC", "#3A9A9C"))
         )
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
+        '<ellipse cx="50" cy="94" rx="30" ry="4" fill="#301808" opacity=".2"/>'
+        + legs
+        + f'<ellipse cx="51" cy="63" rx="33" ry="23" fill="{BODY_DARK}"/>'
+        f'<ellipse cx="51" cy="62.500" rx="31" ry="21" fill="{BODY}"/>'
+        + pearls
+        + f'<ellipse cx="32" cy="63" rx="10" ry="13" fill="{BODY_DARK}"/><ellipse cx="70" cy="63" rx="10" ry="13" fill="{BODY_DARK}"/>'
+        + double_six(51, 63, 14)
+        + head
         + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        + fete
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond bleu-vert en dégradé (la couleur d'action du jeu), avec un halo clair derrière Pinta."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
         f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
@@ -87,9 +118,9 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Pinta centrée, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{pinta(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
@@ -97,7 +128,7 @@ def icone(saison: bool = False) -> str:
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Pinta dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -106,7 +137,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Pinta seule, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 

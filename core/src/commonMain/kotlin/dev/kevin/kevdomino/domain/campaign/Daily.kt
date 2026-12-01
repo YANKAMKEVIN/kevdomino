@@ -1,15 +1,22 @@
 package dev.kevin.kevdomino.domain.campaign
 
-import dev.kevin.kevdomino.domain.generator.GenParams
-import dev.kevin.kevdomino.domain.generator.LevelGenerator
-import dev.kevin.kevdomino.domain.model.Level
+import dev.kevin.kevdomino.domain.model.MatchConfig
+import dev.kevin.kevdomino.domain.model.Opponent
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/**
+ * Le défi du jour : une partie par jour, la même pour tout le monde (la graine vient du jour), à
+ * quatre en 50 points, avec Tonton Ablaye en partenaire contre Bintou et Mami Adjoa. La graine retenue
+ * est la première du jour dont la partie se gagne.
+ */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    /** Places 1, 2 (le partenaire) et 3. */
+    val OPPONENTS = listOf(Opponent.BINTOU, Opponent.ABLAYE, Opponent.ADJOA)
+    const val TARGET = 50
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun config(day: Long): MatchConfig {
+        val build = { seed: Long -> MatchConfig(Campaign.seats(OPPONENTS), TARGET, seed) }
+        return build(Verifier.firstWinnable(DAY_SEED + day * DAY_STRIDE, build = build))
+    }
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(
@@ -31,4 +38,5 @@ object Daily {
     ): Int = if (day - lastDay <= 1) streak else 0
 
     private const val DAY_SEED = 500_000L
+    private const val DAY_STRIDE = 64L
 }
