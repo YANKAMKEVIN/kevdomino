@@ -1,168 +1,148 @@
 package dev.kevin.kevdomino.domain.rules
 
-import dev.kevin.kevdomino.domain.model.Blocker
-import dev.kevin.kevdomino.domain.model.Bus
-import dev.kevin.kevdomino.domain.model.Cell
-import dev.kevin.kevdomino.domain.model.Dest
-import dev.kevin.kevdomino.domain.model.Docked
-import dev.kevin.kevdomino.domain.model.GameState
-import dev.kevin.kevdomino.domain.model.Level
-import dev.kevin.kevdomino.domain.model.LossReason
-import dev.kevin.kevdomino.domain.model.MoveEvent
-import dev.kevin.kevdomino.domain.model.MoveResult
+import dev.kevin.kevdomino.domain.model.Action
+import dev.kevin.kevdomino.domain.model.End
+import dev.kevin.kevdomino.domain.model.MatchState
+import dev.kevin.kevdomino.domain.model.Outcome
+import dev.kevin.kevdomino.domain.model.Refusal
+import dev.kevin.kevdomino.domain.model.RoundState
 import dev.kevin.kevdomino.domain.model.Status
+import dev.kevin.kevdomino.domain.model.TableEvent
+import dev.kevin.kevdomino.domain.model.Tile
 
 /**
- * Règles de la gare.
- *  - Un minibus sort s'il a la voie libre devant lui jusqu'au bord de la cour ; il se range à quai.
- *  - Le voyageur en tête de file monte dans un minibus à quai de sa destination (le plus rempli d'abord).
- *  - Un minibus plein s'en va et libère sa place.
- *  - Gagné quand la file est vide ; perdu quand le quai est plein et que personne ne peut monter.
+ * Les règles des dominos du quartier, en Kotlin pur et sans état : à son tour, on pose un domino à un
+ * des deux bouts de la chaîne, le numéro touchant le même numéro ; si aucun ne va, on boude (on passe).
+ * La manche finit quand quelqu'un pose son dernier domino, ou quand plus personne ne peut jouer.
  */
 object Rules {
-    const val MAX_BUSES = 60
+    /** Le domino peut-il être posé par le joueur du tour, à un bout ou à l'autre ? */
+    fun canPlay(
+        round: RoundState,
+        tile: Tile,
+    ): Boolean = refusal(round, tile, null) == null
 
-    fun initial(level: Level): GameState {
-        require(level.buses.size <= MAX_BUSES) { "Trop de minibus" }
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        val start = GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-        return if (level.queue.isEmpty()) start.copy(status = Status.WON) else start
-    }
-
-    /** Ce qui bloque le minibus [busId], ou `null` s'il a la voie libre. */
-    fun blocker(
-        state: GameState,
-        busId: Int,
-    ): Blocker? {
-        val level = state.level
-        val bus = level.buses[busId]
-        val front = bus.front()
-        var x = front.x + bus.dir.dx
-        var y = front.y + bus.dir.dy
-        while (x in 0 until level.width && y in 0 until level.height) {
-            val cell = Cell(x, y)
-            if (cell in level.blocks) return Blocker.ByStall(cell)
-            val other = busAt(state, cell)
-            if (other != null) return Blocker.ByBus(other)
-            x += bus.dir.dx
-            y += bus.dir.dy
-        }
-        return null
-    }
-
-    fun canExit(
-        state: GameState,
-        busId: Int,
-    ): Boolean = state.inYard(busId) && blocker(state, busId) == null
-
-    /** Minibus de la cour qui peuvent sortir maintenant. */
-    fun exitable(state: GameState): List<Int> =
-        state.level.buses.indices
-            .filter { canExit(state, it) }
-
-    fun busAt(
-        state: GameState,
-        cell: Cell,
-    ): Int? =
-        state.level.buses
-            .firstOrNull { state.inYard(it.id) && covers(it, cell) }
-            ?.id
-
-    private fun covers(
-        bus: Bus,
-        cell: Cell,
-    ): Boolean =
-        if (bus.dir.horizontal) {
-            cell.y == bus.y && cell.x >= bus.x && cell.x < bus.x + bus.len
-        } else {
-            cell.x == bus.x && cell.y >= bus.y && cell.y < bus.y + bus.len
-        }
-
-    /** Le joueur touche le minibus [busId]. */
-    fun tap(
-        state: GameState,
-        busId: Int,
-    ): MoveResult {
-        if (state.status != Status.PLAYING || busId !in state.level.buses.indices || !state.inYard(busId)) return MoveResult.Ignored
-        blocker(state, busId)?.let { return MoveResult.Blocked(busId, it) }
-        val slot = state.quay.indexOfFirst { it == null }
-        if (slot < 0) return MoveResult.Ignored
-        val events = ArrayList<MoveEvent>()
-        val quay = state.quay.toMutableList()
-        quay[slot] = Docked(busId, 0)
-        events += MoveEvent.Exited(busId, slot)
-        val yard = state.yard and (1L shl busId).inv()
-        val served = board(state.level, quay, state.served, events)
-        val next = GameState(state.level, yard, quay, served, Status.PLAYING)
-        return MoveResult.Moved(conclude(next), events)
-    }
-
-    /** Fait monter les voyageurs tant que la tête de file trouve son minibus ; renvoie le nouveau compte. */
-    private fun board(
-        level: Level,
-        quay: MutableList<Docked?>,
-        from: Int,
-        events: MutableList<MoveEvent>,
-    ): Int {
-        var served = from
-        while (served < level.queue.size) {
-            val slot = boardingSlot(level, quay, level.queue[served])
-            if (slot < 0) break
-            val docked = quay[slot] ?: break
-            val bus = level.buses[docked.busId]
-            events += MoveEvent.Boarded(served, bus.id, docked.boarded)
-            served++
-            if (docked.boarded + 1 == bus.seats) {
-                quay[slot] = null
-                events += MoveEvent.Departed(bus.id, slot)
-            } else {
-                quay[slot] = docked.copy(boarded = docked.boarded + 1)
-            }
-        }
-        return served
-    }
-
-    /** Place du minibus à quai où monte un voyageur pour [dest] : le plus rempli, puis la place la plus à gauche. */
-    fun boardingSlot(
-        level: Level,
-        quay: List<Docked?>,
-        dest: Dest,
-    ): Int {
-        var best = -1
-        var bestBoarded = -1
-        quay.forEachIndexed { i, d ->
-            if (d != null && level.buses[d.busId].dest == dest && d.boarded > bestBoarded) {
-                best = i
-                bestBoarded = d.boarded
-            }
-        }
-        return best
-    }
-
-    private fun conclude(state: GameState): GameState =
-        when {
-            state.served == state.level.queue.size -> state.copy(status = Status.WON)
-            state.freeSlots == 0 -> state.copy(status = Status.LOST, loss = LossReason.QUAY_FULL)
-            exitable(state).isEmpty() -> state.copy(status = Status.LOST, loss = LossReason.STUCK)
-            else -> state
-        }
-
-    /** Un niveau est cohérent si chaque destination a autant de voyageurs que de places. */
-    fun validate(level: Level): String? {
-        val seats = level.buses.groupBy { it.dest }.mapValues { (_, b) -> b.sumOf { it.seats } }
-        val travelers = level.queue.groupingBy { it }.eachCount()
-        val occupied = HashSet<Cell>()
-        for (bus in level.buses) {
-            for (c in bus.cells()) {
-                if (c.x !in 0 until level.width || c.y !in 0 until level.height) return "Minibus ${bus.id} hors de la cour"
-                if (c in level.blocks || !occupied.add(c)) return "Case ${c.x},${c.y} occupée deux fois"
-            }
-        }
+    /**
+     * Pourquoi [tile] ne peut pas être posé au bout [end] par le joueur du tour (`null` s'il le peut ;
+     * [end] nul : à n'importe quel bout).
+     */
+    fun refusal(
+        round: RoundState,
+        tile: Tile,
+        end: End?,
+    ): Refusal? {
+        val line = round.line
         return when {
-            level.buses.withIndex().any { (i, b) -> b.id != i } -> "Identifiants de minibus désordonnés"
-            seats != travelers -> "Places et voyageurs ne correspondent pas"
-            level.slots < 1 -> "Aucune place à quai"
-            else -> null
+            round.status == Status.OVER -> Refusal.ROUND_OVER
+            tile !in round.handOf(round.turn) -> Refusal.NOT_IN_HAND
+            line.isEmpty -> if (round.opener != null && tile != round.opener) Refusal.MUST_OPEN else null
+            end != null && line.fits(tile, end) -> null
+            line.fitsAnywhere(tile) -> if (end == null) null else Refusal.WRONG_END
+            else -> Refusal.NO_MATCH
         }
     }
+
+    /** Les dominos jouables du joueur du tour. */
+    fun playable(round: RoundState): List<Tile> = round.handOf(round.turn).filter { canPlay(round, it) }
+
+    /** Le joueur du tour est boudé : aucun domino ne va. */
+    fun mustPass(round: RoundState): Boolean = round.status == Status.PLAYING && playable(round).isEmpty()
+
+    /** Les bouts où [tile] peut aller (un seul sur une table vide). */
+    fun endsFor(
+        round: RoundState,
+        tile: Tile,
+    ): List<End> =
+        when {
+            !canPlay(round, tile) -> emptyList()
+            round.line.isEmpty -> listOf(End.LEFT)
+            else -> End.entries.filter { round.line.fits(tile, it) }
+        }
+
+    /**
+     * Les bouts qui donnent des coups différents pour [tile] : quand les deux bouts portent le même
+     * numéro, un seul compte, celui du côté le plus court de la chaîne (elle reste équilibrée à l'écran).
+     */
+    fun choices(
+        round: RoundState,
+        tile: Tile,
+    ): List<End> {
+        val ends = endsFor(round, tile)
+        if (ends.size < 2 || round.line.end(End.LEFT) != round.line.end(End.RIGHT)) return ends
+        return listOf(shorterSide(round))
+    }
+
+    /** Le bout dont le bras de chaîne est le plus court. */
+    fun shorterSide(round: RoundState): End {
+        val line = round.line
+        return if (line.origin <= line.size - 1 - line.origin) End.LEFT else End.RIGHT
+    }
+
+    /** Tous les coups permis au joueur du tour (bouder seulement si rien ne va). */
+    fun legal(round: RoundState): List<Action> {
+        if (round.status == Status.OVER) return emptyList()
+        val plays = playable(round).flatMap { tile -> choices(round, tile).map { Action.Play(tile, it) } }
+        return plays.ifEmpty { listOf(Action.Pass) }
+    }
+
+    fun apply(
+        state: MatchState,
+        action: Action,
+    ): Outcome {
+        if (state.status == Status.OVER) return Outcome.Refused(Refusal.GAME_OVER)
+        val round = state.round
+        if (round.status == Status.OVER) return Outcome.Refused(Refusal.ROUND_OVER)
+        return when (action) {
+            is Action.Play -> play(state, action)
+            Action.Pass -> pass(state)
+        }
+    }
+
+    private fun play(
+        state: MatchState,
+        action: Action.Play,
+    ): Outcome {
+        val round = state.round
+        val end = if (round.line.isEmpty) End.LEFT else action.end
+        refusal(round, action.tile, end)?.let { return Outcome.Refused(it) }
+        val seat = round.turn
+        val hand = round.handOf(seat) - action.tile
+        val next =
+            round.copy(
+                hands = round.hands.replace(seat, hand),
+                line = round.line.add(action.tile, end, seat),
+                opener = null,
+                passes = 0,
+                moves = round.moves + 1,
+            )
+        val events = mutableListOf<TableEvent>(TableEvent.Played(seat, action.tile, end))
+        if (hand.isEmpty()) return Outcome.Done(Scoring.finish(state, next, seat, events), events)
+        return Outcome.Done(state.copy(round = next.copy(turn = next.next(seat))), events)
+    }
+
+    private fun pass(state: MatchState): Outcome {
+        val round = state.round
+        if (!mustPass(round)) return Outcome.Refused(Refusal.MUST_PLAY)
+        val seat = round.turn
+        val bits = round.line.ends.fold(round.passedOn[seat]) { m, v -> m or (1 shl v) }
+        val next = round.copy(passes = round.passes + 1, passedOn = round.passedOn.replace(seat, bits), moves = round.moves + 1)
+        val events = mutableListOf<TableEvent>(TableEvent.Passed(seat))
+        if (next.passes >= round.players) return Outcome.Done(Scoring.finish(state, next, null, events), events)
+        return Outcome.Done(state.copy(round = next.copy(turn = next.next(seat))), events)
+    }
+
+    /** Distribue la manche suivante, ouverte par le gagnant de la précédente. */
+    fun nextRound(state: MatchState): Outcome {
+        if (state.status == Status.OVER) return Outcome.Refused(Refusal.GAME_OVER)
+        if (!state.betweenRounds) return Outcome.Refused(Refusal.NOT_YOUR_TURN)
+        val starter = Scoring.nextStarter(state)
+        val round = Deal.deal(state.config, state.round.round + 1, starter)
+        val events = listOf<TableEvent>(TableEvent.Dealt(round.round, starter))
+        return Outcome.Done(state.copy(round = round), events)
+    }
+
+    internal fun <T> List<T>.replace(
+        index: Int,
+        value: T,
+    ): List<T> = toMutableList().also { it[index] = value }
 }

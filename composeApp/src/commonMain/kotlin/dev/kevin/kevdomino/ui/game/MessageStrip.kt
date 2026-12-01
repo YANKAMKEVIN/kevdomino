@@ -23,41 +23,35 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import dev.kevin.kevdomino.domain.campaign.Lesson
-import dev.kevin.kevdomino.domain.model.Blocker
-import dev.kevin.kevdomino.domain.session.Hint
-import dev.kevin.kevdomino.domain.session.HintReason
+import dev.kevin.kevdomino.domain.campaign.Campaign
+import dev.kevin.kevdomino.domain.model.Rule
 import dev.kevin.kevdomino.game.GameUiState
 import dev.kevin.kevdomino.resources.Res
-import dev.kevin.kevdomino.resources.blocked_bus
-import dev.kevin.kevdomino.resources.blocked_stall
-import dev.kevin.kevdomino.resources.dead_end
-import dev.kevin.kevdomino.resources.hint_board
-import dev.kevin.kevdomino.resources.hint_frees
-import dev.kevin.kevdomino.resources.hint_none
-import dev.kevin.kevdomino.resources.hint_prepare
-import dev.kevin.kevdomino.resources.lesson_blocked
-import dev.kevin.kevdomino.resources.lesson_queue
-import dev.kevin.kevdomino.resources.lesson_tap
-import dev.kevin.kevdomino.resources.lesson_undo
-import dev.kevin.kevdomino.resources.quay_last
+import dev.kevin.kevdomino.resources.status_drawn
+import dev.kevin.kevdomino.resources.status_penalty
+import dev.kevin.kevdomino.resources.status_thinking
+import dev.kevin.kevdomino.resources.status_turn
+import dev.kevin.kevdomino.resources.status_turn_wild
 import dev.kevin.kevdomino.resources.upcoming
-import dev.kevin.kevdomino.ui.components.GareIcons
+import dev.kevin.kevdomino.ui.components.TerrasseIcons
+import dev.kevin.kevdomino.ui.text.adviceText
 import dev.kevin.kevdomino.ui.text.label
+import dev.kevin.kevdomino.ui.text.rankName
+import dev.kevin.kevdomino.ui.text.refusalText
+import dev.kevin.kevdomino.ui.text.seatName
+import dev.kevin.kevdomino.ui.text.text
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.GareColors
-import dev.kevin.kevdomino.ui.theme.GareTheme
+import dev.kevin.kevdomino.ui.theme.TerrasseColors
+import dev.kevin.kevdomino.ui.theme.TerrasseTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private enum class Tone(
-    val background: Color,
     val border: Color,
 ) {
-    INFO(GareColors.Paper, GareColors.SandLine),
-    ADVICE(GareColors.Paper, GareColors.Sun),
-    WARNING(GareColors.Paper, GareColors.Danger),
+    INFO(TerrasseColors.SandLine),
+    ADVICE(TerrasseColors.Sun),
+    WARNING(TerrasseColors.Danger),
 }
 
 private class Message(
@@ -68,7 +62,8 @@ private class Message(
 
 /**
  * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi c'est bloqué, l'indice demandé, l'impasse, la leçon du niveau, la nouveauté qui approche).
+ * (pourquoi le coup est refusé, l'indice demandé, la consigne du tutoriel, ce qu'il faut faire, qui
+ * réfléchit, la règle qui arrive). Le ton se lit aussi à l'icône, jamais à la seule couleur du cadre.
  */
 @Composable
 fun MessageStrip(
@@ -84,7 +79,7 @@ fun MessageStrip(
             Row(
                 Modifier
                     .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(message.tone.background)
+                    .background(TerrasseColors.Paper)
                     .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
                     .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
                     .testTag("conseil")
@@ -93,9 +88,9 @@ fun MessageStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = GareColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = TerrasseColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = GareTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(message.text, style = TerrasseTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -103,42 +98,45 @@ fun MessageStrip(
 
 @Composable
 private fun messageFor(state: GameUiState): Message? {
-    val blocked = state.blocked
+    val table = state.table
+    val refused = state.refused
     val hint = state.hint
     val lesson = state.lesson
+    val thinking = state.thinking
     val upcoming = state.upcoming
     return when {
-        blocked != null ->
+        refused != null -> Message(refusalText(refused.reason, table), Tone.WARNING, TerrasseIcons.Lock)
+        hint != null -> Message(adviceText(hint, table), Tone.ADVICE, TerrasseIcons.Hint)
+        lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, TerrasseIcons.Hand)
+        state.myTurn && table.penalty > 0 ->
             Message(
-                stringResource(if (blocked.by is Blocker.ByBus) Res.string.blocked_bus else Res.string.blocked_stall),
+                stringResource(Res.string.status_penalty, table.penalty),
                 Tone.WARNING,
-                GareIcons.Lock,
+                TerrasseIcons.Cards,
             )
-        hint is Hint.Play -> Message(hintText(hint), Tone.ADVICE, GareIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, GareIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, GareIcons.Hint)
-        lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
-        state.game.freeSlots == 1 -> Message(stringResource(Res.string.quay_last), Tone.WARNING, null)
+        state.myTurn && table.drawn != null -> Message(stringResource(Res.string.status_drawn), Tone.INFO, TerrasseIcons.Pass)
+        thinking != null ->
+            Message(stringResource(Res.string.status_thinking, seatName(table.config.seats[thinking])), Tone.INFO, null)
+        state.myTurn -> Message(turnText(state), Tone.INFO, TerrasseIcons.Cards)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, GareIcons.Lock)
+            Message(
+                stringResource(Res.string.upcoming, stringResource(upcoming.label), Campaign.introducedAt(upcoming)),
+                Tone.INFO,
+                TerrasseIcons.Lock,
+            )
         else -> null
     }
 }
 
-/** L'indice dit pourquoi ce minibus : c'est ce qui apprend à jouer. */
+/** « À toi : du soleil ou un 7, sinon pioche » (et le 8 quand il est en jeu). */
 @Composable
-private fun hintText(hint: Hint.Play): String =
-    when (hint.reason) {
-        HintReason.BOARD_NOW -> stringResource(Res.string.hint_board, stringResource(hint.wanted.label))
-        HintReason.FREES -> stringResource(Res.string.hint_frees, stringResource(hint.wanted.label))
-        HintReason.PREPARE -> stringResource(Res.string.hint_prepare)
+private fun turnText(state: GameUiState): String {
+    val table = state.table
+    val suit = stringResource(table.suit.label)
+    val rank = rankName(table.top.rank)
+    return if (Rule.HUIT in table.config.rules) {
+        stringResource(Res.string.status_turn_wild, suit, rank)
+    } else {
+        stringResource(Res.string.status_turn, suit, rank)
     }
-
-private val Lesson.text: StringResource
-    get() =
-        when (this) {
-            Lesson.TAP -> Res.string.lesson_tap
-            Lesson.BLOCKED -> Res.string.lesson_blocked
-            Lesson.QUEUE -> Res.string.lesson_queue
-            Lesson.UNDO -> Res.string.lesson_undo
-        }
+}
