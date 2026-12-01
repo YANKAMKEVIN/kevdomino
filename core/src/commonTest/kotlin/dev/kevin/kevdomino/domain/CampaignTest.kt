@@ -59,7 +59,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `six etapes, chacune apporte une nouveaute annoncee a l'avance`() {
+    fun `six etapes - chacune apporte une nouveaute annoncee a l'avance`() {
         assertEquals(6, Campaign.STAGES)
         assertEquals(0, Campaign.stage(1))
         assertEquals(5, Campaign.stage(200))
@@ -85,7 +85,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `apres le tournoi, des defis sans fin et gagnables`() {
+    fun `apres le tournoi - des defis sans fin et gagnables`() {
         val challenge = Campaign.challenge(61)
         assertNull(challenge.tutorial)
         assertTrue(Verifier.humanWins(challenge.config))
@@ -93,7 +93,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `le defi du jour est le meme pour tous, et gagnable`() {
+    fun `le defi du jour est le meme pour tous - et gagnable`() {
         assertEquals(Daily.config(20_000), Daily.config(20_000))
         assertTrue(Verifier.humanWins(Daily.config(20_000)))
         assertEquals(4, Daily.config(1).players)

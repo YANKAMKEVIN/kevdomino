@@ -24,34 +24,36 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevdomino.domain.campaign.Campaign
-import dev.kevin.kevdomino.domain.model.Rule
+import dev.kevin.kevdomino.domain.model.End
 import dev.kevin.kevdomino.game.GameUiState
 import dev.kevin.kevdomino.resources.Res
-import dev.kevin.kevdomino.resources.status_drawn
-import dev.kevin.kevdomino.resources.status_penalty
+import dev.kevin.kevdomino.resources.status_choose_end
+import dev.kevin.kevdomino.resources.status_must_pass
+import dev.kevin.kevdomino.resources.status_open
+import dev.kevin.kevdomino.resources.status_open_any
 import dev.kevin.kevdomino.resources.status_thinking
 import dev.kevin.kevdomino.resources.status_turn
-import dev.kevin.kevdomino.resources.status_turn_wild
+import dev.kevin.kevdomino.resources.status_turn_same
 import dev.kevin.kevdomino.resources.upcoming
-import dev.kevin.kevdomino.ui.components.TerrasseIcons
+import dev.kevin.kevdomino.ui.components.QuartierIcons
 import dev.kevin.kevdomino.ui.text.adviceText
 import dev.kevin.kevdomino.ui.text.label
-import dev.kevin.kevdomino.ui.text.rankName
 import dev.kevin.kevdomino.ui.text.refusalText
 import dev.kevin.kevdomino.ui.text.seatName
 import dev.kevin.kevdomino.ui.text.text
+import dev.kevin.kevdomino.ui.text.tileLabel
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
-import dev.kevin.kevdomino.ui.theme.TerrasseTheme
+import dev.kevin.kevdomino.ui.theme.QuartierColors
+import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 private enum class Tone(
     val border: Color,
 ) {
-    INFO(TerrasseColors.SandLine),
-    ADVICE(TerrasseColors.Sun),
-    WARNING(TerrasseColors.Danger),
+    INFO(QuartierColors.SandLine),
+    ADVICE(QuartierColors.Sun),
+    WARNING(QuartierColors.Danger),
 }
 
 private class Message(
@@ -62,8 +64,8 @@ private class Message(
 
 /**
  * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi le coup est refusé, l'indice demandé, la consigne du tutoriel, ce qu'il faut faire, qui
- * réfléchit, la règle qui arrive). Le ton se lit aussi à l'icône, jamais à la seule couleur du cadre.
+ * (pourquoi le coup est refusé, l'indice demandé, la consigne du tutoriel, les bouts ouverts, qui
+ * réfléchit, la nouveauté qui arrive). Le ton se lit aussi à l'icône, jamais à la seule couleur du cadre.
  */
 @Composable
 fun MessageStrip(
@@ -79,7 +81,7 @@ fun MessageStrip(
             Row(
                 Modifier
                     .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(TerrasseColors.Paper)
+                    .background(QuartierColors.Paper)
                     .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
                     .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
                     .testTag("conseil")
@@ -88,9 +90,9 @@ fun MessageStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = TerrasseColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = QuartierColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = TerrasseTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(message.text, style = QuartierTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -98,45 +100,52 @@ fun MessageStrip(
 
 @Composable
 private fun messageFor(state: GameUiState): Message? {
-    val table = state.table
+    val match = state.match
     val refused = state.refused
     val hint = state.hint
     val lesson = state.lesson
     val thinking = state.thinking
     val upcoming = state.upcoming
     return when {
-        refused != null -> Message(refusalText(refused.reason, table), Tone.WARNING, TerrasseIcons.Lock)
-        hint != null -> Message(adviceText(hint, table), Tone.ADVICE, TerrasseIcons.Hint)
-        lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, TerrasseIcons.Hand)
-        state.myTurn && table.penalty > 0 ->
-            Message(
-                stringResource(Res.string.status_penalty, table.penalty),
-                Tone.WARNING,
-                TerrasseIcons.Cards,
-            )
-        state.myTurn && table.drawn != null -> Message(stringResource(Res.string.status_drawn), Tone.INFO, TerrasseIcons.Pass)
+        refused != null -> Message(refusalText(refused.reason, match), Tone.WARNING, QuartierIcons.Lock)
+        hint != null -> Message(adviceText(hint, match), Tone.ADVICE, QuartierIcons.Hint)
+        lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, QuartierIcons.Hand)
+        state.selected != null -> Message(stringResource(Res.string.status_choose_end), Tone.ADVICE, QuartierIcons.Domino)
+        state.myTurn && state.mustPass -> Message(mustPassText(state), Tone.WARNING, QuartierIcons.Pass)
         thinking != null ->
-            Message(stringResource(Res.string.status_thinking, seatName(table.config.seats[thinking])), Tone.INFO, null)
-        state.myTurn -> Message(turnText(state), Tone.INFO, TerrasseIcons.Cards)
+            Message(stringResource(Res.string.status_thinking, seatName(match.config.seats[thinking])), Tone.INFO, null)
+        state.myTurn -> Message(turnText(state), Tone.INFO, QuartierIcons.Domino)
         upcoming != null ->
             Message(
                 stringResource(Res.string.upcoming, stringResource(upcoming.label), Campaign.introducedAt(upcoming)),
                 Tone.INFO,
-                TerrasseIcons.Lock,
+                QuartierIcons.Lock,
             )
         else -> null
     }
 }
 
-/** « À toi : du soleil ou un 7, sinon pioche » (et le 8 quand il est en jeu). */
+/** Le rappel des bouts ouverts : « À toi : un 4 ou un 6 » (ou le domino qui ouvre la manche). */
 @Composable
 private fun turnText(state: GameUiState): String {
-    val table = state.table
-    val suit = stringResource(table.suit.label)
-    val rank = rankName(table.top.rank)
-    return if (Rule.HUIT in table.config.rules) {
-        stringResource(Res.string.status_turn_wild, suit, rank)
-    } else {
-        stringResource(Res.string.status_turn, suit, rank)
+    val round = state.match.round
+    val left = round.line.end(End.LEFT)
+    val right = round.line.end(End.RIGHT)
+    val opener = round.opener
+    return when {
+        left == null || right == null ->
+            if (opener != null) {
+                stringResource(Res.string.status_open, tileLabel(opener))
+            } else {
+                stringResource(Res.string.status_open_any)
+            }
+        left == right -> stringResource(Res.string.status_turn_same, left)
+        else -> stringResource(Res.string.status_turn, left, right)
     }
+}
+
+@Composable
+private fun mustPassText(state: GameUiState): String {
+    val line = state.match.round.line
+    return stringResource(Res.string.status_must_pass, line.end(End.LEFT) ?: 0, line.end(End.RIGHT) ?: 0)
 }

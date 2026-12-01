@@ -22,61 +22,46 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntOffset
+import dev.kevin.kevdomino.domain.model.End
 import dev.kevin.kevdomino.game.GameEvent
 import dev.kevin.kevdomino.game.GameUiState
 import dev.kevin.kevdomino.game.Overlay
 import dev.kevin.kevdomino.game.Pointer
 import dev.kevin.kevdomino.scene.HandOrder
+import dev.kevin.kevdomino.scene.LineDrawing
 import dev.kevin.kevdomino.scene.TableGeometry
 import dev.kevin.kevdomino.scene.TableScene
-import dev.kevin.kevdomino.ui.cards.CardInk
 import dev.kevin.kevdomino.ui.components.GhostHand
 import dev.kevin.kevdomino.ui.components.LocalAnimated
 import dev.kevin.kevdomino.ui.text.StateText
-import dev.kevin.kevdomino.ui.text.cardLabel
-import dev.kevin.kevdomino.ui.text.discardLabel
-import dev.kevin.kevdomino.ui.text.pileLabel
+import dev.kevin.kevdomino.ui.text.endLabel
+import dev.kevin.kevdomino.ui.text.lineLabel
 import dev.kevin.kevdomino.ui.text.stateText
+import dev.kevin.kevdomino.ui.text.tileLabel
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.TerrasseTheme
 import kotlin.math.roundToInt
 import dev.kevin.kevdomino.scene.Box as Area
 
-/** Les textes que la table écrit elle-même (noms, bulles), déjà traduits, et leurs styles. */
-class TableLabels(
-    private val names: List<String>,
-    val announce: String,
-    val forgot: String,
-    val pass: String,
-    val nameStyle: TextStyle,
-    val countStyle: TextStyle,
-    val penaltyStyle: TextStyle,
-    val bubbleStyle: TextStyle,
-) {
-    fun name(seat: Int): String = names.getOrElse(seat) { "" }
-}
-
 /**
  * La table : dessinée d'après la scène à l'instant présent, elle ne redessine en continu que pendant
- * qu'une animation court (ou qu'une carte conseillée brille) ; au repos, elle ne coûte rien. Chaque
- * carte de la main et la pioche sont aussi des cibles tactiles lisibles par un lecteur d'écran.
+ * qu'une animation court (ou qu'un domino conseillé brille) ; au repos, elle ne coûte rien. Chaque
+ * domino de la main, la chaîne et ses deux bouts sont aussi des cibles lisibles par un lecteur d'écran.
  */
 @Composable
 fun TableView(
     state: GameUiState,
     scene: TableScene,
     now: () -> Long,
-    back: Int,
+    cloth: Int,
     onEvent: (GameEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val animated = LocalAnimated.current
     var frame by remember { mutableLongStateOf(now()) }
-    val glowing = animated && (state.hint?.card != null || state.pointer != null || state.thinking != null)
-    LaunchedEffect(state.table, state.refused?.stamp, state.viewer, state.overlay, glowing) {
+    val glowing = animated && state.glowing()
+    LaunchedEffect(state.match, state.refused?.stamp, state.viewer, state.overlay, glowing) {
         do {
             withFrameNanos { }
             frame = now()
@@ -84,24 +69,25 @@ fun TableView(
     }
     val measurer = rememberTextMeasurer(cacheSize = TEXT_CACHE)
     val labels = tableLabels(state)
-    val type = TerrasseTheme.type
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val minTarget = with(density) { Dimens.minTarget.toPx() }
         val g =
-            remember(constraints.maxWidth, constraints.maxHeight, state.table.config.players, state.viewer) {
+            remember(constraints.maxWidth, constraints.maxHeight, state.match.config.players, state.viewer) {
                 TableGeometry(
                     constraints.maxWidth.toFloat(),
                     constraints.maxHeight.toFloat(),
-                    state.table.config.players,
+                    state.match.config.players,
                     state.viewer,
                     minTarget,
                 )
             }
-        val paint = TablePaint(CardInk(measurer, type.number), labels, back, animated)
-        Canvas(Modifier.fillMaxSize().testTag("table")) { drawTable(g, state, scene, frame, paint) }
-        Targets(g, state, onEvent)
-        val pointed = pointerArea(g, state)
+        val line = state.match.round.line
+        val drawing = remember(g, line) { g.drawing(line) }
+        val paint = TablePaint(measurer, labels, cloth, animated)
+        Canvas(Modifier.fillMaxSize().testTag("table")) { drawTable(g, state, scene, frame, paint, drawing) }
+        Targets(g, drawing, state, onEvent)
+        val pointed = pointerArea(g, drawing, state)
         if (pointed != null) {
             val hand = with(density) { Dimens.hand.toPx() }
             GhostHand(
@@ -116,46 +102,60 @@ fun TableView(
     }
 }
 
-/** Où la main fantôme du tutoriel pointe sur la table (une carte ou la pioche), s'il y a lieu. */
+/** Où la main fantôme du tutoriel pointe sur la table (un domino ou un bout), s'il y a lieu. */
 private fun pointerArea(
     g: TableGeometry,
+    drawing: LineDrawing,
     state: GameUiState,
 ): Area? {
     if (state.overlay != Overlay.None) return null
     return when (val p = state.pointer) {
-        is Pointer.AtCard -> {
-            val hand = HandOrder.of(state.table.handOf(state.viewer))
-            val i = hand.indexOf(p.card)
-            if (i < 0) null else g.handCard(i, hand.size)
+        is Pointer.AtTile -> {
+            val hand = HandOrder.of(state.match.round.handOf(state.viewer))
+            val i = hand.indexOf(p.tile)
+            if (i < 0) null else g.handTile(i, hand.size)
         }
-        Pointer.AtPile -> g.pileBox
+        is Pointer.AtEnd -> drawing.next(p.end).box
         else -> null
     }
 }
 
-/** Les cibles tactiles : chaque carte de la main (sa partie visible, 44 dp au moins) et la pioche. */
+/**
+ * Les cibles tactiles : chaque domino de la main (44 dp au moins), la chaîne (lue au lecteur d'écran) et,
+ * quand le domino choisi va aux deux bouts, chacun des deux bouts.
+ */
 @Composable
 private fun Targets(
     g: TableGeometry,
+    drawing: LineDrawing,
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
     if (state.overlay is Overlay.Handover) return
-    val hand = HandOrder.of(state.table.handOf(state.viewer))
+    val round = state.match.round
+    val hand = HandOrder.of(round.handOf(state.viewer))
     val playable = stateText(StateText.PLAYABLE)
     val waiting = stateText(StateText.NOT_PLAYABLE)
-    hand.forEachIndexed { i, card ->
+    val line = round.line
+    Target(g.board, "chaine", lineLabel(line.end(End.LEFT), line.end(End.RIGHT), line.size), null, onClick = null)
+    hand.forEachIndexed { i, tile ->
         val area = g.handTarget(i, hand.size)
-        val lift = liftOf(state, card, g)
+        val lift = liftOf(state, tile, g)
         Target(
             Area(area.x, area.y - lift, area.w, area.h),
-            "carte-${card.id}",
-            cardLabel(card),
-            if (card in state.playable) playable else waiting,
-        ) { onEvent(GameEvent.CardTapped(card)) }
+            "domino-${tile.low}-${tile.high}",
+            tileLabel(tile),
+            if (tile in state.playable) playable else waiting,
+        ) { onEvent(GameEvent.TileTapped(tile)) }
     }
-    Target(g.pileBox, "pioche", pileLabel(state.table.pile.size), null) { onEvent(GameEvent.PileTapped) }
-    Target(g.discardBox, "defausse", discardLabel(state), null, onClick = null)
+    state.choices.forEach { end ->
+        Target(
+            g.endTarget(drawing.next(end)),
+            if (end == End.LEFT) "bout-gauche" else "bout-droit",
+            endLabel(end, line.end(end)),
+            null,
+        ) { onEvent(GameEvent.EndTapped(end)) }
+    }
 }
 
 @Composable
@@ -187,6 +187,9 @@ private fun Target(
             ),
     )
 }
+
+/** Quelque chose brille ou bouge en continu : un conseil, une sélection, la main fantôme, un voisin qui réfléchit. */
+private fun GameUiState.glowing(): Boolean = hint?.tile != null || selected != null || pointer != null || thinking != null
 
 private const val TEXT_CACHE = 64
 private const val HAND_TIP_X = 0.38f

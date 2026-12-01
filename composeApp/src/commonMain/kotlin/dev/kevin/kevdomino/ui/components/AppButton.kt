@@ -26,8 +26,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
-import dev.kevin.kevdomino.ui.theme.TerrasseTheme
+import dev.kevin.kevdomino.ui.theme.QuartierColors
+import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
 
 /** Les trois rangs de bouton : l'action (turquoise, une seule par écran), le secondaire, le discret. */
@@ -52,14 +52,14 @@ fun AppButton(
     val scale by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
     val lip =
         when (style) {
-            ButtonStyle.PRIMARY -> TerrasseColors.ActionDeep
-            ButtonStyle.SECONDARY -> TerrasseColors.SandLine
+            ButtonStyle.PRIMARY -> QuartierColors.ActionDeep
+            ButtonStyle.SECONDARY -> QuartierColors.SandLine
             ButtonStyle.GHOST -> Color.Transparent
         }
     val face =
         when (style) {
-            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(TerrasseColors.ActionLight, TerrasseColors.Action))
-            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(TerrasseColors.Paper, TerrasseColors.Paper))
+            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(QuartierColors.ActionLight, QuartierColors.Action))
+            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(QuartierColors.Paper, QuartierColors.Paper))
             ButtonStyle.GHOST -> Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
         }
     val height = if (small) Dimens.buttonHeightSmall else Dimens.buttonHeight
@@ -78,17 +78,34 @@ fun AppButton(
                 }.padding(bottom = if (style == ButtonStyle.GHOST) Spacing.xxs else Dimens.buttonLip)
                 .clip(CircleShape)
                 .background(face)
-                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, TerrasseColors.SandLine, CircleShape) else Modifier)
-                .defaultMinSize(minHeight = height - Dimens.buttonLip)
+                .then(
+                    if (style ==
+                        ButtonStyle.SECONDARY
+                    ) {
+                        Modifier.border(Dimens.border, QuartierColors.SandLine, CircleShape)
+                    } else {
+                        Modifier
+                    },
+                ).defaultMinSize(minHeight = height - Dimens.buttonLip)
                 .padding(horizontal = Spacing.xl, vertical = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
         if (style == ButtonStyle.PRIMARY) {
-            OutlinedText(text, TerrasseTheme.type.button, TerrasseColors.ActionDeep, maxLines = 1)
+            OutlinedText(text, QuartierTheme.type.button, QuartierColors.ActionDeep, maxLines = 1)
         } else {
             Text(
                 text,
-                style = TerrasseTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) TerrasseColors.InkSoft else TerrasseColors.Ink),
+                style =
+                    QuartierTheme.type.button.copy(
+                        color =
+                            if (style ==
+                                ButtonStyle.GHOST
+                            ) {
+                                QuartierColors.InkSoft
+                            } else {
+                                QuartierColors.Ink
+                            },
+                    ),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
             )

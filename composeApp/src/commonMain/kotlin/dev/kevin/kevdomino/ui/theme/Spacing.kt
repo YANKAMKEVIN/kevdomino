@@ -45,11 +45,10 @@ object Dimens {
     val logoOutline = 8.dp
     val chip = 36.dp
 
-    /** Cible tactile minimale d'une carte de la main (la partie visible d'une carte recouverte). */
+    /** Cible tactile minimale d'un domino de la main ou d'un bout de la chaîne (44 dp au moins). */
     val minTarget = 46.dp
     val portrait = 64.dp
     val portraitSmall = 52.dp
-    val suitButton = 76.dp
     val backSwatch = 54.dp
     val modeIcon = 60.dp
 }

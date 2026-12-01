@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 
 class DealTest {
     @Test
-    fun `meme graine, meme distribution et meme empreinte`() {
+    fun `meme graine - meme distribution et meme empreinte`() {
         val a = Deal.initial(duel(7))
         val b = Deal.initial(duel(7))
         assertEquals(a, b)
@@ -25,7 +25,7 @@ class DealTest {
     }
 
     @Test
-    fun `en duel sept dominos chacun, quatorze dorment, a quatre, tout est distribue`() {
+    fun `en duel sept dominos chacun - quatorze dorment - a quatre - tout est distribue`() {
         val duel = Deal.initial(duel(3)).round
         assertEquals(listOf(7, 7), duel.hands.map { it.size })
         assertEquals(14, duel.sleeping.size)
@@ -53,7 +53,7 @@ class DealTest {
     }
 
     @Test
-    fun `trois joueurs, ce n'est pas une table de dominos`() {
+    fun `trois joueurs - ce n'est pas une table de dominos`() {
         assertFailsWith<IllegalArgumentException> {
             Deal.initial(MatchConfig(listOf(Seat.Human(), Seat.Bot(Opponent.SEKOU), Seat.Bot(Opponent.BINTOU)), 0, 1))
         }

@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dev.kevin.kevdomino.domain.campaign.Campaign
 import dev.kevin.kevdomino.domain.campaign.FreeTable
 import dev.kevin.kevdomino.domain.model.Progress
-import dev.kevin.kevdomino.domain.usecase.ChooseBackUseCase
+import dev.kevin.kevdomino.domain.usecase.ChooseClothUseCase
 import dev.kevin.kevdomino.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevdomino.presentation.navigation.AppNavigator
 import kotlinx.coroutines.flow.SharingStarted
@@ -31,16 +31,16 @@ data class AlbumUiState(
     val bestStreak: Int = 0,
     /** Défis gagnés au-delà de la campagne. */
     val beyond: Int = 0,
-    /** Dos de cartes ouverts par les coffres, et celui choisi. */
-    val backsOpen: Int = 1,
-    val back: Int = 0,
+    /** Nappes ouvertes par les coffres, et celle choisie. */
+    val clothsOpen: Int = 1,
+    val cloth: Int = 0,
     val tableWins: Int = 0,
     val tablePlayed: Int = 0,
 )
 
 class AlbumViewModel(
     observeProgress: ObserveProgressUseCase,
-    private val chooseBack: ChooseBackUseCase,
+    private val chooseCloth: ChooseClothUseCase,
     private val navigator: AppNavigator,
 ) : ViewModel() {
     private val progress = observeProgress()
@@ -52,7 +52,7 @@ class AlbumViewModel(
 
     fun onBack() = navigator.back()
 
-    fun onBackChosen(index: Int) = chooseBack(index)
+    fun onClothChosen(index: Int) = chooseCloth(index)
 
     private fun toUiState(p: Progress): AlbumUiState {
         val stages =
@@ -76,8 +76,8 @@ class AlbumViewModel(
             stars = p.totalStars,
             bestStreak = p.daily.bestStreak,
             beyond = (p.won - Campaign.LEVELS).coerceAtLeast(0),
-            backsOpen = FreeTable.backsOpen(p.won),
-            back = p.back,
+            clothsOpen = FreeTable.clothsOpen(p.won),
+            cloth = p.cloth,
             tableWins = p.tableWins,
             tablePlayed = p.tablePlayed,
         )

@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.Font
  * Nunito pour le texte. Échelle courte : six tailles.
  */
 @Immutable
-data class TerrasseTypography(
+data class QuartierTypography(
     /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
     val display: TextStyle,
     val title: TextStyle,
@@ -33,8 +33,9 @@ data class TerrasseTypography(
     val caption: TextStyle,
 )
 
+@Suppress("LongMethod")
 @Composable
-fun terrasseTypography(): TerrasseTypography {
+fun quartierTypography(): QuartierTypography {
     val round =
         FontFamily(
             Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
@@ -46,14 +47,14 @@ fun terrasseTypography(): TerrasseTypography {
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    return TerrasseTypography(
+    return QuartierTypography(
         display =
             TextStyle(
                 fontFamily = round,
                 fontWeight = FontWeight.Bold,
                 fontSize = 40.sp,
                 lineHeight = 44.sp,
-                color = TerrasseColors.Sun,
+                color = QuartierColors.Sun,
             ),
         title =
             TextStyle(
@@ -61,7 +62,7 @@ fun terrasseTypography(): TerrasseTypography {
                 fontWeight = FontWeight.Bold,
                 fontSize = 28.sp,
                 lineHeight = 32.sp,
-                color = TerrasseColors.Ink,
+                color = QuartierColors.Ink,
             ),
         heading =
             TextStyle(
@@ -69,18 +70,25 @@ fun terrasseTypography(): TerrasseTypography {
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 20.sp,
                 lineHeight = 24.sp,
-                color = TerrasseColors.Ink,
+                color = QuartierColors.Ink,
             ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = TerrasseColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = TerrasseColors.Ink),
-        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = TerrasseColors.Ink),
+        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = QuartierColors.White),
+        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = QuartierColors.Ink),
+        body =
+            TextStyle(
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                color = QuartierColors.Ink,
+            ),
         bodyStrong =
             TextStyle(
                 fontFamily = sans,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
-                color = TerrasseColors.Ink,
+                color = QuartierColors.Ink,
             ),
         label =
             TextStyle(
@@ -88,7 +96,7 @@ fun terrasseTypography(): TerrasseTypography {
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
                 lineHeight = 16.sp,
-                color = TerrasseColors.InkSoft,
+                color = QuartierColors.InkSoft,
             ),
         caption =
             TextStyle(
@@ -96,9 +104,9 @@ fun terrasseTypography(): TerrasseTypography {
                 fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,
                 lineHeight = 15.sp,
-                color = TerrasseColors.InkSoft,
+                color = QuartierColors.InkSoft,
             ),
     )
 }
 
-val LocalTerrasseTypography = staticCompositionLocalOf<TerrasseTypography> { error("TerrasseTheme absent") }
+val LocalQuartierTypography = staticCompositionLocalOf<QuartierTypography> { error("QuartierTheme absent") }

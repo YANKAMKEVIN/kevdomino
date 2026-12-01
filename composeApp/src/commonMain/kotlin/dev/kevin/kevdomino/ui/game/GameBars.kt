@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import dev.kevin.kevdomino.domain.campaign.Campaign
-import dev.kevin.kevdomino.domain.model.Rule
 import dev.kevin.kevdomino.game.GameEvent
 import dev.kevin.kevdomino.game.GameMode
 import dev.kevin.kevdomino.game.GameUiState
@@ -36,25 +35,24 @@ import dev.kevin.kevdomino.resources.game_duo
 import dev.kevin.kevdomino.resources.game_free
 import dev.kevin.kevdomino.resources.game_hard
 import dev.kevin.kevdomino.resources.game_pause
-import dev.kevin.kevdomino.resources.game_rules_count
-import dev.kevin.kevdomino.resources.tool_announce
-import dev.kevin.kevdomino.resources.tool_announced
+import dev.kevin.kevdomino.resources.game_score
+import dev.kevin.kevdomino.resources.game_single_round
 import dev.kevin.kevdomino.resources.tool_hint
 import dev.kevin.kevdomino.resources.tool_pass
 import dev.kevin.kevdomino.resources.tool_restart
 import dev.kevin.kevdomino.ui.components.GhostHand
-import dev.kevin.kevdomino.ui.components.TerrasseIcons
+import dev.kevin.kevdomino.ui.components.QuartierIcons
 import dev.kevin.kevdomino.ui.components.RoundIconButton
 import dev.kevin.kevdomino.ui.components.pulse
 import dev.kevin.kevdomino.ui.text.stageName
+import dev.kevin.kevdomino.ui.text.teamName
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
-import dev.kevin.kevdomino.ui.theme.TerrasseTheme
+import dev.kevin.kevdomino.ui.theme.QuartierColors
+import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, la donne au centre, recommencer à droite. */
+/** Barre du haut : pause à gauche, la partie et son score au centre, recommencer à droite. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
@@ -62,18 +60,18 @@ fun GameTopBar(
 ) {
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            TerrasseIcons.Pause,
+            QuartierIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
         )
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
             val (title, subtitle) = titles(state)
-            Text(title, style = TerrasseTheme.type.heading, modifier = Modifier.semantics { heading() })
-            Text(subtitle, style = TerrasseTheme.type.label)
+            Text(title, style = QuartierTheme.type.heading, modifier = Modifier.semantics { heading() })
+            Text(subtitle, style = QuartierTheme.type.label)
         }
         RoundIconButton(
-            TerrasseIcons.Restart,
+            QuartierIcons.Restart,
             stringResource(Res.string.tool_restart),
             { onEvent(GameEvent.RestartClicked) },
             Modifier.align(Alignment.CenterEnd).testTag("recommencer"),
@@ -82,29 +80,44 @@ fun GameTopBar(
     }
 }
 
-/** Titre et sous-titre de la donne selon le mode. */
+/** Titre de la partie selon le mode, et en dessous le score (ou l'étape, pour une partie en une manche). */
 @Composable
 private fun titles(state: GameUiState): Pair<String, String> {
-    val rules = state.table.config.rules.active.size
-    val rulesText = pluralStringResource(Res.plurals.game_rules_count, rules, rules)
+    val config = state.match.config
+    val scores = state.match.scores
+    val score =
+        if (config.singleRound) {
+            stringResource(Res.string.game_single_round)
+        } else {
+            stringResource(
+                Res.string.game_score,
+                teamName(0, config),
+                scores[0],
+                scores[1],
+                teamName(1, config),
+                config.target,
+            )
+        }
     return when (val mode = state.mode) {
         is GameMode.Challenge -> {
             val n = mode.number
-            stringResource(Res.string.game_challenge, n) to
+            val title = stringResource(Res.string.game_challenge, n)
+            title to
                 when {
+                    !config.singleRound -> score
                     n > Campaign.LEVELS -> stringResource(Res.string.game_beyond)
                     Campaign.isHard(n) -> stringResource(Res.string.game_hard)
                     else -> stringResource(stageName(Campaign.stage(n)))
                 }
         }
-        is GameMode.Daily -> stringResource(Res.string.game_daily) to rulesText
-        is GameMode.Table -> stringResource(if (mode.setup.duo) Res.string.game_duo else Res.string.game_free) to rulesText
+        is GameMode.Daily -> stringResource(Res.string.game_daily) to score
+        is GameMode.Table -> stringResource(if (mode.setup.duo) Res.string.game_duo else Res.string.game_free) to score
     }
 }
 
 /**
- * Les trois outils sous le pouce : « Dernière ! » (seulement quand la règle de l'annonce est en jeu),
- * l'indice (gratuit, sans limite, il explique sans jouer) et « Passer » (après avoir pioché).
+ * Les outils sous le pouce : « Je boude » (seulement quand rien ne va : la règle l'impose, l'outil le
+ * dit) et l'indice (gratuit, sans limite, il explique sans jouer).
  */
 @Composable
 fun GameToolBar(
@@ -117,28 +130,20 @@ fun GameToolBar(
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (Rule.ANNONCE in state.table.config.rules) {
-            Box(contentAlignment = Alignment.Center) {
-                Tool(
-                    TerrasseIcons.Announce,
-                    stringResource(if (state.announce) Res.string.tool_announced else Res.string.tool_announce),
-                    "annonce",
-                    enabled = free && state.canAnnounce,
-                    selected = state.announce,
-                    urgent = state.pointer == Pointer.AtAnnounce,
-                ) { onEvent(GameEvent.AnnounceClicked) }
-                if (state.pointer == Pointer.AtAnnounce && free) GhostHand(Modifier.offset(x = Spacing.l, y = Spacing.l))
-            }
+        val pointed = state.pointer == Pointer.AtPass && free
+        Box(contentAlignment = Alignment.Center) {
+            Tool(
+                QuartierIcons.Pass,
+                stringResource(Res.string.tool_pass),
+                "bouder",
+                enabled = free && state.myTurn && state.mustPass,
+                urgent = free && state.myTurn && state.mustPass,
+            ) { onEvent(GameEvent.PassClicked) }
+            if (pointed) GhostHand(Modifier.offset(x = Spacing.l, y = Spacing.l))
         }
-        Tool(TerrasseIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = free && state.myTurn) {
+        Tool(QuartierIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = free && state.myTurn) {
             onEvent(GameEvent.HintClicked)
         }
-        Tool(
-            TerrasseIcons.Pass,
-            stringResource(Res.string.tool_pass),
-            "passer",
-            enabled = free && state.myTurn && state.table.drawn != null,
-        ) { onEvent(GameEvent.PassClicked) }
     }
 }
 
@@ -165,7 +170,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (selected || urgent) TerrasseColors.Sun else TerrasseColors.Paper,
+            background = if (selected || urgent) QuartierColors.Sun else QuartierColors.Paper,
             modifier =
                 Modifier
                     .testTag(tag)
@@ -177,7 +182,7 @@ private fun Tool(
         )
         Text(
             label,
-            style = TerrasseTheme.type.label.copy(color = if (enabled) TerrasseColors.Ink else TerrasseColors.InkSoft),
+            style = QuartierTheme.type.label.copy(color = if (enabled) QuartierColors.Ink else QuartierColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

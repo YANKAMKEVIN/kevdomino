@@ -70,7 +70,7 @@ class AiTest {
     }
 
     @Test
-    fun `sans rien qui va, tout le monde boude`() {
+    fun `sans rien qui va - tout le monde boude`() {
         val s = rigged(listOf(listOf(t(0, 0)), listOf(t(1, 2))), listOf(t(6, 6)), starter = 1)
         Opponent.entries.forEach { assertEquals(Action.Pass, Brains.decide(s, it)) }
         assertEquals(Reason.MUST_PASS, Advisor.advise(s.copy(round = s.round.copy(turn = 0)))?.reason)

@@ -21,7 +21,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevdomino.domain.model.Rule
 import dev.kevin.kevdomino.game.GameEvent
 import dev.kevin.kevdomino.game.GameUiState
 import dev.kevin.kevdomino.game.Overlay
@@ -30,14 +29,20 @@ import dev.kevin.kevdomino.resources.handover_go
 import dev.kevin.kevdomino.resources.handover_text
 import dev.kevin.kevdomino.resources.handover_title
 import dev.kevin.kevdomino.resources.lost_replay
+import dev.kevin.kevdomino.resources.lost_score
 import dev.kevin.kevdomino.resources.lost_title
-import dev.kevin.kevdomino.resources.pause_base_rule
 import dev.kevin.kevdomino.resources.pause_home
 import dev.kevin.kevdomino.resources.pause_restart
 import dev.kevin.kevdomino.resources.pause_resume
 import dev.kevin.kevdomino.resources.pause_rules
 import dev.kevin.kevdomino.resources.pause_saved
 import dev.kevin.kevdomino.resources.pause_title
+import dev.kevin.kevdomino.resources.rule_boude
+import dev.kevin.kevdomino.resources.rule_match
+import dev.kevin.kevdomino.resources.rule_partner
+import dev.kevin.kevdomino.resources.rule_points
+import dev.kevin.kevdomino.resources.rule_single
+import dev.kevin.kevdomino.resources.rule_target
 import dev.kevin.kevdomino.resources.seed_line
 import dev.kevin.kevdomino.ui.components.AppButton
 import dev.kevin.kevdomino.ui.components.ButtonStyle
@@ -45,11 +50,11 @@ import dev.kevin.kevdomino.ui.components.Mascot
 import dev.kevin.kevdomino.ui.components.Mood
 import dev.kevin.kevdomino.ui.components.Panel
 import dev.kevin.kevdomino.ui.components.Portrait
-import dev.kevin.kevdomino.ui.text.label
+import dev.kevin.kevdomino.ui.text.seatName
 import dev.kevin.kevdomino.ui.text.text
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
-import dev.kevin.kevdomino.ui.theme.TerrasseTheme
+import dev.kevin.kevdomino.ui.theme.QuartierColors
+import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -63,7 +68,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(TerrasseColors.Scrim)
+            .background(QuartierColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -89,7 +94,7 @@ private fun CenterPanel(
 
 @Composable
 private fun Title(text: String) {
-    Text(text, style = TerrasseTheme.type.title, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().semantics { heading() })
+    Text(text, style = QuartierTheme.type.title, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().semantics { heading() })
 }
 
 @Composable
@@ -97,10 +102,10 @@ private fun Body(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-    Text(text, style = TerrasseTheme.type.body, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
+    Text(text, style = QuartierTheme.type.body, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
 }
 
-/** Pause : reprendre est le geste évident (toucher à côté reprend aussi) ; les règles en jeu sont rappelées. */
+/** Pause : reprendre est le geste évident (toucher à côté reprend aussi) ; les règles de la table sont rappelées. */
 @Composable
 fun PauseSheet(
     state: GameUiState,
@@ -109,11 +114,17 @@ fun PauseSheet(
     CenterPanel("pause-fenetre", onDismiss = { onEvent(GameEvent.ResumeClicked) }) {
         Title(stringResource(Res.string.pause_title))
         Body(stringResource(Res.string.pause_saved))
-        Text(stringResource(Res.string.pause_rules), style = TerrasseTheme.type.bodyStrong)
-        Text("• " + stringResource(Res.string.pause_base_rule), style = TerrasseTheme.type.label)
-        Rule.entries.filter { it in state.table.config.rules }.forEach {
-            Text("• " + stringResource(it.label) + " : " + stringResource(it.text), style = TerrasseTheme.type.label)
-        }
+        Text(stringResource(Res.string.pause_rules), style = QuartierTheme.type.bodyStrong)
+        val config = state.match.config
+        val rules =
+            listOfNotNull(
+                stringResource(Res.string.rule_match),
+                stringResource(Res.string.rule_boude),
+                stringResource(Res.string.rule_points),
+                if (config.players > 2) stringResource(Res.string.rule_partner) else null,
+                if (config.singleRound) stringResource(Res.string.rule_single) else stringResource(Res.string.rule_target, config.target),
+            )
+        rules.forEach { Text("• $it", style = QuartierTheme.type.label) }
         AppButton(
             stringResource(Res.string.pause_resume),
             { onEvent(GameEvent.ResumeClicked) },
@@ -150,7 +161,7 @@ fun HandoverSheet(
 }
 
 /**
- * Échec : court, expliqué, sans punition. Qui a gagné, la règle à retenir, et la même donne se rejoue
+ * Échec : court, expliqué, sans punition. Qui a gagné, le score, la règle à retenir, et la même partie se rejoue
  * en un toucher (la graine est affichée : on peut aussi la noter).
  */
 @Composable
@@ -169,7 +180,8 @@ fun LostOverlay(
         ) {
             Portrait(overlay.winner, Modifier.size(Dimens.portrait))
             Panel(Modifier.fillMaxWidth()) {
-                Title(stringResource(Res.string.lost_title, stringResource(overlay.winner.label)))
+                Title(stringResource(Res.string.lost_title, seatName(overlay.winner)))
+                ScoreLine(overlay.scores)
                 Body(stringResource(overlay.tip.text), Modifier.padding(bottom = Spacing.s))
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     AppButton(
@@ -192,7 +204,19 @@ fun LostOverlay(
     }
 }
 
-/** La graine et l'empreinte de la donne : de quoi la rejouer et vérifier qu'elle n'a pas été arrangée. */
+/** Le score final, quand la partie se jouait en plusieurs manches. */
+@Composable
+private fun ScoreLine(scores: List<Int>) {
+    if (scores.all { it == 0 }) return
+    Text(
+        stringResource(Res.string.lost_score, scores.getOrElse(0) { 0 }, scores.getOrElse(1) { 0 }),
+        style = QuartierTheme.type.bodyStrong,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+/** La graine et l'empreinte de la partie : de quoi la rejouer et vérifier qu'elle n'a pas été arrangée. */
 @Composable
 fun SeedLine(
     seed: Long,
@@ -200,7 +224,7 @@ fun SeedLine(
 ) {
     Text(
         stringResource(Res.string.seed_line, seed.toString(), fingerprint),
-        style = TerrasseTheme.type.caption,
+        style = QuartierTheme.type.caption,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().testTag("graine"),
     )

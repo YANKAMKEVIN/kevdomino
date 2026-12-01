@@ -10,13 +10,11 @@ import dev.kevin.kit.ui.SoundPlayer
 object Sounds {
     const val MUSIC = "musique"
     const val PLAY = "pose"
-    const val DRAW = "pioche"
-    const val SHUFFLE = "melange"
-    const val SUIT = "couleur"
-    const val SKIP = "saute"
-    const val REVERSE = "inverse"
-    const val ANNOUNCE = "annonce"
-    const val PENALTY = "penalite"
+    const val DOUBLE = "double"
+    const val PASS = "boude"
+    const val DOMINO = "domino"
+    const val BLOCKED = "ferme"
+    const val DEAL = "melange"
     const val REFUSED = "refus"
     const val TURN = "tour"
     const val HINT = "indice"
@@ -31,17 +29,15 @@ object Sounds {
     fun of(kind: CueKind): String =
         when (kind) {
             CueKind.PLAY -> PLAY
-            CueKind.DRAW -> DRAW
-            CueKind.SHUFFLE -> SHUFFLE
-            CueKind.SUIT -> SUIT
-            CueKind.SKIP -> SKIP
-            CueKind.REVERSE -> REVERSE
-            CueKind.ANNOUNCE -> ANNOUNCE
-            CueKind.PENALTY -> PENALTY
+            CueKind.DOUBLE -> DOUBLE
+            CueKind.PASS -> PASS
+            CueKind.DOMINO -> DOMINO
+            CueKind.BLOCKED -> BLOCKED
+            CueKind.DEAL -> DEAL
         }
 
     val ALL: List<String> =
-        listOf(MUSIC, PLAY, DRAW, SHUFFLE, SUIT, SKIP, REVERSE, ANNOUNCE, PENALTY, REFUSED, TURN, HINT, UI, VICTORY, DEFEAT, CHEST) +
+        listOf(MUSIC, PLAY, DOUBLE, PASS, DOMINO, BLOCKED, DEAL, REFUSED, TURN, HINT, UI, VICTORY, DEFEAT, CHEST) +
             (0..2).map(::star)
 }
 
@@ -58,9 +54,9 @@ class GameFeedback(
         sounds.play(Sounds.of(kind), sfx)
         if (!hapticsOn) return
         when (kind) {
-            CueKind.PLAY, CueKind.DRAW -> haptics.tick()
-            CueKind.PENALTY -> haptics.thud(PENALTY_THUD)
-            CueKind.SHUFFLE -> Unit
+            CueKind.PLAY -> haptics.tick()
+            CueKind.DOUBLE -> haptics.thud(DOUBLE_THUD)
+            CueKind.DEAL -> Unit
             else -> haptics.click()
         }
     }
@@ -113,7 +109,7 @@ class GameFeedback(
     fun suspend(background: Boolean) = sounds.suspendAll(background)
 
     private companion object {
-        const val PENALTY_THUD = 0.6f
+        const val DOUBLE_THUD = 0.4f
         const val REFUSED_THUD = 0.8f
         const val TURN_VOLUME = 0.6f
     }

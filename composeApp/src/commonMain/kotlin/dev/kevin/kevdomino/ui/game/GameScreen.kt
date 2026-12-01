@@ -34,7 +34,7 @@ fun GameScreen(
         state,
         viewModel.scene,
         viewModel::now,
-        viewModel.back,
+        viewModel.cloth,
         viewModel::onEvent,
         viewModel::starShown,
         viewModel::chestShown,
@@ -42,16 +42,16 @@ fun GameScreen(
 }
 
 /**
- * L'écran de jeu. De haut en bas, toujours au même endroit : la barre de la donne, le bandeau de
- * conseil (hauteur fixe : la table ne bouge jamais), la table, puis les trois outils sous le pouce.
- * Les fenêtres (pause, couleur du 8, passage du téléphone, issue) s'ouvrent par-dessus, sur un voile.
+ * L'écran de jeu. De haut en bas, toujours au même endroit : la barre de la partie et son score, le
+ * bandeau de conseil (hauteur fixe : la table ne bouge jamais), la table, puis les outils sous le pouce.
+ * Les fenêtres (pause, passage du téléphone, comptage de la manche, issue) s'ouvrent par-dessus, sur un voile.
  */
 @Composable
 fun GameScreenContent(
     state: GameUiState,
     scene: TableScene,
     now: () -> Long,
-    back: Int,
+    cloth: Int,
     onEvent: (GameEvent) -> Unit,
     onStar: (Int) -> Unit = {},
     onChest: () -> Unit = {},
@@ -64,7 +64,7 @@ fun GameScreenContent(
                 state = state,
                 scene = scene,
                 now = now,
-                back = back,
+                cloth = cloth,
                 onEvent = onEvent,
                 modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.s),
             )
@@ -73,7 +73,7 @@ fun GameScreenContent(
         when (val overlay = state.overlay) {
             Overlay.None -> Unit
             Overlay.Pause -> PauseSheet(state, onEvent)
-            is Overlay.ChooseSuit -> SuitPicker(state, onEvent)
+            is Overlay.RoundOver -> RoundOverlay(overlay, state, onEvent)
             is Overlay.Handover -> HandoverSheet(overlay, onEvent)
             is Overlay.Won -> WinOverlay(overlay, state, onEvent, onStar, onChest)
             is Overlay.Lost -> LostOverlay(overlay, onEvent)

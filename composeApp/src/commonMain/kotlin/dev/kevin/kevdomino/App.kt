@@ -13,7 +13,7 @@ import dev.kevin.kevdomino.ui.components.LocalAnimated
 import dev.kevin.kevdomino.ui.components.LocalUiFeedback
 import dev.kevin.kevdomino.ui.navigation.AppNavHost
 import dev.kevin.kevdomino.ui.navigation.LocalEdgeSwipeBack
-import dev.kevin.kevdomino.ui.theme.TerrasseTheme
+import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kit.ui.PlatformServices
 import org.koin.compose.koinInject
 
@@ -31,7 +31,7 @@ fun App(
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { controller.onBackground(true) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { controller.onBackground(false) }
-    TerrasseTheme {
+    QuartierTheme {
         CompositionLocalProvider(
             LocalUiFeedback provides controller::uiTap,
             LocalEdgeSwipeBack provides services.edgeSwipeBack,

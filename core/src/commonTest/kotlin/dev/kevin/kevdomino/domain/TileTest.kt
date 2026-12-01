@@ -13,7 +13,7 @@ import kotlin.test.assertTrue
 
 class TileTest {
     @Test
-    fun `le jeu double-six compte 28 dominos, chacun avec son numero`() {
+    fun `le jeu double-six compte 28 dominos - chacun avec son numero`() {
         assertEquals(Tile.COUNT, Tile.ALL.size)
         assertEquals(Tile.ALL.size, Tile.ALL.toSet().size)
         Tile.ALL.forEachIndexed { i, tile -> assertEquals(i, tile.id) }

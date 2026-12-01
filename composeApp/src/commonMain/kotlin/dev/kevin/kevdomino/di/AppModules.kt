@@ -6,7 +6,7 @@ import dev.kevin.kevdomino.data.time.SystemWallClock
 import dev.kevin.kevdomino.domain.repository.Calendar
 import dev.kevin.kevdomino.domain.repository.ProgressRepository
 import dev.kevin.kevdomino.domain.repository.WallClock
-import dev.kevin.kevdomino.domain.usecase.ChooseBackUseCase
+import dev.kevin.kevdomino.domain.usecase.ChooseClothUseCase
 import dev.kevin.kevdomino.domain.usecase.NewSeedUseCase
 import dev.kevin.kevdomino.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevdomino.domain.usecase.RecordDailyWinUseCase
@@ -68,7 +68,7 @@ val domainModule: Module =
         factory { RecordDailyWinUseCase(get()) }
         factory { RecordTableUseCase(get()) }
         factory { SaveSetupUseCase(get()) }
-        factory { ChooseBackUseCase(get()) }
+        factory { ChooseClothUseCase(get()) }
         factory { NewSeedUseCase(get()) }
         factory { UpdateSettingsUseCase(get()) }
         factory { ResetProgressUseCase(get()) }

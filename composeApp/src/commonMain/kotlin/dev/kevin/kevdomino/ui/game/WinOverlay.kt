@@ -48,35 +48,35 @@ import dev.kevin.kevdomino.resources.win_chest_open
 import dev.kevin.kevdomino.resources.win_continue
 import dev.kevin.kevdomino.resources.win_duo
 import dev.kevin.kevdomino.resources.win_new_deal
-import dev.kevin.kevdomino.resources.win_praise_1
-import dev.kevin.kevdomino.resources.win_praise_2
 import dev.kevin.kevdomino.resources.win_praise_3
 import dev.kevin.kevdomino.resources.win_praise_hints
+import dev.kevin.kevdomino.resources.win_praise_lost
+import dev.kevin.kevdomino.resources.win_praise_single
 import dev.kevin.kevdomino.resources.win_unlock
 import dev.kevin.kevdomino.ui.components.AppButton
 import dev.kevin.kevdomino.ui.components.ButtonStyle
 import dev.kevin.kevdomino.ui.components.LocalAnimated
 import dev.kevin.kevdomino.ui.components.MAX_STARS
-import dev.kevin.kevdomino.ui.components.TerrasseIcons
 import dev.kevin.kevdomino.ui.components.Mascot
 import dev.kevin.kevdomino.ui.components.Mood
 import dev.kevin.kevdomino.ui.components.OutlinedText
 import dev.kevin.kevdomino.ui.components.Panel
 import dev.kevin.kevdomino.ui.components.ProgressPill
+import dev.kevin.kevdomino.ui.components.QuartierIcons
 import dev.kevin.kevdomino.ui.text.label
 import dev.kevin.kevdomino.ui.text.stageName
 import dev.kevin.kevdomino.ui.text.victoryTitle
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
-import dev.kevin.kevdomino.ui.theme.TerrasseTheme
+import dev.kevin.kevdomino.ui.theme.QuartierColors
+import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « défi suivant » est là tout de suite, sous le pouce : la fête (titre, Margo,
- * étoiles qui tombent une à une, confettis aux couleurs des enseignes) se joue autour sans faire attendre.
+ * Victoire. Le bouton « défi suivant » est là tout de suite, sous le pouce : la fête (titre, Pinta qui
+ * ouvre les ailes, étoiles qui tombent une à une toutes les 300 ms, confettis) se joue autour sans faire attendre.
  */
 @Composable
 fun WinOverlay(
@@ -117,10 +117,10 @@ fun WinOverlay(
             ) {
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
-                    TerrasseTheme.type.display,
-                    TerrasseColors.Ink,
+                    QuartierTheme.type.display,
+                    QuartierColors.Ink,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(TerrasseColors.White, TerrasseColors.Sun)),
+                    fill = Brush.verticalGradient(listOf(QuartierColors.White, QuartierColors.Sun)),
                     outlineWidth = Dimens.titleOutline,
                 )
                 Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
@@ -128,8 +128,13 @@ fun WinOverlay(
                 Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) {
                     if (duo) {
                         Text(
-                            stringResource(Res.string.win_duo, overlay.human + 1),
-                            style = TerrasseTheme.type.bodyStrong,
+                            stringResource(
+                                Res.string.win_duo,
+                                overlay.human + 1,
+                                overlay.scores.getOrElse(overlay.human) { 0 },
+                                overlay.scores.getOrElse(1 - overlay.human) { 0 },
+                            ),
+                            style = QuartierTheme.type.bodyStrong,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -144,7 +149,7 @@ fun WinOverlay(
     }
 }
 
-/** Sous le pouce : la suite (défi suivant, nouvelle donne ou retour du défi du jour), et l'accueil. */
+/** Sous le pouce : la suite (défi suivant, nouvelle partie ou retour du défi du jour), et l'accueil. */
 @Composable
 private fun WinButtons(
     mode: GameMode,
@@ -196,9 +201,9 @@ private fun Stars(
                 }
             }
             Icon(
-                TerrasseIcons.Star,
+                QuartierIcons.Star,
                 contentDescription = null,
-                tint = if (lit) TerrasseColors.Sun else TerrasseColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) QuartierColors.Sun else QuartierColors.White.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -214,14 +219,16 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 /** Ce que la victoire rapporte : la phrase sur la performance, puis la prochaine récompense, toujours visible. */
 @Composable
 private fun Rewards(overlay: Overlay.Won) {
+    val us = overlay.scores.getOrElse(0) { 0 }
+    val them = overlay.scores.getOrElse(1) { 0 }
     Text(
         when {
-            overlay.stars == MAX_STARS -> stringResource(Res.string.win_praise_3, overlay.turns)
-            overlay.hints > 0 -> stringResource(Res.string.win_praise_hints, overlay.turns)
-            overlay.stars == 2 -> stringResource(Res.string.win_praise_2, overlay.turns)
-            else -> stringResource(Res.string.win_praise_1, overlay.turns)
+            overlay.rounds <= 1 && overlay.stars == MAX_STARS -> stringResource(Res.string.win_praise_single)
+            overlay.stars == MAX_STARS -> stringResource(Res.string.win_praise_3, us, them)
+            overlay.hints > 0 -> stringResource(Res.string.win_praise_hints, us, them)
+            else -> pluralStringResource(Res.plurals.win_praise_lost, overlay.roundsLost, us, them, overlay.roundsLost)
         },
-        style = TerrasseTheme.type.bodyStrong,
+        style = QuartierTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -229,7 +236,7 @@ private fun Rewards(overlay: Overlay.Won) {
         overlay.chest >= 0 ->
             Text(
                 stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
-                style = TerrasseTheme.type.body,
+                style = QuartierTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
@@ -237,7 +244,7 @@ private fun Rewards(overlay: Overlay.Won) {
             ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
-                style = TerrasseTheme.type.label,
+                style = QuartierTheme.type.label,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -246,7 +253,7 @@ private fun Rewards(overlay: Overlay.Won) {
     overlay.unlocks?.let {
         Text(
             stringResource(Res.string.win_unlock, stringResource(it.label)),
-            style = TerrasseTheme.type.body,
+            style = QuartierTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -254,7 +261,7 @@ private fun Rewards(overlay: Overlay.Won) {
     if (overlay.streak > 0) {
         Text(
             pluralStringResource(Res.plurals.streak, overlay.streak, overlay.streak),
-            style = TerrasseTheme.type.body,
+            style = QuartierTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )

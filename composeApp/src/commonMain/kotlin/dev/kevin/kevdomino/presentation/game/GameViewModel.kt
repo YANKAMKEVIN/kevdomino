@@ -31,11 +31,11 @@ class GameViewModel(
 
     val scene: TableScene get() = controller.scene
 
-    /** Dos de cartes choisi dans le carnet. */
-    val back: Int =
+    /** Nappe choisie dans le carnet. */
+    val cloth: Int =
         deps.store
             .observeProgress()
-            .value.back
+            .value.cloth
 
     fun now(): Long = clock.now()
 
@@ -52,7 +52,6 @@ class GameViewModel(
         when (state.value.overlay) {
             Overlay.None -> controller.onEvent(GameEvent.PauseClicked)
             Overlay.Pause -> controller.onEvent(GameEvent.ResumeClicked)
-            is Overlay.ChooseSuit -> controller.onEvent(GameEvent.SuitDismissed)
             else -> navigator.home()
         }
     }
@@ -61,7 +60,7 @@ class GameViewModel(
 
     fun chestShown() = feedback.chest()
 
-    /** Après une victoire : défi suivant, nouvelle donne libre (même table), ou accueil après le défi du jour. */
+    /** Après une victoire : défi suivant, nouvelle partie libre (même table), ou accueil après le défi du jour. */
     private fun next() {
         if (state.value.overlay !is Overlay.Won) {
             navigator.home()

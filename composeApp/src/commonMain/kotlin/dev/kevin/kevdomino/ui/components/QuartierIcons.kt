@@ -6,10 +6,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
+import dev.kevin.kevdomino.ui.theme.QuartierColors
 
 /** Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). */
-object TerrasseIcons {
+object QuartierIcons {
     val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6") }
     val Pause: ImageVector by lazy { stroke("pause", "M9 6v12", "M15 6v12") }
     val Hint: ImageVector by lazy {
@@ -45,9 +45,16 @@ object TerrasseIcons {
         )
     }
 
-    /** Deux cartes en éventail : la partie libre. */
-    val Cards: ImageVector by lazy {
-        stroke("cartes", "M4.500 7.500l6-2 4 12-6 2z", "M12 5h6a1 1 0 011 1v13a1 1 0 01-1 1h-4", "M7.300 10.500l.400 1.300")
+    /** Un domino debout, 1 et 2 : la partie libre. */
+    val Domino: ImageVector by lazy {
+        stroke(
+            "domino",
+            "M8.500 3h7a2 2 0 012 2v14a2 2 0 01-2 2h-7a2 2 0 01-2-2V5a2 2 0 012-2z",
+            "M6.500 12h11",
+            "M12 7.500h.010",
+            "M10 15h.010",
+            "M14 18h.010",
+        )
     }
 
     /** Deux personnes : à deux sur le même écran. */
@@ -61,10 +68,7 @@ object TerrasseIcons {
         )
     }
 
-    /** Porte-voix : annoncer « Dernière ! ». */
-    val Announce: ImageVector by lazy { stroke("annonce", "M4 10v4h3l7 4V6l-7 4z", "M17.500 9a4 4 0 010 6", "M7 14l1 5h2.500l-1-4.500") }
-
-    /** Flèche qui saute : passer son tour. */
+    /** Flèche qui saute : bouder, passer son tour. */
     val Pass: ImageVector by lazy { stroke("passer", "M4 16c1-6 9-9 14-4", "M18 6v6h-6") }
     val Plus: ImageVector by lazy { stroke("plus", "M12 5v14", "M5 12h14") }
     val Minus: ImageVector by lazy { stroke("moins", "M5 12h14") }
@@ -93,7 +97,7 @@ object TerrasseIcons {
         paths.forEach {
             b.addPath(
                 pathData = addPathNodes(it),
-                stroke = SolidColor(TerrasseColors.Ink),
+                stroke = SolidColor(QuartierColors.Ink),
                 strokeLineWidth = 2.4f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
@@ -108,6 +112,6 @@ object TerrasseIcons {
     ): ImageVector =
         ImageVector
             .Builder(name, 24.dp, 24.dp, 24f, 24f)
-            .addPath(pathData = addPathNodes(path), fill = SolidColor(TerrasseColors.White))
+            .addPath(pathData = addPathNodes(path), fill = SolidColor(QuartierColors.White))
             .build()
 }

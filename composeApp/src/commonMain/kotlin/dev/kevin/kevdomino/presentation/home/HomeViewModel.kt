@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kevin.kevdomino.domain.campaign.Campaign
 import dev.kevin.kevdomino.domain.campaign.Daily
+import dev.kevin.kevdomino.domain.campaign.Feature
 import dev.kevin.kevdomino.domain.model.Progress
-import dev.kevin.kevdomino.domain.model.Rule
 import dev.kevin.kevdomino.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevdomino.domain.usecase.TodayUseCase
 import dev.kevin.kevdomino.game.GameMode
@@ -22,14 +22,14 @@ data class HomeUiState(
     val level: Int = 1,
     /** Étape (0..5) de ce défi. */
     val stage: Int = 0,
-    /** Une donne est en cours sur ce défi. */
+    /** Une partie est en cours sur ce défi. */
     val inProgress: Boolean = false,
     val stars: Int = 0,
     /** Défis restants avant le prochain coffre. */
     val toChest: Int = Campaign.STAGE,
-    /** La prochaine règle, annoncée à l'avance, et le défi qui l'apporte. */
-    val nextRule: Rule? = Rule.HUIT,
-    /** Le défi du jour s'ouvre une fois les premières règles apprises. */
+    /** La prochaine nouveauté, annoncée à l'avance (le défi qui l'apporte se calcule). */
+    val nextFeature: Feature? = Feature.BOUDE,
+    /** Le défi du jour s'ouvre une fois la première étape gagnée. */
     val dailyOpen: Boolean = false,
     val dailyDone: Boolean = false,
     val streak: Int = 0,
@@ -82,7 +82,7 @@ class HomeViewModel(
             inProgress = p.run != null,
             stars = p.totalStars,
             toChest = Campaign.toNextChest(p.won),
-            nextRule = Campaign.upcoming(p.level),
+            nextFeature = Campaign.upcoming(p.level),
             dailyOpen = p.won >= DAILY_FROM,
             dailyDone = p.daily.lastWin == day,
             streak = Daily.liveStreak(day, p.daily.lastWin, p.daily.streak),

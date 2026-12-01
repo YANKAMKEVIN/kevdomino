@@ -182,7 +182,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `quand rien ne va, la main fantome montre le bouton bouder`() =
+    fun `quand rien ne va - la main fantome montre le bouton bouder`() =
         runTest {
             val c = controller(GameMode.Challenge(11))
             assertTrue(c.state.value.mustPass)
@@ -237,7 +237,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `pause, indice, reprise apres fermeture et recommencer`() =
+    fun `pause - indice - reprise apres fermeture et recommencer`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
             val c = controller(GameMode.Challenge(3), repo)
@@ -283,7 +283,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `a deux sur le meme ecran, on se passe le telephone`() =
+    fun `a deux sur le meme ecran - on se passe le telephone`() =
         runTest {
             val repo = FakeProgressRepository()
             val mode = GameMode.Table(TableSetup.DUO.copy(target = 0), 17)
@@ -309,7 +309,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `a quatre par equipes, la partie libre se gagne et se compte`() =
+    fun `a quatre par equipes - la partie libre se gagne et se compte`() =
         runTest {
             val setup = FreeTable.format(TableSetup(target = 0), Format.TEAMS)
             val seed = (1L..200L).first { Verifier.humanWins(FreeTable.config(setup, it)) }

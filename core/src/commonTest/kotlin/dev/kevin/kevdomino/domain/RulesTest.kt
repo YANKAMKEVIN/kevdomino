@@ -46,7 +46,7 @@ class RulesTest {
     }
 
     @Test
-    fun `quand rien ne va on boude, et quand tout le monde boude la partie est fermee`() {
+    fun `quand rien ne va on boude - et quand tout le monde boude la partie est fermee`() {
         val s = rigged(listOf(listOf(t(1, 1), t(0, 1)), listOf(t(2, 2), t(0, 2))), listOf(t(6, 6)), target = 0)
         assertTrue(Rules.mustPass(s.round))
         assertEquals(listOf<Action>(Action.Pass), Rules.legal(s.round))
@@ -120,13 +120,13 @@ class RulesTest {
     }
 
     @Test
-    fun `sans double distribue, le domino le plus lourd ouvre`() {
+    fun `sans double distribue - le domino le plus lourd ouvre`() {
         assertEquals(t(5, 6), Deal.opener(listOf(listOf(t(0, 1), t(5, 6)), listOf(t(4, 6), t(2, 3)))))
         assertEquals(t(4, 4), Deal.opener(listOf(listOf(t(0, 1), t(5, 6)), listOf(t(4, 4), t(2, 3)))))
     }
 
     @Test
-    fun `quand les deux bouts portent le meme numero, un seul choix du cote le plus court`() {
+    fun `quand les deux bouts portent le meme numero - un seul choix du cote le plus court`() {
         val s = rigged(listOf(listOf(t(3, 5), t(0, 0)), listOf(t(6, 6))), listOf(t(3, 3)))
         assertEquals(listOf(End.LEFT, End.RIGHT), Rules.endsFor(s.round, t(3, 5)))
         assertEquals(listOf(End.LEFT), Rules.choices(s.round, t(3, 5)))
@@ -139,7 +139,7 @@ class RulesTest {
     }
 
     @Test
-    fun `a quatre, les partenaires comptent ensemble`() {
+    fun `a quatre - les partenaires comptent ensemble`() {
         val s =
             rigged(
                 listOf(listOf(t(3, 4), t(0, 1)), listOf(t(6, 6), t(5, 6)), listOf(t(2, 4)), listOf(t(5, 5), t(0, 5))),

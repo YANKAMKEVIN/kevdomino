@@ -13,9 +13,10 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.kevin.kevdomino.domain.model.Opponent
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
+import dev.kevin.kevdomino.domain.model.Seat
+import dev.kevin.kevdomino.ui.theme.QuartierColors
 
-/** Portrait d'un adversaire (ou de Margo pour le second joueur à deux, si [opponent] est nul). */
+/** Portrait d'un adversaire (ou de Pinta pour le second joueur à deux, si [opponent] est nul). */
 @Composable
 fun Portrait(
     opponent: Opponent?,
@@ -27,19 +28,27 @@ fun Portrait(
     }
 }
 
-/** Couleur de fond du médaillon de chaque adversaire (jamais seule : le visage et le nom suivent). */
+/** Portrait de la personne assise à une place : un voisin, ou Pinta pour un joueur humain. */
+@Composable
+fun Portrait(
+    seat: Seat,
+    modifier: Modifier = Modifier,
+    mood: Mood = Mood.HAPPY,
+) = Portrait((seat as? Seat.Bot)?.opponent, modifier, mood)
+
+/** Couleur de fond du médaillon de chaque voisin (jamais seule : le visage et le nom suivent). */
 val Opponent.tone: Color
     get() =
         when (this) {
-            Opponent.AWA -> Color(0xFFFFD873)
-            Opponent.MOUSSA -> Color(0xFF9FD9B4)
-            Opponent.FANTA -> Color(0xFF9CC1F0)
-            Opponent.KOFI -> Color(0xFFD1B3E6)
+            Opponent.SEKOU -> Color(0xFFFFD873)
+            Opponent.BINTOU -> Color(0xFFF6B7A6)
+            Opponent.ABLAYE -> Color(0xFFA9D8C0)
+            Opponent.ADJOA -> Color(0xFFC9C0EC)
         }
 
 /**
- * Médaillon rond de rayon [r] centré en [c] : Awa et ses deux macarons, Moussa et sa casquette,
- * Tantie Fanta et son foulard noué, le doyen Kofi, son bonnet brodé, ses lunettes et sa barbe blanche.
+ * Médaillon rond de rayon [r] centré en [c] : Sékou et sa casquette à l'envers, Bintou et ses
+ * tresses nouées, Ablaye, son bonnet brodé et sa barbe, Mami Adjoa, son foulard noué et ses lunettes.
  */
 @Suppress("LongMethod", "CyclomaticComplexMethod")
 fun DrawScope.drawPortrait(
@@ -48,11 +57,11 @@ fun DrawScope.drawPortrait(
     r: Float,
     mood: Mood = Mood.HAPPY,
 ) {
-    drawCircle(TerrasseColors.Paper, r, c)
+    drawCircle(QuartierColors.Paper, r, c)
     if (opponent == null) {
         drawCircle(Color(0xFFFFE2B8), r * INNER, c)
         drawMascot(mood, c, 2 * r * INNER * MASCOT_FIT)
-        drawCircle(TerrasseColors.SandLine, r, c, style = Stroke(r * RING))
+        drawCircle(QuartierColors.SandLine, r, c, style = Stroke(r * RING))
         return
     }
     drawCircle(opponent.tone, r * INNER, c)
@@ -64,27 +73,33 @@ fun DrawScope.drawPortrait(
     ) = Offset(c.x + x * u, c.y + y * u)
     val skin =
         when (opponent) {
-            Opponent.AWA -> Color(0xFF8A5A3B)
-            Opponent.MOUSSA -> Color(0xFF6B4026)
-            Opponent.FANTA -> Color(0xFF7A4A2C)
-            Opponent.KOFI -> Color(0xFF5A3420)
+            Opponent.SEKOU -> Color(0xFF7A4A2C)
+            Opponent.BINTOU -> Color(0xFF8A5A3B)
+            Opponent.ABLAYE -> Color(0xFF5A3420)
+            Opponent.ADJOA -> Color(0xFF6B4026)
         }
     // Épaules et habit.
     val cloth =
         when (opponent) {
-            Opponent.AWA -> Color(0xFFE0482B)
-            Opponent.MOUSSA -> Color(0xFF243A7A)
-            Opponent.FANTA -> Color(0xFFF2A81D)
-            Opponent.KOFI -> Color(0xFFFFFBF3)
+            Opponent.SEKOU -> Color(0xFF2E7D4F)
+            Opponent.BINTOU -> Color(0xFFE0482B)
+            Opponent.ABLAYE -> Color(0xFFF4EEE2)
+            Opponent.ADJOA -> Color(0xFF6A3FA0)
         }
     drawOval(cloth, at(-56f, 48f), Size(112 * u, 70 * u))
     // Coiffures derrière la tête.
     when (opponent) {
-        Opponent.AWA -> {
-            drawCircle(Color(0xFF2B1C12), 17 * u, at(-34f, -40f))
-            drawCircle(Color(0xFF2B1C12), 17 * u, at(34f, -40f))
+        Opponent.BINTOU -> {
+            for (x in listOf(-40f, -28f, 28f, 40f)) {
+                drawRoundRect(
+                    Color(0xFF2B1C12),
+                    at(x - 5f, -30f),
+                    Size(10 * u, 52 * u),
+                    CornerRadius(5 * u),
+                )
+            }
         }
-        Opponent.FANTA -> drawOval(Color(0xFF0F6B4F), at(-44f, -72f), Size(88 * u, 56 * u))
+        Opponent.ADJOA -> drawOval(Color(0xFFF2A81D), at(-46f, -74f), Size(92 * u, 58 * u))
         else -> Unit
     }
     // Visage.
@@ -92,44 +107,48 @@ fun DrawScope.drawPortrait(
     drawCircle(skin, 8 * u, at(-32f, 0f))
     drawCircle(skin, 8 * u, at(32f, 0f))
     when (opponent) {
-        Opponent.AWA -> drawOval(Color(0xFF2B1C12), at(-31f, -46f), Size(62 * u, 26 * u))
-        Opponent.MOUSSA -> {
-            drawRoundRect(Color(0xFFD9412B), at(-33f, -52f), Size(66 * u, 26 * u), CornerRadius(12 * u))
-            drawRoundRect(Color(0xFFA82A18), at(-6f, -32f), Size(46 * u, 9 * u), CornerRadius(5 * u))
+        Opponent.SEKOU -> {
+            drawRoundRect(Color(0xFF243A7A), at(-33f, -52f), Size(66 * u, 26 * u), CornerRadius(12 * u))
+            drawRoundRect(Color(0xFF1A2A5C), at(-40f, -36f), Size(30 * u, 8 * u), CornerRadius(4 * u))
         }
-        Opponent.FANTA -> {
-            drawOval(Color(0xFF0F6B4F), at(-36f, -58f), Size(72 * u, 34 * u))
-            drawCircle(Color(0xFFFFC53D), 5 * u, at(-14f, -44f))
-            drawCircle(Color(0xFFFFC53D), 5 * u, at(10f, -48f))
-            drawCircle(Color(0xFFFFC53D), 4 * u, at(26f, -38f))
+        Opponent.BINTOU -> {
+            drawOval(Color(0xFF2B1C12), at(-31f, -46f), Size(62 * u, 24 * u))
+            drawCircle(Color(0xFFFFC53D), 4 * u, at(-33f, 8f))
+            drawCircle(Color(0xFFFFC53D), 4 * u, at(33f, 8f))
         }
-        Opponent.KOFI -> {
-            drawRoundRect(Color(0xFF7E3AA0), at(-28f, -56f), Size(56 * u, 22 * u), CornerRadius(6 * u))
-            drawLine(Color(0xFFFFC53D), at(-24f, -46f), at(24f, -46f), 3 * u, StrokeCap.Round)
+        Opponent.ABLAYE -> {
+            drawRoundRect(Color(0xFFF4EEE2), at(-28f, -58f), Size(56 * u, 22 * u), CornerRadius(6 * u))
+            drawLine(Color(0xFF0F7173), at(-24f, -46f), at(24f, -46f), 3 * u, StrokeCap.Round)
             val beard = Path()
-            beard.moveTo(c.x - 26 * u, c.y + 10 * u)
-            beard.quadraticTo(c.x, c.y + 58 * u, c.x + 26 * u, c.y + 10 * u)
+            beard.moveTo(c.x - 24 * u, c.y + 22 * u)
+            beard.quadraticTo(c.x, c.y + 56 * u, c.x + 24 * u, c.y + 22 * u)
             beard.close()
-            drawPath(beard, Color(0xFFF3EDE4))
+            drawPath(beard, Color(0xFF2B1C12))
+        }
+        Opponent.ADJOA -> {
+            drawOval(Color(0xFFF2A81D), at(-36f, -60f), Size(72 * u, 34 * u))
+            drawCircle(Color(0xFFB8461B), 5 * u, at(-14f, -46f))
+            drawCircle(Color(0xFFB8461B), 5 * u, at(10f, -50f))
+            drawCircle(Color(0xFFB8461B), 4 * u, at(26f, -40f))
         }
     }
     // Yeux, sourire.
     val eyeY = -6f
     val sad = mood == Mood.SAD
     for (x in listOf(-12f, 12f)) {
-        drawCircle(TerrasseColors.Ink, 4.2f * u, at(x, eyeY))
-        drawCircle(TerrasseColors.White, 1.3f * u, at(x - 1.2f, eyeY - 1.4f))
+        drawCircle(QuartierColors.Ink, 4.2f * u, at(x, eyeY))
+        drawCircle(QuartierColors.White, 1.3f * u, at(x - 1.2f, eyeY - 1.4f))
     }
-    if (opponent == Opponent.KOFI) {
-        for (x in listOf(-12f, 12f)) drawCircle(TerrasseColors.Ink, 9 * u, at(x, eyeY), style = Stroke(2.2f * u))
-        drawLine(TerrasseColors.Ink, at(-3f, eyeY), at(3f, eyeY), 2.2f * u)
+    if (opponent == Opponent.ADJOA) {
+        for (x in listOf(-12f, 12f)) drawCircle(QuartierColors.Ink, 9 * u, at(x, eyeY), style = Stroke(2.2f * u))
+        drawLine(QuartierColors.Ink, at(-3f, eyeY), at(3f, eyeY), 2.2f * u)
     }
     val mouth = Path()
-    val mouthY = if (opponent == Opponent.KOFI) 16f else 18f
+    val mouthY = if (opponent == Opponent.ABLAYE) 14f else 18f
     mouth.moveTo(c.x - 10 * u, c.y + mouthY * u)
     mouth.quadraticTo(c.x, c.y + (mouthY + if (sad) -6f else 9f) * u, c.x + 10 * u, c.y + mouthY * u)
-    drawPath(mouth, TerrasseColors.Ink, style = Stroke(3f * u, cap = StrokeCap.Round))
-    drawCircle(TerrasseColors.SandLine, r, c, style = Stroke(r * RING))
+    drawPath(mouth, QuartierColors.Ink, style = Stroke(3f * u, cap = StrokeCap.Round))
+    drawCircle(QuartierColors.SandLine, r, c, style = Stroke(r * RING))
 }
 
 private const val UNITS = 70f

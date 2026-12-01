@@ -8,16 +8,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
+import dev.kevin.kevdomino.ui.theme.QuartierColors
 
 /** La main fantôme des tutoriels : elle montre où toucher en tapotant doucement. */
 @Composable
 fun GhostHand(modifier: Modifier = Modifier) {
     val beat by pulse(active = true)
     Icon(
-        TerrasseIcons.Hand,
+        QuartierIcons.Hand,
         contentDescription = null,
-        tint = TerrasseColors.Ink,
+        tint = QuartierColors.Ink,
         modifier =
             modifier
                 .size(Dimens.hand)

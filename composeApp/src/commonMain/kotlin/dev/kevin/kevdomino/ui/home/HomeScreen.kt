@@ -53,19 +53,19 @@ import dev.kevin.kevdomino.resources.streak
 import dev.kevin.kevdomino.resources.upcoming
 import dev.kevin.kevdomino.ui.components.AppButton
 import dev.kevin.kevdomino.ui.components.ButtonStyle
-import dev.kevin.kevdomino.ui.components.TerrasseIcons
 import dev.kevin.kevdomino.ui.components.Mascot
 import dev.kevin.kevdomino.ui.components.Mood
 import dev.kevin.kevdomino.ui.components.OutlinedText
 import dev.kevin.kevdomino.ui.components.ProgressPill
+import dev.kevin.kevdomino.ui.components.QuartierIcons
 import dev.kevin.kevdomino.ui.components.RoundIconButton
 import dev.kevin.kevdomino.ui.components.ScreenBackground
 import dev.kevin.kevdomino.ui.components.pulse
 import dev.kevin.kevdomino.ui.text.label
 import dev.kevin.kevdomino.ui.text.stageName
 import dev.kevin.kevdomino.ui.theme.Dimens
-import dev.kevin.kevdomino.ui.theme.TerrasseColors
-import dev.kevin.kevdomino.ui.theme.TerrasseTheme
+import dev.kevin.kevdomino.ui.theme.QuartierColors
+import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -78,8 +78,8 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 }
 
 /**
- * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain défi. Autour : le titre, Margo,
- * l'étape en cours, le prochain coffre et la règle qui arrive. Les autres façons de jouer (défi du jour,
+ * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain défi. Autour : le titre, Pinta,
+ * l'étape en cours, le prochain coffre et la nouveauté qui arrive. Les autres façons de jouer (défi du jour,
  * partie libre, à deux) sont de petites icônes sous le bouton.
  */
 @Composable
@@ -100,10 +100,10 @@ fun HomeScreenContent(
                 ) {
                     OutlinedText(
                         stringResource(Res.string.app_title),
-                        TerrasseTheme.type.display,
-                        TerrasseColors.Ink,
+                        QuartierTheme.type.display,
+                        QuartierColors.Ink,
                         Modifier.semantics { heading() },
-                        fill = Brush.verticalGradient(listOf(TerrasseColors.White, TerrasseColors.Sun)),
+                        fill = Brush.verticalGradient(listOf(QuartierColors.White, QuartierColors.Sun)),
                         outlineWidth = Dimens.logoOutline,
                     )
                     Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascotBig, screen * MASCOT_SHARE)))
@@ -149,24 +149,24 @@ private fun TopRow(
         Row(
             Modifier
                 .clip(CircleShape)
-                .background(TerrasseColors.Paper)
+                .background(QuartierColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xs)
                 .clearAndSetSemantics { contentDescription = starsLabel },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
-            Icon(TerrasseIcons.Star, contentDescription = null, tint = TerrasseColors.SunDeep, modifier = Modifier.size(Dimens.star))
-            Text("${state.stars}", style = TerrasseTheme.type.number)
+            Icon(QuartierIcons.Star, contentDescription = null, tint = QuartierColors.SunDeep, modifier = Modifier.size(Dimens.star))
+            Text("${state.stars}", style = QuartierTheme.type.number)
         }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
             RoundIconButton(
-                TerrasseIcons.Album,
+                QuartierIcons.Album,
                 stringResource(Res.string.album_title),
                 { onEvent(HomeEvent.AlbumClicked) },
                 Modifier.testTag("carnet"),
             )
             RoundIconButton(
-                TerrasseIcons.Settings,
+                QuartierIcons.Settings,
                 stringResource(Res.string.settings_title),
                 { onEvent(HomeEvent.SettingsClicked) },
                 Modifier.testTag("reglages"),
@@ -186,17 +186,17 @@ private fun Journey(state: HomeUiState) {
         val beyond = state.level > Campaign.LEVELS
         Text(
             stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)),
-            style = TerrasseTheme.type.heading,
+            style = QuartierTheme.type.heading,
             textAlign = TextAlign.Center,
         )
         if (!beyond) {
             ProgressPill((Campaign.STAGE - state.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth(PILL_WIDTH))
-            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = TerrasseTheme.type.label)
+            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = QuartierTheme.type.label)
         }
-        state.nextRule?.let {
+        state.nextFeature?.let {
             Text(
                 stringResource(Res.string.upcoming, stringResource(it.label), Campaign.introducedAt(it)),
-                style = TerrasseTheme.type.label,
+                style = QuartierTheme.type.label,
                 textAlign = TextAlign.Center,
             )
         }
@@ -218,13 +218,13 @@ private fun Modes(
                 else -> stringResource(Res.string.game_daily)
             }
         ModeIcon(
-            if (state.dailyOpen) TerrasseIcons.Calendar else TerrasseIcons.Lock,
+            if (state.dailyOpen) QuartierIcons.Calendar else QuartierIcons.Lock,
             daily,
             "jour",
             enabled = state.dailyOpen && !state.dailyDone,
         ) { onEvent(HomeEvent.DailyClicked) }
-        ModeIcon(TerrasseIcons.Cards, stringResource(Res.string.game_free), "libre") { onEvent(HomeEvent.FreeClicked) }
-        ModeIcon(TerrasseIcons.Duo, stringResource(Res.string.game_duo), "deux") { onEvent(HomeEvent.DuoClicked) }
+        ModeIcon(QuartierIcons.Domino, stringResource(Res.string.game_free), "libre") { onEvent(HomeEvent.FreeClicked) }
+        ModeIcon(QuartierIcons.Duo, stringResource(Res.string.game_duo), "deux") { onEvent(HomeEvent.DuoClicked) }
     }
 }
 
@@ -245,7 +245,7 @@ private fun ModeIcon(
         RoundIconButton(icon, label, onClick, Modifier.testTag(tag), enabled = enabled, size = Dimens.modeIcon)
         Text(
             label,
-            style = TerrasseTheme.type.label,
+            style = QuartierTheme.type.label,
             textAlign = TextAlign.Center,
             maxLines = 2,
             modifier = Modifier.clearAndSetSemantics {},

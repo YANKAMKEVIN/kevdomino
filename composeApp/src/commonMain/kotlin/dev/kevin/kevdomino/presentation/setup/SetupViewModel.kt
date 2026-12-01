@@ -2,12 +2,10 @@ package dev.kevin.kevdomino.presentation.setup
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.kevin.kevdomino.domain.campaign.Campaign
 import dev.kevin.kevdomino.domain.campaign.FreeTable
+import dev.kevin.kevdomino.domain.model.Format
 import dev.kevin.kevdomino.domain.model.Opponent
 import dev.kevin.kevdomino.domain.model.Progress
-import dev.kevin.kevdomino.domain.model.Rule
-import dev.kevin.kevdomino.domain.model.RuleSet
 import dev.kevin.kevdomino.domain.model.TableSetup
 import dev.kevin.kevdomino.domain.usecase.NewSeedUseCase
 import dev.kevin.kevdomino.domain.usecase.ObserveProgressUseCase
@@ -24,8 +22,6 @@ data class SetupUiState(
     val setup: TableSetup,
     /** Une partie libre de ce genre (seul ou à deux) est en cours : on peut la reprendre. */
     val canResume: Boolean = false,
-    /** On peut encore ajouter un adversaire. */
-    val canAdd: Boolean = true,
     /** Parties libres gagnées et jouées contre les adversaires. */
     val wins: Int = 0,
     val played: Int = 0,
@@ -36,13 +32,17 @@ sealed interface SetupEvent {
         val opponent: Opponent,
     ) : SetupEvent
 
-    data class RuleToggled(
-        val rule: Rule,
+    data class PartnerChosen(
+        val opponent: Opponent,
     ) : SetupEvent
 
-    data object HandMinus : SetupEvent
+    data class FormatChosen(
+        val format: Format,
+    ) : SetupEvent
 
-    data object HandPlus : SetupEvent
+    data class TargetChosen(
+        val target: Int,
+    ) : SetupEvent
 
     data object PlayClicked : SetupEvent
 
@@ -51,7 +51,7 @@ sealed interface SetupEvent {
     data object BackClicked : SetupEvent
 }
 
-/** La partie libre : choisir ses adversaires (ou jouer à deux), ses règles et la taille des mains. */
+/** La partie libre : duel ou table à quatre, les voisins (et le partenaire), le score visé. */
 class SetupViewModel(
     private val duo: Boolean,
     observeProgress: ObserveProgressUseCase,
@@ -70,9 +70,9 @@ class SetupViewModel(
         val setup = state.value.setup
         when (event) {
             is SetupEvent.OpponentToggled -> saveSetup(FreeTable.toggle(setup, event.opponent))
-            is SetupEvent.RuleToggled -> saveSetup(setup.copy(rules = toggled(setup.rules, event.rule)))
-            SetupEvent.HandMinus -> saveSetup(setup.copy(handSize = setup.handSize - 1))
-            SetupEvent.HandPlus -> saveSetup(setup.copy(handSize = setup.handSize + 1))
+            is SetupEvent.PartnerChosen -> saveSetup(FreeTable.partner(setup, event.opponent))
+            is SetupEvent.FormatChosen -> saveSetup(FreeTable.format(setup, event.format))
+            is SetupEvent.TargetChosen -> saveSetup(FreeTable.normalize(setup.copy(target = event.target)))
             SetupEvent.PlayClicked -> navigator.replace(Route.Game(GameMode.Table(setup, newSeed())))
             SetupEvent.ResumeClicked ->
                 progress.value.table?.takeIf { it.setup.duo == duo }?.let {
@@ -82,18 +82,11 @@ class SetupViewModel(
         }
     }
 
-    private fun toggled(
-        rules: RuleSet,
-        rule: Rule,
-    ): RuleSet = RuleSet(if (rule in rules) rules.active - rule else rules.active + rule)
-
     private fun toUiState(p: Progress): SetupUiState {
-        val setup = if (duo) p.duo else p.solo
-        val max = Campaign.MAX_OPPONENTS - if (duo) 1 else 0
+        val setup = FreeTable.normalize(if (duo) p.duo else p.solo)
         return SetupUiState(
             setup = setup,
             canResume = p.table?.setup?.duo == duo,
-            canAdd = setup.opponents.size < max,
             wins = p.tableWins,
             played = p.tablePlayed,
         )

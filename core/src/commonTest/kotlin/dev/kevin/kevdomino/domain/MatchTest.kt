@@ -53,7 +53,7 @@ class MatchTest {
     }
 
     @Test
-    fun `une partie sauvegardee se rejoue a l'identique, manches comprises`() {
+    fun `une partie sauvegardee se rejoue a l'identique - manches comprises`() {
         val config = duel(21, target = 100, bot = Opponent.ABLAYE)
         val match = Match(config)
         playOut(match)
@@ -98,7 +98,7 @@ class MatchTest {
     }
 
     @Test
-    fun `apres une defaite, la regle a retenir depend de la derniere manche`() {
+    fun `apres une defaite - la regle a retenir depend de la derniere manche`() {
         val doubles =
             Match(
                 MatchConfig(
