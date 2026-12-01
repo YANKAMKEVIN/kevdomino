@@ -4,8 +4,8 @@
     python3 outils/sons.py      # régénère composeApp/src/commonMain/composeResources/files/sons/*.wav
 
 Le jeu lit ces fichiers avec les lecteurs du système (SoundPool, AVAudioEngine) : aucune synthèse en
-direct, donc aucun coût processeur pendant la partie. Tout est en gamme pentatonique de do : les sons
-du plateau tombent juste sur la musique.
+direct, donc aucun coût processeur pendant la partie. Les dominos claquent sur du bois ; les notes sont en
+gamme pentatonique de do, pour tomber juste sur la musique.
 """
 import pathlib
 import wave
@@ -78,49 +78,74 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
-    for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
+def claque(seconds: float = 0.12, tone: float = 1900.0) -> np.ndarray:
+    """Un domino d'os qui claque sur la table de bois : un clic sec et un corps boisé très court."""
+    x = t(seconds)
+    clic = passe_bas(bruit(seconds), 0.55) * np.exp(-x * 160)
+    bois = np.sin(2 * np.pi * 420 * x) * np.exp(-x * 45) + 0.5 * np.sin(2 * np.pi * tone * x) * np.exp(-x * 110)
+    return clic + 0.7 * bois
 
 
-def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+def pose_domino() -> None:
+    """Poser un domino : le claquement franc sur la table, comme au grin."""
+    ecrire("pose", claque(), 0.7)
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
-    x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
+def double() -> None:
+    """Poser un double : posé en travers, il claque deux fois, plus fort."""
+    mix = np.zeros(int(0.22 * RATE))
+    pose(mix, claque(0.12, 1700), 0.0)
+    pose(mix, claque(0.12, 2100), 0.07, 0.8)
+    ecrire("double", mix, 0.8)
 
 
-def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
+def boude() -> None:
+    """Bouder : on toque deux fois sur la table, du bout des doigts."""
+    mix = np.zeros(int(0.32 * RATE))
+    for at in (0.0, 0.14):
+        x = t(0.1)
+        toc = np.sin(2 * np.pi * 180 * x) * np.exp(-x * 40) + 0.3 * passe_bas(bruit(0.1), 0.2) * np.exp(-x * 80)
+        pose(mix, toc, at)
+    ecrire("boude", mix, 0.6)
+
+
+def domino() -> None:
+    """Domino ! Le dernier domino claque, et trois notes de sanza saluent la main vide."""
+    mix = np.zeros(int(0.7 * RATE))
+    pose(mix, claque(0.14, 1600), 0.0, 1.2)
+    for i, midi in enumerate((79, 84, 88)):
+        pose(mix, lamelle(midi, 0.45), 0.08 + i * 0.08, 0.7)
+    ecrire("domino", mix, 0.8)
+
+
+def ferme() -> None:
+    """Partie fermée : un loquet qui se referme, puis une note grave et ronde."""
+    mix = np.zeros(int(0.6 * RATE))
+    pose(mix, claque(0.08, 2600), 0.0)
+    pose(mix, lamelle(55, 0.5), 0.09, 0.8)
+    ecrire("ferme", mix, 0.65)
+
+
+def melange() -> None:
+    """Mélanger les dominos à plat sur la table : une pluie de petits clics qui s'apaise."""
+    mix = np.zeros(int(0.7 * RATE))
+    for i in range(22):
+        at = 0.6 * (i / 22) ** 1.3 + RNG.uniform(0, 0.015)
+        pose(mix, claque(0.06, 1500 + RNG.uniform(0, 1200)), at, 0.9 - i * 0.03)
+    ecrire("melange", mix, 0.55)
+
+
+def refus() -> None:
+    """Coup refusé : un « bong » sourd et court, sans agressivité."""
     x = t(0.22)
     f = 150 * np.exp(-x * 9) + 70
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
+    ecrire("refus", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
 
 
-def annuler() -> None:
-    """Retour en arrière : deux notes qui redescendent."""
-    mix = np.zeros(int(0.34 * RATE))
-    pose(mix, lamelle(76, 0.2), 0.0)
-    pose(mix, lamelle(72, 0.26), 0.08)
-    ecrire("annuler", mix, 0.6)
+def tour() -> None:
+    """À toi de jouer : une seule note douce de sanza."""
+    ecrire("tour", lamelle(76, 0.3), 0.45)
 
 
 def indice() -> None:
@@ -212,6 +237,8 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for old in OUT.glob("*.wav"):
+        old.unlink()
+    for build in (pose_domino, double, boude, domino, ferme, melange, refus, tour, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

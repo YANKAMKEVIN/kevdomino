@@ -20,7 +20,7 @@ fun main() {
     application {
         Window(
             onCloseRequest = ::exitApplication,
-            title = "Huit du maquis",
+            title = "Dominos du quartier",
             state = rememberWindowState(width = 400.dp, height = 860.dp),
         ) { App() }
     }

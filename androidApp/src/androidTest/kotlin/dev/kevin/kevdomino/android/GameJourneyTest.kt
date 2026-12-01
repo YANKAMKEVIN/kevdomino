@@ -16,7 +16,11 @@ import dev.kevin.kevdomino.domain.ai.SeatView
 import dev.kevin.kevdomino.domain.ai.Strategist
 import dev.kevin.kevdomino.domain.campaign.Campaign
 import dev.kevin.kevdomino.domain.model.Action
-import dev.kevin.kevdomino.domain.model.TableState
+import dev.kevin.kevdomino.domain.model.End
+import dev.kevin.kevdomino.domain.model.MatchConfig
+import dev.kevin.kevdomino.domain.model.MatchState
+import dev.kevin.kevdomino.domain.model.Tile
+import dev.kevin.kevdomino.domain.rules.Rules
 import dev.kevin.kevdomino.domain.session.Match
 import org.junit.After
 import org.junit.Assert.assertTrue
@@ -28,7 +32,7 @@ import java.io.File
 
 /**
  * Parcours complet sur un vrai Android : accueil, premier défi gagné en un geste, défis suivants joués
- * comme le conseiller (rejoués en miroir : la donne est reproductible), coup refusé, échec puis donne
+ * comme le conseiller (rejoués en miroir : la partie est reproductible), coup refusé, échec puis partie
  * rejouée, retour système (pause), reprise après fermeture, carnet et réglages. Mesure le temps jusqu'au
  * premier geste et prend une capture à chaque étape (récupérées par la CI).
  */
@@ -77,39 +81,77 @@ class GameJourneyTest {
         File(dir, "$name.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, it) }
     }
 
-    private val wise: (TableState) -> Action = { Strategist.choose(SeatView(it), counting = true) }
+    private val wise: (MatchState) -> Action = { Strategist.choose(SeatView(it), counting = true) }
 
-    private val stubborn: (TableState) -> Action = { if (it.drawn != null) Action.Pass else Action.Draw }
+    /** Un joueur distrait : il prend toujours le [k]-ième coup permis. */
+    private fun careless(k: Int): (MatchState) -> Action = { s ->
+        val legal = Rules.legal(s.round)
+        legal[(s.round.moves * CARELESS_MIX + k) % legal.size]
+    }
+
+    /** Une façon de jouer qui perd la partie [config], cherchée hors écran (la partie est reproductible). */
+    private fun losing(config: MatchConfig): (MatchState) -> Action {
+        val k =
+            (0 until CARELESS_TRIES).first { k ->
+                val m = Match(config)
+                while (!m.isOver) {
+                    while (m.botStep() != null) Unit
+                    if (m.isOver) break
+                    if (m.betweenRounds) m.nextRound() else m.human(careless(k)(m.state))
+                }
+                m.state.winner != 0
+            }
+        return careless(k)
+    }
+
+    private fun tileTag(tile: Tile) = "domino-${tile.low}-${tile.high}"
 
     /** Joue à l'écran les coups de [policy] en les rejouant sur [mirror], jusqu'à la fin ou [limit] coups. */
     private fun play(
         mirror: Match,
-        policy: (TableState) -> Action,
+        policy: (MatchState) -> Action,
         limit: Int = Int.MAX_VALUE,
     ) {
         var moves = 0
         while (!mirror.isOver && moves < limit) {
             while (mirror.botStep() != null) Unit
             if (mirror.isOver) break
-            rule.waitUntil(TIMEOUT) { rule.enabled("indice") }
-            val action = policy(mirror.state)
-            when (action) {
-                is Action.Play -> {
-                    if (action.announce) rule.tap("annonce")
-                    rule.tap("carte-${action.card.id}")
-                    if (rule.exists("choix-couleur")) rule.tap("couleur-${checkNotNull(action.suit).name.lowercase()}")
-                }
-                Action.Draw -> rule.tap("pioche")
-                Action.Pass -> rule.tap("passer")
+            if (mirror.betweenRounds) {
+                rule.tap("manche-suivante")
+                rule.waitGone("comptage")
+                mirror.nextRound()
+                continue
             }
-            mirror.human(action)
+            rule.waitUntil(TIMEOUT) { rule.enabled("indice") }
+            when (val action = policy(mirror.state)) {
+                is Action.Play -> {
+                    rule.tap(tileTag(action.tile))
+                    if (rule.exists("bout-gauche")) rule.tap(if (action.end == End.LEFT) "bout-gauche" else "bout-droit")
+                    mirror.human(action)
+                }
+                Action.Pass -> {
+                    rule.tap("bouder")
+                    mirror.human(action)
+                }
+            }
             moves++
         }
         if (mirror.isOver) rule.waitTag(if (mirror.state.winner == 0) "victoire" else "echec")
     }
 
+    /** Un défi : arrangé, avec les gestes de la main fantôme ; sinon comme Mami Adjoa. */
+    private fun policyFor(number: Int): (MatchState) -> Action {
+        val script =
+            Campaign
+                .challenge(number)
+                .tutorial
+                ?.script
+                ?.iterator() ?: return wise
+        return { if (script.hasNext()) script.next() else wise(it) }
+    }
+
     private fun win(number: Int) {
-        play(Match(Campaign.challenge(number).config), wise)
+        play(Match(Campaign.challenge(number).config), policyFor(number))
         rule.tap("suivant")
         rule.waitGone("victoire")
     }
@@ -127,25 +169,25 @@ class GameJourneyTest {
                     .tutorial
                     ?.script
                     ?.single() as Action.Play
-            ).card
-        rule.waitTag("carte-${first.id}")
+            ).tile
+        rule.waitTag(tileTag(first))
         val firstGesture = SystemClock.elapsedRealtime() - launchedAt
         assertTrue("Premier geste possible après $firstGesture ms", firstGesture < FIRST_GESTURE_MS)
         capture("02-defi-1")
-        rule.tap("carte-${first.id}")
+        rule.tap(tileTag(first))
         rule.waitTag("victoire")
         capture("03-victoire")
         rule.tap("suivant")
         rule.waitGone("victoire")
 
-        // Défi 2 : la carte en main ne va pas ; la toucher est refusé, et le bandeau dit pourquoi.
-        val refused = checkNotNull(Campaign.challenge(2).config.rig).hands[0].first()
-        rule.tap("carte-${refused.id}")
+        // Défi 2 : le double 6 ne va pas encore ; le toucher est refusé, et le bandeau dit pourquoi.
+        rule.tap(tileTag(Tile.of(6, 6)))
         capture("04-refus")
         win(2)
 
-        // Défi 3 : à force de ne rien poser, on perd ; l'échec s'explique et la donne se rejoue.
-        play(Match(Campaign.challenge(3).config), stubborn)
+        // Défi 3 : en jouant n'importe comment, on perd ; l'échec s'explique et la partie se rejoue.
+        val three = Campaign.challenge(3).config
+        play(Match(three), losing(three))
         rule.waitTag("echec")
         capture("05-echec")
         rule.tap("rejouer")
@@ -155,7 +197,7 @@ class GameJourneyTest {
         win(4)
         win(5)
 
-        // Défi 6 : un coup, retour système (pause), puis l'appli se ferme et reprend la donne.
+        // Défi 6 : un coup, retour système (pause), puis l'appli se ferme et reprend la partie.
         val six = Match(Campaign.challenge(6).config)
         play(six, wise, limit = 1)
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
@@ -195,5 +237,7 @@ class GameJourneyTest {
         const val TIMEOUT = 30_000L
         const val PNG_QUALITY = 100
         const val FIRST_GESTURE_MS = 10_000L
+        const val CARELESS_MIX = 7
+        const val CARELESS_TRIES = 60
     }
 }

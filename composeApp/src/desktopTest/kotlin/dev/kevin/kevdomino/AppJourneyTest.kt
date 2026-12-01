@@ -6,9 +6,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.onNodeWithTag
@@ -25,10 +27,13 @@ import dev.kevin.kevdomino.domain.ai.Strategist
 import dev.kevin.kevdomino.domain.campaign.Campaign
 import dev.kevin.kevdomino.domain.campaign.Daily
 import dev.kevin.kevdomino.domain.model.Action
+import dev.kevin.kevdomino.domain.model.End
+import dev.kevin.kevdomino.domain.model.MatchConfig
+import dev.kevin.kevdomino.domain.model.MatchState
 import dev.kevin.kevdomino.domain.model.Progress
-import dev.kevin.kevdomino.domain.model.TableConfig
-import dev.kevin.kevdomino.domain.model.TableState
+import dev.kevin.kevdomino.domain.model.Tile
 import dev.kevin.kevdomino.domain.repository.ProgressRepository
+import dev.kevin.kevdomino.domain.rules.Rules
 import dev.kevin.kevdomino.domain.session.Match
 import dev.kevin.kevdomino.domain.usecase.TodayUseCase
 import dev.kevin.kevdomino.presentation.AppConfig
@@ -51,12 +56,13 @@ import kotlin.time.Duration.Companion.minutes
 
 /**
  * Parcours de l'interface complète (bureau, écran de téléphone en portrait) : du premier lancement au
- * premier coffre, avec coup refusé, échec puis donne rejouée, pause, reprise, défi du jour, partie à
- * deux, carnet et réglages. Les coups sont ceux du conseiller, rejoués en miroir sur une donne en
- * Kotlin pur : la donne étant reproductible, le miroir et l'écran restent d'accord du début à la fin.
+ * premier coffre, avec coup refusé, échec puis partie rejouée, pause, reprise, défi du jour, partie à
+ * deux, carnet et réglages. Les coups sont ceux du conseiller, rejoués en miroir sur une partie en
+ * Kotlin pur : la partie étant reproductible, le miroir et l'écran restent d'accord du début à la fin.
  * Puis les contrôles d'ergonomie de la grille QA : écrans avant de jouer, taille des cibles, place du
  * bouton principal, aucun toucher sans effet.
  */
+@Suppress("TooManyFunctions")
 @OptIn(ExperimentalTestApi::class)
 class AppJourneyTest {
     @BeforeTest
@@ -96,19 +102,37 @@ class AppJourneyTest {
         waitForIdle()
     }
 
-    /** Le coup du conseiller (Kofi) : celui qui gagne chaque défi de la campagne. */
-    private val wise: (TableState) -> Action = { Strategist.choose(SeatView(it), counting = true) }
+    /** Le coup de Mami Adjoa, qui compte tout : celui qui gagne chaque défi de la campagne. */
+    private val wise: (MatchState) -> Action = { Strategist.choose(SeatView(it), counting = true) }
 
-    /** Le coup du joueur qui ne pose jamais rien : il pioche, puis passe. Il finit par perdre. */
-    private val stubborn: (TableState) -> Action = { if (it.drawn != null) Action.Pass else Action.Draw }
+    /** Un joueur distrait : il prend toujours le [k]-ième coup permis, à sa façon. */
+    private fun careless(k: Int): (MatchState) -> Action = { s ->
+        val legal = Rules.legal(s.round)
+        legal[(s.round.moves * CARELESS_MIX + k) % legal.size]
+    }
+
+    /** Une façon de jouer qui perd la partie [config] (cherchée hors écran : la partie est reproductible). */
+    private fun losing(config: MatchConfig): (MatchState) -> Action {
+        val found =
+            (0 until CARELESS_TRIES).firstOrNull { k ->
+                val m = Match(config)
+                while (!m.isOver) {
+                    while (m.botStep() != null) Unit
+                    if (m.isOver) break
+                    if (m.betweenRounds) m.nextRound() else m.human(careless(k)(m.state))
+                }
+                m.state.winner != 0
+            }
+        return careless(assertNotNull(found, "aucune façon de perdre trouvée"))
+    }
 
     /**
-     * Joue la donne [config] à l'écran avec [policy], en la rejouant en miroir ; s'arrête à la victoire ou à
-     * l'échec, ou après [limit] coups du joueur.
+     * Joue la partie [config] à l'écran avec [policy], en la rejouant en miroir ; s'arrête à la victoire ou
+     * à l'échec, ou après [limit] coups du joueur. Entre deux manches, « manche suivante ».
      */
     private fun ComposeUiTest.playDeal(
-        config: TableConfig,
-        policy: (TableState) -> Action,
+        config: MatchConfig,
+        policy: (MatchState) -> Action,
         limit: Int = Int.MAX_VALUE,
     ): Match {
         val mirror = Match(config)
@@ -116,6 +140,12 @@ class AppJourneyTest {
         while (!mirror.isOver && moves < limit) {
             while (mirror.botStep() != null) Unit
             if (mirror.isOver) break
+            if (mirror.betweenRounds) {
+                tap("manche-suivante")
+                waitGone("comptage")
+                mirror.nextRound()
+                continue
+            }
             waitUntil(timeoutMillis = TIMEOUT) { enabled("indice") }
             val action = policy(mirror.state)
             perform(action)
@@ -129,17 +159,40 @@ class AppJourneyTest {
     private fun ComposeUiTest.perform(action: Action) {
         when (action) {
             is Action.Play -> {
-                if (action.announce) tap("annonce")
-                tap("carte-${action.card.id}")
-                if (exists("choix-couleur")) tap("couleur-${assertNotNull(action.suit).name.lowercase()}")
+                tap(tileTag(action.tile))
+                if (exists("bout-gauche")) tap(if (action.end == End.LEFT) "bout-gauche" else "bout-droit")
             }
-            Action.Draw -> tap("pioche")
-            Action.Pass -> tap("passer")
+            Action.Pass -> tap("bouder")
         }
     }
 
-    private fun ComposeUiTest.win(config: TableConfig) {
+    private fun tileTag(tile: Tile) = "domino-${tile.low}-${tile.high}"
+
+    /** Joue un coup permis sans rien savoir de la partie : le premier domino qui va, sinon bouder. */
+    private fun ComposeUiTest.playAnything() {
+        val playable =
+            onAllNodes(hasStateDescription(PLAYABLE))
+                .fetchSemanticsNodes()
+                .mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
+                .firstOrNull { it.startsWith("domino-") }
+        if (playable == null) {
+            tap("bouder")
+        } else {
+            tap(playable)
+            if (exists("bout-gauche")) tap("bout-gauche")
+        }
+    }
+
+    private fun ComposeUiTest.win(config: MatchConfig) {
         val mirror = playDeal(config, wise)
+        assertEquals(0, mirror.state.winner)
+    }
+
+    /** Un défi arrangé se joue avec les gestes que montre la main fantôme. */
+    private fun ComposeUiTest.scripted(n: Int) {
+        val challenge = Campaign.challenge(n)
+        val script = assertNotNull(challenge.tutorial).script.iterator()
+        val mirror = playDeal(challenge.config, { if (script.hasNext()) script.next() else wise(it) })
         assertEquals(0, mirror.state.winner)
     }
 
@@ -165,29 +218,24 @@ class AppJourneyTest {
         assertTrue(exists("conseil"))
         val first = Campaign.challenge(1)
         assertEquals(1, first.tutorial?.script?.size)
-        tap("carte-${(first.tutorial?.script?.single() as Action.Play).card.id}")
+        tap(tileTag((first.tutorial?.script?.single() as Action.Play).tile))
         waitTag("victoire")
         assertEquals(2, progress.level)
         assertEquals(listOf(3), progress.stars)
         next()
 
-        // Défi 2 : la carte en main ne va pas ; la toucher est refusé et le bandeau dit pourquoi.
-        val two = Campaign.challenge(2)
-        val card =
-            two.config.rig!!
-                .hands[0]
-                .first()
-        tap("carte-${card.id}")
+        // Défi 2 : le double 6 ne va pas encore ; le toucher est refusé et le bandeau dit pourquoi.
+        tap(tileTag(Tile.of(6, 6)))
         assertTrue(exists("conseil"))
         assertNull(progress.run)
-        win(two.config)
+        scripted(2)
         next()
     }
 
-    /** Défi 3 : à force de ne rien poser, on perd ; l'échec s'explique et la même donne se rejoue d'un toucher. */
+    /** Défi 3 : en jouant n'importe comment, on perd ; l'échec s'explique et la même partie se rejoue d'un toucher. */
     private fun ComposeUiTest.loseThenReplay() {
         val three = Campaign.challenge(3)
-        val lost = playDeal(three.config, stubborn)
+        val lost = playDeal(three.config, losing(three.config))
         assertTrue(lost.state.winner != 0)
         assertTrue(exists("graine"))
         tap("rejouer")
@@ -197,7 +245,7 @@ class AppJourneyTest {
         next()
     }
 
-    /** Défi 4 : quelques coups, pause, accueil ; la donne est gardée et reprend là où elle en était. */
+    /** Défi 4 : un coup, pause, accueil ; la partie est gardée et reprend là où elle en était. */
     private fun ComposeUiTest.pauseThenResume() {
         val config = Campaign.challenge(4).config
         val mirror = playDeal(config, wise, limit = 1)
@@ -215,10 +263,15 @@ class AppJourneyTest {
         waitUntil(timeoutMillis = TIMEOUT) { enabled("indice") }
         tap("indice")
         waitUntil(timeoutMillis = TIMEOUT) { progress.run?.hints == 1 }
-        // La donne reprend : le miroir continue de la même position.
+        // La partie reprend : le miroir continue de la même position.
         while (!mirror.isOver) {
             while (mirror.botStep() != null) Unit
             if (mirror.isOver) break
+            if (mirror.betweenRounds) {
+                tap("manche-suivante")
+                mirror.nextRound()
+                continue
+            }
             waitUntil(timeoutMillis = TIMEOUT) { enabled("indice") }
             val action = wise(mirror.state)
             perform(action)
@@ -229,7 +282,7 @@ class AppJourneyTest {
         next()
     }
 
-    /** Jusqu'au défi 10 : le coffre de la première étape s'ouvre (et un nouveau dos de cartes). */
+    /** Jusqu'au défi 10 : le coffre de la première étape s'ouvre (et une nouvelle nappe). */
     private fun ComposeUiTest.reachFirstChest() {
         for (n in FIRST_FREE..Campaign.STAGE) {
             win(Campaign.challenge(n).config)
@@ -260,9 +313,11 @@ class AppJourneyTest {
         waitTag("ecran-table")
         tap("distribuer")
         waitTag("ecran-partie")
+        // Le plus gros double ouvre : si c'est le joueur 2, le téléphone passe d'abord.
+        waitUntil(timeoutMillis = TIMEOUT) { exists("passage") || enabled("indice") }
+        if (exists("passage")) tap("je-joue")
         waitUntil(timeoutMillis = TIMEOUT) { enabled("indice") }
-        tap("pioche")
-        if (enabled("passer")) tap("passer")
+        playAnything()
         waitTag("passage")
         tap("je-joue")
         waitGone("passage")
@@ -277,8 +332,8 @@ class AppJourneyTest {
         tap("carnet")
         waitTag("ecran-carnet")
         assertTrue(exists("etape-0"))
-        tap("dos-1")
-        assertEquals(1, progress.back)
+        tap("nappe-1")
+        assertEquals(1, progress.cloth)
         tap("retour")
         waitTag("ecran-accueil")
         tap("reglages")
@@ -307,7 +362,7 @@ class AppJourneyTest {
             assertTrue(center in MAIN_FROM..MAIN_TO, "bouton principal à ${center * PERCENT} % de la hauteur")
             assertTargets("accueil")
 
-            // Un toucher, et on joue : la table est le deuxième écran, et une carte suffit à gagner.
+            // Un toucher, et on joue : la table est le deuxième écran, et un domino suffit à gagner.
             tap("jouer")
             waitTag("ecran-partie")
             assertTargets("défi 1")
@@ -315,21 +370,21 @@ class AppJourneyTest {
             waitTag("pause-fenetre")
             assertTargets("pause")
             tap("reprendre")
-            val card =
+            val tile =
                 (
                     Campaign
                         .challenge(1)
                         .tutorial
                         ?.script
                         ?.single() as Action.Play
-                ).card
-            tap("carte-${card.id}")
+                ).tile
+            tap(tileTag(tile))
             waitTag("victoire")
             assertTargets("victoire")
         }
 
     @Test
-    fun `ergonomie - les cibles restent assez grandes avec les plus grosses mains et quatre joueurs`() =
+    fun `ergonomie - les cibles restent assez grandes a quatre - avec une longue chaine et au choix du bout`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
@@ -339,11 +394,17 @@ class AppJourneyTest {
                 tap("jouer")
                 waitTag("ecran-partie")
                 assertTargets("défi $level")
-                // Une main qui grossit à force de piocher : les cartes restent touchables, puis l'échec aussi.
-                playDeal(Campaign.challenge(level).config, stubborn, limit = GROW_MOVES)
-                assertTargets("défi $level, main pleine")
+                // La chaîne s'allonge et se resserre : les dominos et les bouts restent touchables.
+                playDeal(Campaign.challenge(level).config, wise, limit = GROW_MOVES)
+                assertTargets("défi $level, chaîne longue")
                 if (exists("echec")) {
                     tap("echec-accueil")
+                } else if (exists("victoire")) {
+                    tap("victoire-accueil")
+                } else if (exists("comptage")) {
+                    tap("manche-suivante")
+                    tap("pause")
+                    tap("accueil")
                 } else {
                     tap("pause")
                     tap("accueil")
@@ -396,7 +457,10 @@ class AppJourneyTest {
     private companion object {
         const val TIMEOUT = 20_000L
         const val FIRST_FREE = 5
-        const val GROW_MOVES = 12
+        const val GROW_MOVES = 5
+        const val CARELESS_MIX = 7
+        const val CARELESS_TRIES = 60
+        const val PLAYABLE = "va sur la chaîne"
         const val MIN_TARGET = 44
         const val MAIN_WIDTH = 240
         const val MAIN_HEIGHT = 52
