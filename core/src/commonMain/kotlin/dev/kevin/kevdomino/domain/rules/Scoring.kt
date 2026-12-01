@@ -22,7 +22,11 @@ object Scoring {
 
     /** Points restant dans les mains de chaque équipe. */
     fun teamPips(round: RoundState): List<Int> =
-        List(MatchConfig.TEAMS) { team -> round.hands.indices.filter { round.config.team(it) == team }.sumOf { pips(round.handOf(it)) } }
+        List(MatchConfig.TEAMS) { team ->
+            round.hands.indices
+                .filter { round.config.team(it) == team }
+                .sumOf { pips(round.handOf(it)) }
+        }
 
     /** Résultat d'une manche finie par [domino] (ou fermée si `null`). */
     fun result(

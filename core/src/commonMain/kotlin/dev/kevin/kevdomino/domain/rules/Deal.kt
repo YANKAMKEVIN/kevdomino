@@ -53,7 +53,7 @@ object Deal {
     /** La partie au début : première manche distribuée, scores à zéro. */
     fun initial(config: MatchConfig): MatchState {
         require(config.players == 2 || config.players == 4) { "Deux joueurs, ou quatre par équipes" }
-        return MatchState(config, deal(config, 0, null))
+        return MatchState(config, round(config, 0, null))
     }
 
     /**
@@ -61,7 +61,7 @@ object Deal {
      * quatorze autres dorment. La première manche s'ouvre avec le plus gros double (sinon le domino le
      * plus lourd) ; les suivantes, c'est [starter] (le gagnant de la manche d'avant) qui ouvre comme il veut.
      */
-    fun deal(
+    fun round(
         config: MatchConfig,
         round: Int,
         starter: Int?,

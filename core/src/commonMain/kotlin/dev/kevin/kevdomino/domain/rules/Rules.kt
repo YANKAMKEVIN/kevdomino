@@ -136,7 +136,7 @@ object Rules {
         if (state.status == Status.OVER) return Outcome.Refused(Refusal.GAME_OVER)
         if (!state.betweenRounds) return Outcome.Refused(Refusal.NOT_YOUR_TURN)
         val starter = Scoring.nextStarter(state)
-        val round = Deal.deal(state.config, state.round.round + 1, starter)
+        val round = Deal.round(state.config, state.round.round + 1, starter)
         val events = listOf<TableEvent>(TableEvent.Dealt(round.round, starter))
         return Outcome.Done(state.copy(round = round), events)
     }

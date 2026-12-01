@@ -123,7 +123,11 @@ object LineLayout {
         val right = Arm(c + RIGHT * half, RIGHT, DOWN, acrossOrigin, u, minX, maxX)
         val left = Arm(c + LEFT * half, LEFT, UP, acrossOrigin, u, minX, maxX)
         val rightPoses = line.tiles.drop(line.origin + 1).map { right.place(it, true) }
-        val leftPoses = line.tiles.take(line.origin).reversed().map { left.place(it, false) }
+        val leftPoses =
+            line.tiles
+                .take(line.origin)
+                .reversed()
+                .map { left.place(it, false) }
         return LineDrawing(leftPoses.reversed() + originPose + rightPoses, u, left.peek(), right.peek())
     }
 

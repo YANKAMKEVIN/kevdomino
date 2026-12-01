@@ -32,7 +32,11 @@ object FreeTable {
     fun normalize(setup: TableSetup): TableSetup {
         val need = setup.seatsForOpponents
         val taken = if (setup.format == Format.TEAMS && !setup.duo) setOf(setup.partner) else emptySet()
-        val chosen = setup.opponents.distinct().filterNot { it in taken }.take(need)
+        val chosen =
+            setup.opponents
+                .distinct()
+                .filterNot { it in taken }
+                .take(need)
         val fill = Opponent.entries.filterNot { it in chosen || it in taken }
         val opponents = (chosen + fill).take(need).sortedBy { it.ordinal }
         val target = setup.target.takeIf { it in TableSetup.TARGETS } ?: TableSetup.DEFAULT_TARGET

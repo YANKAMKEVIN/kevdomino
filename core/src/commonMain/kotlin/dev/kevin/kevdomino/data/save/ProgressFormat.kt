@@ -2,10 +2,10 @@ package dev.kevin.kevdomino.data.save
 
 import dev.kevin.kevdomino.domain.campaign.FreeTable
 import dev.kevin.kevdomino.domain.model.DailyProgress
+import dev.kevin.kevdomino.domain.model.Format
 import dev.kevin.kevdomino.domain.model.GameSettings
 import dev.kevin.kevdomino.domain.model.Opponent
 import dev.kevin.kevdomino.domain.model.Progress
-import dev.kevin.kevdomino.domain.model.Format
 import dev.kevin.kevdomino.domain.model.SavedTable
 import dev.kevin.kevdomino.domain.model.TableSetup
 import dev.kevin.kevdomino.domain.session.ActionCodec

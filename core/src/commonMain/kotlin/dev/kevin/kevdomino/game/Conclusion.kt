@@ -94,17 +94,7 @@ internal class Conclusion(
                 match.fingerprint,
             )
         return when (mode) {
-            is GameMode.Challenge -> {
-                if (first) deps.store.recordWin(mode.number, stars)
-                val n = mode.number
-                val onRoute = n <= Campaign.LEVELS
-                base.copy(
-                    title = (n * TITLE_STEP + stars) % VICTORY_TITLES,
-                    toChest = if (onRoute) Campaign.toNextChest(n) % Campaign.STAGE else 0,
-                    chest = if (onRoute && n % Campaign.STAGE == 0) n / Campaign.STAGE - 1 else -1,
-                    unlocks = Campaign.newFeatureAt(n + 1),
-                )
-            }
+            is GameMode.Challenge -> challengeWon(mode.number, stars, first, base)
             is GameMode.Daily -> {
                 if (first) deps.store.recordDailyWin(mode.day)
                 base.copy(
@@ -121,6 +111,23 @@ internal class Conclusion(
                 base.copy(title = (seed % VICTORY_TITLES).toInt())
             }
         }
+    }
+
+    /** Défi gagné : titre, coffre à venir et nouveauté qu'ouvre le défi suivant. */
+    private fun challengeWon(
+        n: Int,
+        stars: Int,
+        first: Boolean,
+        base: Overlay.Won,
+    ): Overlay.Won {
+        if (first) deps.store.recordWin(n, stars)
+        val onRoute = n <= Campaign.LEVELS
+        return base.copy(
+            title = (n * TITLE_STEP + stars) % VICTORY_TITLES,
+            toChest = if (onRoute) Campaign.toNextChest(n) % Campaign.STAGE else 0,
+            chest = if (onRoute && n % Campaign.STAGE == 0) n / Campaign.STAGE - 1 else -1,
+            unlocks = Campaign.newFeatureAt(n + 1),
+        )
     }
 
     private fun lost() {
