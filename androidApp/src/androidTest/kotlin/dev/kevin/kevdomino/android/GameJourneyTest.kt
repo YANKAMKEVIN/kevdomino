@@ -25,6 +25,9 @@ import dev.kevin.kevdomino.domain.model.MatchState
 import dev.kevin.kevdomino.domain.model.Tile
 import dev.kevin.kevdomino.domain.rules.Rules
 import dev.kevin.kevdomino.domain.session.Match
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
+import dev.kevin.kit.ui.AndroidStore
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -56,6 +59,8 @@ class GameJourneyTest {
             .edit()
             .clear()
             .commit()
+        // Le parcours ne dépend pas de la langue (repères de test), mais les captures restent en français.
+        LanguagePreference(AndroidStore(context, "kevdomino")).select(AppLanguage.FRENCH)
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
     }
