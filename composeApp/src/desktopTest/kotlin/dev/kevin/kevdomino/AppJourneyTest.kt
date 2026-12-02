@@ -41,6 +41,8 @@ import dev.kevin.kevdomino.domain.rules.Rules
 import dev.kevin.kevdomino.domain.session.Match
 import dev.kevin.kevdomino.domain.usecase.TodayUseCase
 import dev.kevin.kevdomino.presentation.AppConfig
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -75,7 +77,7 @@ class AppJourneyTest {
         startKoin {
             modules(
                 appModules(
-                    PlatformServices(MemoryStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
+                    PlatformServices(frenchStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
                     AppConfig(fast = true, version = "test"),
                 ),
             )
@@ -84,6 +86,9 @@ class AppJourneyTest {
 
     @AfterTest
     fun stop() = stopKoin()
+
+    /** Le parcours lit les textes français (état « va sur la chaîne ») : la langue est fixée, quelle que soit celle du poste. */
+    private fun frenchStore() = MemoryStore().also { LanguagePreference(it).select(AppLanguage.FRENCH) }
 
     private val progress: Progress
         get() =
