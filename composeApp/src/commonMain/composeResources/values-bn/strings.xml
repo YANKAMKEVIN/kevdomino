@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">চ্যালেঞ্জ %1$d চালিয়ে যান</string>
+    <string name="home_daily_locked">%1$dটি চ্যালেঞ্জের পর আজকের চ্যালেঞ্জ</string>
+    <string name="home_daily_done">আজকের চ্যালেঞ্জ জেতা হয়েছে</string>
+    <string name="upcoming">শিগগিরই: %1$s (চ্যালেঞ্জ %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$dটি চ্যালেঞ্জ পরে সিন্দুক</item>
+        <item quantity="other">আর %1$dটি চ্যালেঞ্জ পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">উঠোন</string>
+    <string name="stage_1">আমগাছের তলায়</string>
+    <string name="stage_2">সন্ধ্যার চায়ের আড্ডা</string>
+    <string name="stage_3">আসল খেলা</string>
+    <string name="stage_4">চারজনের টেবিল</string>
+    <string name="stage_5">বড় টুর্নামেন্ট</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_boude">পাস দেওয়া</string>
+    <string name="feature_boude_text">কিছুই না মিললে পাস দিন, আর খেলা বন্ধও হয়ে যেতে পারে।</string>
+    <string name="feature_points">পয়েন্ট</string>
+    <string name="feature_points_text">আগে সব ঘুঁটি শেষ করলে অন্যের হাতে থাকা পয়েন্ট আপনার: ৫০-এর খেলা।</string>
+    <string name="feature_hundred">১০০-এর খেলা</string>
+    <string name="feature_hundred_text">আসল খেলা: যে আগে ১০০ পয়েন্ট পায়, সে জেতে।</string>
+    <string name="feature_teams">চারজনের টেবিল</string>
+    <string name="feature_teams_text">দুইয়ের বিরুদ্ধে দুই: আপনার সঙ্গী বসে আপনার উল্টো দিকে।</string>
+    <string name="feature_tournament">বড় টুর্নামেন্ট</string>
+    <string name="feature_tournament_text">চারজনে, ১০০-এর খেলা, সামনে আদজোয়া খালা, যিনি সব হিসাব রাখেন।</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">চ্যালেঞ্জ %1$d</string>
+    <string name="game_daily">আজকের চ্যালেঞ্জ</string>
+    <string name="game_free">মুক্ত খেলা</string>
+    <string name="game_duo">দুজনে</string>
+    <string name="game_hard">কঠিন চ্যালেঞ্জ</string>
+    <string name="game_beyond">টুর্নামেন্টের পরে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_single_round">এক রাউন্ডেই</string>
+    <string name="game_score">%1$s %2$d – %3$d %4$s · %5$d পর্যন্ত</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">ইঙ্গিত</string>
+    <string name="tool_pass">আমি পাস</string>
+    <string name="tool_restart">আবার শুরু</string>
+
+    <!-- Dominos et table -->
+    <string name="tile_label">%1$d-%2$d</string>
+    <string name="tile_double">ডাবল %1$d</string>
+    <string name="end_left">বাঁ দিকে</string>
+    <string name="end_right">ডান দিকে</string>
+    <string name="end_target">%1$s রাখুন, %2$d-এর ওপর</string>
+    <string name="line_empty">টেবিল খালি: প্রথম ঘুঁটি মাঝখানে বসে</string>
+    <string name="line_label">সারিতে %3$dটি ঘুঁটি, খোলা মাথা: %1$d আর %2$d</string>
+    <string name="state_playable">সারিতে মেলে</string>
+    <string name="state_waiting">এখন মেলে না</string>
+    <string name="player_name">খেলোয়াড় %1$d</string>
+    <string name="team_us">আমরা</string>
+    <string name="team_them">ওরা</string>
+    <string name="bubble_pass">পাস!</string>
+    <string name="bubble_domino">ডমিনো!</string>
+    <string name="bubble_blocked">বন্ধ!</string>
+
+    <!-- Voisins -->
+    <string name="opponent_sekou">সেকু</string>
+    <string name="opponent_bintou">বিন্তু</string>
+    <string name="opponent_ablaye">আবলায়ে চাচা</string>
+    <string name="opponent_adjoa">আদজোয়া খালা</string>
+    <string name="opponent_sekou_text">সে আন্দাজে খেলে: যেকোনো একটা ঘুঁটি, পারলে বড়টা।</string>
+    <string name="opponent_bintou_text">সবসময় তাড়াহুড়ো: সে আগে নিজের সবচেয়ে বড় ঘুঁটিগুলো ছাড়ে।</string>
+    <string name="opponent_ablaye_text">সে হাতে নানা রকম সংখ্যা রাখে, যাতে কখনো পাস দিতে না হয়।</string>
+    <string name="opponent_adjoa_text">তিনি বেরিয়ে যাওয়া ঘুঁটি গোনেন: জানেন কে পাস দেবে, আর কখন খেলা বন্ধ করতে হবে।</string>
+
+    <!-- Bandeau -->
+    <string name="status_turn">আপনার পালা: একটা %1$d বা একটা %2$d</string>
+    <string name="status_turn_same">আপনার পালা: একটা %1$d, যেকোনো মাথায়</string>
+    <string name="status_open">আপনি শুরু করুন: %1$s রাখুন</string>
+    <string name="status_open_any">আপনি শুরু করুন: যে ঘুঁটি খুশি রাখুন</string>
+    <string name="status_choose_end">এই ঘুঁটি দুই মাথাতেই মেলে: কোন মাথায় রাখবেন, সেটা ছুঁয়ে দিন</string>
+    <string name="status_must_pass">%1$d বা %2$d কোনোটাতেই কিছু মেলে না: “আমি পাস” ছুঁয়ে দিন</string>
+    <string name="status_thinking">%1$s ভাবছে…</string>
+
+    <!-- Refus -->
+    <string name="refused_no_match">কোনো এক মাথার সংখ্যার সঙ্গে মিলতে হবে: %1$d বা %2$d</string>
+    <string name="refused_not_your_turn">আপনার পালার অপেক্ষা করুন</string>
+    <string name="refused_wrong_end">এই ঘুঁটি অন্য মাথায় যায়</string>
+    <string name="refused_must_open">এই রাউন্ড শুরু হয় %1$s দিয়ে</string>
+    <string name="refused_must_play">আপনার কাছে মেলার মতো ঘুঁটি আছে: কিছুই না মিললে তবেই পাস</string>
+    <string name="refused_not_in_hand">এই ঘুঁটি আপনার হাতে নেই</string>
+    <string name="refused_round_over">রাউন্ড শেষ: এবার গোনার পালা</string>
+    <string name="refused_game_over">খেলা শেষ</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_play">একই সংখ্যার সঙ্গে একই সংখ্যা: ঝলমলে ঘুঁটিটা ছুঁয়ে দিন।</string>
+    <string name="lesson_two_ends">সারির দুটো মাথা: আগে ঘুঁটি ছুঁয়ে দিন, তারপর যে মাথায় বসবে সেটা।</string>
+    <string name="lesson_boude">কিছুই মেলে না? “আমি পাস” ছুঁয়ে দিন: এবার পরের জনের পালা।</string>
+    <string name="lesson_points">শেষ ঘুঁটিটা রাখুন: অন্যের হাতে থাকা পয়েন্ট আপনার।</string>
+    <string name="lesson_closed">কেউই আর চাল দিতে না পারলে খেলা বন্ধ: সবচেয়ে হালকা হাত জেতে।</string>
+    <string name="lesson_partner">চারজনে খেললে সঙ্গী আপনার উল্টো দিকে: তার পয়েন্ট আপনার পয়েন্টের সঙ্গে যোগ হয়।</string>
+    <string name="lesson_count">বেরিয়ে যাওয়া ঘুঁটি গুনুন: এমন ঘুঁটি রাখুন যাতে প্রতিবেশীকে পাস দিতে হয়।</string>
+
+    <!-- Indices -->
+    <string name="hint_must_pass">কোনো মাথাতেই কোনো ঘুঁটি মেলে না: পাস দিন।</string>
+    <string name="hint_open">%1$s দিয়ে রাউন্ড শুরু করুন, এটা আপনার সবচেয়ে বড় ডাবল।</string>
+    <string name="hint_only">একটাই চাল সম্ভব: %1$s %2$s।</string>
+    <string name="hint_last">%1$s রাখুন: এটাই আপনার শেষ ঘুঁটি। ডমিনো!</string>
+    <string name="hint_starve">%1$s %2$s রাখুন: %3$s-এর কাছে আর কোনো %4$d নেই, পাস দিতেই হবে।</string>
+    <string name="hint_close">%1$s রাখুন: কেউই আর চাল দিতে পারবে না, আর আপনার হাতই সবচেয়ে হালকা।</string>
+    <string name="hint_double">%1$s %2$s রাখুন: ডাবল বসানো কঠিন, জায়গা থাকতে থাকতেই রেখে দিন।</string>
+    <string name="hint_heavy">%1$s %2$s রাখুন: শেষের আগেই বড় পয়েন্টগুলো ছেড়ে দিন।</string>
+    <string name="hint_keep">%1$s %2$s রাখুন: পরের জন্য হাতে নানা রকম সংখ্যা থেকে যাবে।</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_doubles">একটা ডাবল আপনার হাতে রয়ে গেছে। ডাবলগুলো আগে আগে রাখুন: ওগুলো বসানো কঠিন।</string>
+    <string name="tip_variety">আপনাকে বারবার পাস দিতে হয়েছে। নানা রকম সংখ্যা রাখুন, যাতে চাল দিতে পারেন।</string>
+    <string name="tip_count">খেলা আপনার বিপক্ষে বন্ধ হয়েছে। বন্ধ করার আগে বেরিয়ে যাওয়া ঘুঁটি গুনুন।</string>
+    <string name="tip_heavy">শেষে আপনার হাতে অনেক বেশি পয়েন্ট ছিল। বড় ঘুঁটিগুলো আগে রাখুন।</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">খেলা সংরক্ষিত: ফিরে এসে ঠিক যেমন ছিল তেমনই পাবেন।</string>
+    <string name="pause_rules">টেবিলের নিয়ম</string>
+    <string name="rule_match">এমন ঘুঁটি রাখুন যার সংখ্যা সারির দুই মাথার কোনো একটার সঙ্গে মেলে।</string>
+    <string name="rule_boude">কিছুই না মিললে পাস দিন। কেউই আর চাল দিতে না পারলে খেলা বন্ধ হয়ে যায়।</string>
+    <string name="rule_points">যে শেষ ঘুঁটিটা রাখে, সে অন্যদের হাতে থাকা পয়েন্ট পায়। খেলা বন্ধ হলে সবচেয়ে হালকা হাত পয়েন্ট পায়।</string>
+    <string name="rule_partner">চারজনে খেললে সঙ্গী উল্টো দিকে বসে: আপনারা একসঙ্গে পয়েন্ট গোনেন।</string>
+    <string name="rule_single">একটাই রাউন্ড: যে সেটা জেতে, সে-ই খেলা জেতে।</string>
+    <string name="rule_target">যে আগে %1$d পয়েন্ট পায়, সে খেলা জেতে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">খেলা আবার শুরু করুন</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- À deux -->
+    <string name="handover_title">খেলোয়াড় %1$d-এর পালা</string>
+    <string name="handover_text">না দেখে ফোনটা এগিয়ে দিন: আপনার হাত লুকানো আছে।</string>
+    <string name="handover_go">আমি, চলুন খেলি</string>
+
+    <!-- Comptage d'une manche -->
+    <string name="round_title">রাউন্ড %1$d</string>
+    <string name="round_domino">%1$s-এর ডমিনো: +%2$d</string>
+    <string name="round_blocked">বন্ধ! সবচেয়ে হালকা হাত: %1$s, +%2$d</string>
+    <string name="round_blocked_tie">বন্ধ, সমান সমান: কেউ পয়েন্ট পায় না</string>
+    <string name="round_hand">%1$s-এর হাতে %2$d পয়েন্ট রয়ে গেছে</string>
+    <string name="round_score">%1$s: %3$d-এর মধ্যে %2$d পয়েন্ট</string>
+    <string name="round_next">পরের রাউন্ড</string>
+
+    <!-- Issue -->
+    <string name="seed_line">খেলা নং %1$s · ছাপ %2$s</string>
+    <string name="lost_title">এই খেলা জিতল %1$s</string>
+    <string name="lost_score">স্কোর: %1$d – %2$d</string>
+    <string name="lost_replay">একই খেলা আবার খেলুন</string>
+    <string name="win_title_0">ডমিনো!</string>
+    <string name="win_title_1">দারুণ খেলেছেন!</string>
+    <string name="win_title_2">কুর্নিশ!</string>
+    <string name="win_title_3">অসাধারণ!</string>
+    <string name="win_title_4">অপরাজেয়!</string>
+    <string name="win_title_5">কী হাত!</string>
+    <string name="win_title_6">টেবিলের ওস্তাদ!</string>
+    <string name="win_title_7">চ্যাম্পিয়ন!</string>
+    <string name="win_praise_single">কোনো ইঙ্গিত ছাড়া, প্রথমবারেই।</string>
+    <string name="win_praise_3">%1$d – %2$d, কোনো ইঙ্গিত ছাড়া, একটাও রাউন্ড না হেরে।</string>
+    <string name="win_praise_hints">%1$d – %2$d, একটু সাহায্য নিয়ে।</string>
+    <plurals name="win_praise_lost">
+        <item quantity="one">%1$d – %2$d, %3$dটি রাউন্ড হেরেও।</item>
+        <item quantity="other">%1$d – %2$d, %3$dটি রাউন্ড হেরেও।</item>
+    </plurals>
+    <string name="win_continue">এগিয়ে চলুন</string>
+    <string name="win_new_deal">নতুন খেলা</string>
+    <string name="win_duo">সাবাশ, খেলোয়াড় %1$d! %2$d – %3$d।</string>
+    <string name="win_chest_open">“%1$s” ধাপের সিন্দুক খুলেছে: নতুন টেবিলক্লথ!</string>
+    <string name="win_unlock">পরের চ্যালেঞ্জে: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">একই ফোনে দুজন: প্রতি পালায় ফোনটা একে অপরকে দিন, অন্যজনের হাত লুকানো থাকে।</string>
+    <string name="setup_format">টেবিল</string>
+    <string name="setup_duel">মুখোমুখি</string>
+    <string name="setup_duel_text">একজনের বিরুদ্ধে একজন, প্রত্যেকের সাতটি ঘুঁটি, চোদ্দটি উল্টে রাখা থাকে।</string>
+    <string name="setup_teams">চারজনে</string>
+    <string name="setup_teams_text">দুইয়ের বিরুদ্ধে দুই, সঙ্গী উল্টো দিকে।</string>
+    <string name="setup_opponent">আপনার প্রতিপক্ষ</string>
+    <string name="setup_opponents">আপনার দুই প্রতিপক্ষ</string>
+    <string name="setup_partner">আপনার সঙ্গী</string>
+    <string name="setup_target">লক্ষ্য স্কোর</string>
+    <string name="setup_target_single">একটাই রাউন্ড</string>
+    <string name="setup_target_points">%1$d পয়েন্ট</string>
+    <string name="setup_play">খেলুন</string>
+    <string name="setup_resume">চলতি খেলা চালিয়ে যান</string>
+    <string name="setup_score">মুক্ত খেলা: %2$dটির মধ্যে %1$dটি জয়</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">এমন ঘুঁটি রাখুন যার সংখ্যা সারির দুই মাথার কোনো একটার সঙ্গে মেলে। যেগুলো মেলে, সেগুলো একটু উঁচু হয়ে ওঠে।</string>
+    <string name="how_2">কিছুই মেলে না? “আমি পাস” ছুঁয়ে দিন। কেউই আর চাল দিতে না পারলে খেলা বন্ধ হয়ে যায়।</string>
+    <string name="how_3">যে শেষ ঘুঁটিটা রাখে, সে অন্যদের হাতে থাকা পয়েন্ট পায়। খেলা চলে ১০০ পর্যন্ত।</string>
+    <string name="how_4">প্রতিটি খেলার নিজস্ব নম্বর আছে: একই নম্বর হুবহু একই ঘুঁটি আবার বাঁটে।</string>
+    <string name="settings_fair">এখানে কোনো বিজ্ঞাপন নেই, কেনাকাটা নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছে ফেলুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">খাতা</string>
+    <string name="album_progress">%1$d / %2$dটি চ্যালেঞ্জ</string>
+    <string name="album_locked">চ্যালেঞ্জ %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিল পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিল পাওয়া বাকি</string>
+    <string name="album_cloths">টেবিলক্লথ</string>
+    <string name="album_cloths_text">প্রতিটি সিন্দুক আফ্রিকান ছাপা কাপড়ের নতুন টেবিলক্লথ খোলে। যেটা পছন্দ, সেটা ছুঁয়ে দিন।</string>
+    <string name="album_cloth">টেবিলক্লথ নং %1$d</string>
+    <string name="album_cloth_locked">টেবিলক্লথ নং %1$d, এখনো বন্ধ</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">টুর্নামেন্টের পরে %1$dটি চ্যালেঞ্জ জয়</item>
+        <item quantity="other">টুর্নামেন্টের পরে %1$dটি চ্যালেঞ্জ জয়</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить испытание %1$d</string>
+    <string name="home_daily_locked">Испытание дня — после %1$d испытаний</string>
+    <string name="home_daily_done">Испытание дня пройдено</string>
+    <string name="upcoming">Скоро: %1$s (испытание %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d испытание</item>
+        <item quantity="few">Сундук через %1$d испытания</item>
+        <item quantity="many">Сундук через %1$d испытаний</item>
+        <item quantity="other">Сундук через %1$d испытания</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">Двор</string>
+    <string name="stage_1">Под манговым деревом</string>
+    <string name="stage_2">Вечерние посиделки за чаем</string>
+    <string name="stage_3">Настоящая партия</string>
+    <string name="stage_4">Стол на четверых</string>
+    <string name="stage_5">Большой турнир</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_boude">пропуск хода</string>
+    <string name="feature_boude_text">Если ничего не подходит, ты пропускаешь ход — и может выйти «рыба».</string>
+    <string name="feature_points">очки</string>
+    <string name="feature_points_text">Кто первым выложит все кости, получает очки, оставшиеся у соперника: партии до 50.</string>
+    <string name="feature_hundred">партия до 100</string>
+    <string name="feature_hundred_text">Настоящая партия: побеждает тот, кто первым наберёт 100 очков.</string>
+    <string name="feature_teams">стол на четверых</string>
+    <string name="feature_teams_text">Двое на двое: напарник сидит напротив тебя.</string>
+    <string name="feature_tournament">большой турнир</string>
+    <string name="feature_tournament_text">Вчетвером, до 100, против Мамы Аджоа, которая всё считает.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Испытание %1$d</string>
+    <string name="game_daily">Испытание дня</string>
+    <string name="game_free">Свободная игра</string>
+    <string name="game_duo">Вдвоём</string>
+    <string name="game_hard">Трудное испытание</string>
+    <string name="game_beyond">За пределами турнира</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_single_round">В один раунд</string>
+    <string name="game_score">%1$s %2$d – %3$d %4$s · до %5$d</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_pass">Пас</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Dominos et table -->
+    <string name="tile_label">%1$d-%2$d</string>
+    <string name="tile_double">дубль %1$d</string>
+    <string name="end_left">слева</string>
+    <string name="end_right">справа</string>
+    <string name="end_target">Положить %1$s, к %2$d</string>
+    <string name="line_empty">Стол пуст: первая кость кладётся в середину</string>
+    <string name="line_label">Цепочка, костей: %3$d, открытые концы: %1$d и %2$d</string>
+    <string name="state_playable">подходит к цепочке</string>
+    <string name="state_waiting">сейчас не подходит</string>
+    <string name="player_name">Игрок %1$d</string>
+    <string name="team_us">Мы</string>
+    <string name="team_them">Они</string>
+    <string name="bubble_pass">Пас!</string>
+    <string name="bubble_domino">Домино!</string>
+    <string name="bubble_blocked">Рыба!</string>
+
+    <!-- Voisins -->
+    <string name="opponent_sekou">Секу</string>
+    <string name="opponent_bintou">Бинту</string>
+    <string name="opponent_ablaye">Дядя Аблай</string>
+    <string name="opponent_adjoa">Мама Аджоа</string>
+    <string name="opponent_sekou_text">Играет наугад: любую кость, лучше покрупнее.</string>
+    <string name="opponent_bintou_text">Вечно торопится: первым делом избавляется от самых крупных костей.</string>
+    <string name="opponent_ablaye_text">Держит в руке разные числа, чтобы никогда не пасовать.</string>
+    <string name="opponent_adjoa_text">Считает вышедшие кости: знает, кто сейчас спасует и когда сделать «рыбу».</string>
+
+    <!-- Bandeau -->
+    <string name="status_turn">Твой ход: %1$d или %2$d</string>
+    <string name="status_turn_same">Твой ход: %1$d, с любого конца</string>
+    <string name="status_open">Ты открываешь: положи %1$s</string>
+    <string name="status_open_any">Ты открываешь: положи любую кость</string>
+    <string name="status_choose_end">Эта кость подходит к обоим концам: коснись нужного конца</string>
+    <string name="status_must_pass">Ни к %1$d, ни к %2$d ничего не подходит: нажми «Пас»</string>
+    <string name="status_thinking">%1$s думает…</string>
+
+    <!-- Refus -->
+    <string name="refused_no_match">Нужно то же число, что на одном из концов: %1$d или %2$d</string>
+    <string name="refused_not_your_turn">Подожди своего хода</string>
+    <string name="refused_wrong_end">Эта кость идёт к другому концу</string>
+    <string name="refused_must_open">Раунд открывает %1$s</string>
+    <string name="refused_must_play">У тебя есть подходящая кость: пасовать можно, только если ничего не подходит</string>
+    <string name="refused_not_in_hand">Этой кости нет у тебя в руке</string>
+    <string name="refused_round_over">Раунд окончен: считаем очки</string>
+    <string name="refused_game_over">Партия окончена</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_play">Одинаковое число к одинаковому: коснись сияющей кости.</string>
+    <string name="lesson_two_ends">У цепочки два конца: коснись кости, а потом конца, куда её положить.</string>
+    <string name="lesson_boude">Ничего не подходит? Нажми «Пас»: ход переходит к следующему.</string>
+    <string name="lesson_points">Выложи последнюю кость: тебе достанутся очки, оставшиеся у соперника.</string>
+    <string name="lesson_closed">Если больше никто не может ходить — это «рыба»: побеждает самая лёгкая рука.</string>
+    <string name="lesson_partner">Вчетвером напарник сидит напротив: его очки идут в общий счёт с твоими.</string>
+    <string name="lesson_count">Считай вышедшие кости: положи ту, из-за которой соседу придётся пасовать.</string>
+
+    <!-- Indices -->
+    <string name="hint_must_pass">Ни одна кость не подходит к концам: пасуй.</string>
+    <string name="hint_open">Открой раунд: положи %1$s, свой самый крупный дубль.</string>
+    <string name="hint_only">Возможен только один ход: %1$s %2$s.</string>
+    <string name="hint_last">Положи %1$s: это последняя. Домино!</string>
+    <string name="hint_starve">Положи %1$s %2$s: на %4$d ответить нечем — %3$s пропустит ход.</string>
+    <string name="hint_close">Положи %1$s: больше никто не сможет ходить, а у тебя самая лёгкая рука.</string>
+    <string name="hint_double">Положи %1$s %2$s: дубль трудно пристроить, клади, пока есть место.</string>
+    <string name="hint_heavy">Положи %1$s %2$s: избавься от крупных очков до конца раунда.</string>
+    <string name="hint_keep">Положи %1$s %2$s: так у тебя останутся разные числа на потом.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_doubles">У тебя в руке застрял дубль. Выкладывай дубли пораньше: их трудно пристроить.</string>
+    <string name="tip_variety">Пасовать пришлось часто. Держи в руке разные числа, чтобы было чем ходить.</string>
+    <string name="tip_count">«Рыба» сыграла против тебя. Прежде чем закрывать игру, посчитай вышедшие кости.</string>
+    <string name="tip_heavy">К концу у тебя в руке осталось слишком много очков. Выкладывай крупные кости первыми.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Партия сохранена: ты найдёшь её точно такой же.</string>
+    <string name="pause_rules">Правила стола</string>
+    <string name="rule_match">Клади кость с тем же числом, что на одном из двух концов цепочки.</string>
+    <string name="rule_boude">Если ничего не подходит, пасуешь. Когда никто больше не может ходить, это «рыба».</string>
+    <string name="rule_points">Кто выложит последнюю кость, получает очки, оставшиеся в других руках. При «рыбе» очки получает самая лёгкая рука.</string>
+    <string name="rule_partner">Вчетвером напарник сидит напротив: вы считаете очки вместе.</string>
+    <string name="rule_single">Всего один раунд: кто его выиграет, тот выиграет партию.</string>
+    <string name="rule_target">Побеждает тот, кто первым наберёт %1$d очков.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать партию заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- À deux -->
+    <string name="handover_title">Ход игрока %1$d</string>
+    <string name="handover_text">Передай телефон, не подглядывая: твоя рука скрыта.</string>
+    <string name="handover_go">Это я, играю</string>
+
+    <!-- Comptage d'une manche -->
+    <string name="round_title">Раунд %1$d</string>
+    <string name="round_domino">%1$s: домино! +%2$d</string>
+    <string name="round_blocked">Рыба! Самая лёгкая рука: %1$s, +%2$d</string>
+    <string name="round_blocked_tie">Рыба вничью: никто не получает очков</string>
+    <string name="round_hand">%1$s: в руке осталось очков — %2$d</string>
+    <string name="round_score">%1$s: %2$d из %3$d очков</string>
+    <string name="round_next">Следующий раунд</string>
+
+    <!-- Issue -->
+    <string name="seed_line">Партия № %1$s · отпечаток %2$s</string>
+    <string name="lost_title">%1$s выигрывает эту партию</string>
+    <string name="lost_score">Счёт: %1$d:%2$d</string>
+    <string name="lost_replay">Сыграть эту же партию ещё раз</string>
+    <string name="win_title_0">Домино!</string>
+    <string name="win_title_1">Отличная игра!</string>
+    <string name="win_title_2">Снимаю шляпу!</string>
+    <string name="win_title_3">Вот это да!</string>
+    <string name="win_title_4">Непобедимо!</string>
+    <string name="win_title_5">Какая рука!</string>
+    <string name="win_title_6">Хозяин стола!</string>
+    <string name="win_title_7">Чемпион!</string>
+    <string name="win_praise_single">Без подсказок, с первой попытки.</string>
+    <string name="win_praise_3">%1$d:%2$d, без подсказок и без проигранных раундов.</string>
+    <string name="win_praise_hints">%1$d:%2$d, с небольшой помощью.</string>
+    <plurals name="win_praise_lost">
+        <item quantity="one">%1$d:%2$d, несмотря на %3$d проигранный раунд.</item>
+        <item quantity="few">%1$d:%2$d, несмотря на %3$d проигранных раунда.</item>
+        <item quantity="many">%1$d:%2$d, несмотря на %3$d проигранных раундов.</item>
+        <item quantity="other">%1$d:%2$d, несмотря на %3$d проигранного раунда.</item>
+    </plurals>
+    <string name="win_continue">Дальше</string>
+    <string name="win_new_deal">Новая партия</string>
+    <string name="win_duo">Браво, игрок %1$d! %2$d:%3$d.</string>
+    <string name="win_chest_open">Сундук этапа «%1$s» открыт: новая скатерть!</string>
+    <string name="win_unlock">В следующем испытании: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Двое на одном телефоне: передавайте его друг другу каждый ход, рука соперника остаётся скрытой.</string>
+    <string name="setup_format">Стол</string>
+    <string name="setup_duel">Один на один</string>
+    <string name="setup_duel_text">Один на один, по семь костей у каждого, четырнадцать в базаре.</string>
+    <string name="setup_teams">Вчетвером</string>
+    <string name="setup_teams_text">Двое на двое, напарник напротив.</string>
+    <string name="setup_opponent">Твой соперник</string>
+    <string name="setup_opponents">Твои два соперника</string>
+    <string name="setup_partner">Твой напарник</string>
+    <string name="setup_target">Цель по очкам</string>
+    <string name="setup_target_single">Всего один раунд</string>
+    <string name="setup_target_points">%1$d очков</string>
+    <string name="setup_play">Играть</string>
+    <string name="setup_resume">Продолжить текущую партию</string>
+    <string name="setup_score">Свободные игры: выиграно %1$d из %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Клади кость с тем же числом, что на одном из двух концов цепочки. Подходящие кости приподнимаются.</string>
+    <string name="how_2">Ничего не подходит? Нажми «Пас». Когда никто больше не может ходить, это «рыба».</string>
+    <string name="how_3">Кто выложит последнюю кость, получает очки, оставшиеся в других руках. Игра идёт до 100.</string>
+    <string name="how_4">У каждой партии свой номер: тот же номер раздаёт ровно те же кости.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Блокнот</string>
+    <string name="album_progress">%1$d / %2$d испытаний</string>
+    <string name="album_locked">Откроется на испытании %1$d</string>
+    <string name="album_stamp_done">Печать получена</string>
+    <string name="album_stamp_todo">Печать ещё впереди</string>
+    <string name="album_cloths">Скатерти</string>
+    <string name="album_cloths_text">Каждый сундук открывает новую скатерть из африканской ткани. Выбери ту, что нравится.</string>
+    <string name="album_cloth">Скатерть № %1$d</string>
+    <string name="album_cloth_locked">Скатерть № %1$d, ещё закрыта</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d испытание выиграно за пределами турнира</item>
+        <item quantity="few">%1$d испытания выиграно за пределами турнира</item>
+        <item quantity="many">%1$d испытаний выиграно за пределами турнира</item>
+        <item quantity="other">%1$d испытания выиграно за пределами турнира</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

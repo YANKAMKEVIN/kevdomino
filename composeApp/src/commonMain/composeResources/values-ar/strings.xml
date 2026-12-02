@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة التحدي %1$d</string>
+    <string name="home_daily_locked">تحدي اليوم بعد الفوز بـ%1$d من التحديات</string>
+    <string name="home_daily_done">فزت بتحدي اليوم</string>
+    <string name="upcoming">قريبًا: %1$s (التحدي %2$d)</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d تحدٍّ</item>
+        <item quantity="one">صندوق بعد تحدٍّ واحد</item>
+        <item quantity="two">صندوق بعد تحدّيين</item>
+        <item quantity="few">صندوق بعد %1$d تحديات</item>
+        <item quantity="many">صندوق بعد %1$d تحديًا</item>
+        <item quantity="other">صندوق بعد %1$d تحدٍّ</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">الفناء</string>
+    <string name="stage_1">تحت شجرة المانجو</string>
+    <string name="stage_2">جلسة الشاي المسائية</string>
+    <string name="stage_3">اللعبة الحقيقية</string>
+    <string name="stage_4">طاولة الأربعة</string>
+    <string name="stage_5">البطولة الكبرى</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_boude">تمرير الدور</string>
+    <string name="feature_boude_text">عندما لا يناسبك أي حجر، تمرّر دورك، وقد تُقفل اللعبة.</string>
+    <string name="feature_points">النقاط</string>
+    <string name="feature_points_text">من ينهي أحجاره أولًا يربح النقاط الباقية في يد خصمه: اللعبة إلى 50.</string>
+    <string name="feature_hundred">اللعبة إلى 100</string>
+    <string name="feature_hundred_text">اللعبة الحقيقية: أول من يبلغ 100 نقطة يفوز.</string>
+    <string name="feature_teams">طاولة الأربعة</string>
+    <string name="feature_teams_text">اثنان ضد اثنين: شريكك يجلس قبالتك.</string>
+    <string name="feature_tournament">البطولة الكبرى</string>
+    <string name="feature_tournament_text">أربعة لاعبين حتى 100، في مواجهة ماما أدجوا التي تحسب كل شيء.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">التحدي %1$d</string>
+    <string name="game_daily">تحدي اليوم</string>
+    <string name="game_free">لعبة حرّة</string>
+    <string name="game_duo">لاعبان</string>
+    <string name="game_hard">تحدٍّ صعب</string>
+    <string name="game_beyond">ما بعد البطولة</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_single_round">جولة واحدة</string>
+    <string name="game_score">%1$s %2$d – %3$d %4$s · حتى %5$d</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_pass">أمرّر</string>
+    <string name="tool_restart">من جديد</string>
+
+    <!-- Dominos et table -->
+    <string name="tile_label">%1$d-%2$d</string>
+    <string name="tile_double">دبل %1$d</string>
+    <string name="end_left">على اليسار</string>
+    <string name="end_right">على اليمين</string>
+    <string name="end_target">ضعه %1$s، على الـ%2$d</string>
+    <string name="line_empty">الطاولة فارغة: أول حجر يوضع في الوسط</string>
+    <string name="line_label">سلسلة عدد أحجارها %3$d، طرفاها المفتوحان: %1$d و%2$d</string>
+    <string name="state_playable">يناسب السلسلة</string>
+    <string name="state_waiting">لا يناسب الآن</string>
+    <string name="player_name">اللاعب %1$d</string>
+    <string name="team_us">نحن</string>
+    <string name="team_them">هم</string>
+    <string name="bubble_pass">تمرير!</string>
+    <string name="bubble_domino">دومينو!</string>
+    <string name="bubble_blocked">قفلت!</string>
+
+    <!-- Voisins -->
+    <string name="opponent_sekou">سيكو</string>
+    <string name="opponent_bintou">بينتو</string>
+    <string name="opponent_ablaye">العم أبلاي</string>
+    <string name="opponent_adjoa">ماما أدجوا</string>
+    <string name="opponent_sekou_text">يلعب على هواه: أي حجر، ويفضّل الكبير.</string>
+    <string name="opponent_bintou_text">مستعجلة دائمًا: تتخلص من أكبر أحجارها أولًا.</string>
+    <string name="opponent_ablaye_text">يحتفظ بيد متنوعة كي لا يضطر إلى التمرير أبدًا.</string>
+    <string name="opponent_adjoa_text">تحسب الأحجار التي خرجت: تعرف من سيمرّر دوره، ومتى تُقفل اللعبة.</string>
+
+    <!-- Bandeau -->
+    <string name="status_turn">دورك: %1$d أو %2$d</string>
+    <string name="status_turn_same">دورك: %1$d، على أي طرف</string>
+    <string name="status_open">أنت تبدأ: ضع %1$s</string>
+    <string name="status_open_any">أنت تبدأ: ضع أي حجر تريده</string>
+    <string name="status_choose_end">هذا الحجر يناسب الطرفين: المس الطرف الذي تريد وضعه فيه</string>
+    <string name="status_must_pass">لا شيء يناسب الـ%1$d ولا الـ%2$d: المس «أمرّر»</string>
+    <string name="status_thinking">دور %1$s، لحظة تفكير…</string>
+
+    <!-- Refus -->
+    <string name="refused_no_match">يجب أن يحمل الرقم نفسه الذي على أحد الطرفين: %1$d أو %2$d</string>
+    <string name="refused_not_your_turn">انتظر دورك</string>
+    <string name="refused_wrong_end">هذا الحجر يوضع على الطرف الآخر</string>
+    <string name="refused_must_open">تُفتتح الجولة بـ%1$s</string>
+    <string name="refused_must_play">لديك حجر يناسب: لا تمرير إلا حين لا يناسب شيء</string>
+    <string name="refused_not_in_hand">هذا الحجر ليس في يدك</string>
+    <string name="refused_round_over">انتهت الجولة: حان وقت العدّ</string>
+    <string name="refused_game_over">انتهت اللعبة</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_play">الرقم مع مثله: المس الحجر اللامع.</string>
+    <string name="lesson_two_ends">للسلسلة طرفان: المس الحجر، ثم الطرف الذي يوضع فيه.</string>
+    <string name="lesson_boude">لا شيء يناسب؟ المس «أمرّر»: الدور للاعب التالي.</string>
+    <string name="lesson_points">ضع آخر أحجارك: تربح النقاط الباقية في يد خصمك.</string>
+    <string name="lesson_closed">إذا لم يعد أحد قادرًا على اللعب، تُقفل اللعبة: تفوز اليد الأخف.</string>
+    <string name="lesson_partner">في لعبة الأربعة يجلس شريكك قبالتك: نقاطه تُحسب مع نقاطك.</string>
+    <string name="lesson_count">احسب الأحجار التي خرجت: ضع الحجر الذي يجبر جارك على التمرير.</string>
+
+    <!-- Indices -->
+    <string name="hint_must_pass">لا يناسب أي حجر الطرفين: مرّر دورك.</string>
+    <string name="hint_open">افتتح الجولة بـ%1$s، أكبر دبل لديك.</string>
+    <string name="hint_only">حركة واحدة ممكنة: %1$s %2$s.</string>
+    <string name="hint_last">ضع %1$s: إنه آخر أحجارك. دومينو!</string>
+    <string name="hint_starve">ضع %1$s %2$s: لم يبقَ لدى %3$s أي %4$d، وسيفوته الدور.</string>
+    <string name="hint_close">ضع %1$s: لن يستطيع أحد اللعب بعده، ويدك هي الأخف.</string>
+    <string name="hint_double">ضع %1$s %2$s: الدبل صعب التصريف، ضعه ما دام له مكان.</string>
+    <string name="hint_heavy">ضع %1$s %2$s: تخلّص من النقاط الكبيرة قبل النهاية.</string>
+    <string name="hint_keep">ضع %1$s %2$s: تبقى لديك أرقام متنوعة لما بعد.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_doubles">بقي دبل في يدك. ضع الدبلات مبكرًا: فهي صعبة التصريف.</string>
+    <string name="tip_variety">اضطررت إلى التمرير كثيرًا. احتفظ بأرقام متنوعة لتتمكن من المتابعة.</string>
+    <string name="tip_count">أُقفلت اللعبة ضدك. احسب الأحجار التي خرجت قبل أن تُقفلها.</string>
+    <string name="tip_heavy">بقيت نقاط كثيرة في يدك في النهاية. ضع الأحجار الكبيرة أولًا.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة: ستجدها كما تركتها تمامًا.</string>
+    <string name="pause_rules">قواعد الطاولة</string>
+    <string name="rule_match">ضع حجرًا يحمل الرقم نفسه الذي على أحد طرفي السلسلة.</string>
+    <string name="rule_boude">إذا لم يناسبك شيء، تمرّر دورك. وحين لا يعود أحد قادرًا على اللعب، تُقفل اللعبة.</string>
+    <string name="rule_points">من يضع آخر أحجاره يربح النقاط الباقية في الأيدي الأخرى. وإذا أُقفلت اللعبة، تربح اليد الأخف.</string>
+    <string name="rule_partner">في لعبة الأربعة يجلس شريكك قبالتك: تحسبان النقاط معًا.</string>
+    <string name="rule_single">جولة واحدة فقط: من يفوز بها يفوز باللعبة.</string>
+    <string name="rule_target">أول من يبلغ %1$d نقطة يفوز باللعبة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">إعادة اللعبة من البداية</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- À deux -->
+    <string name="handover_title">دور اللاعب %1$d</string>
+    <string name="handover_text">مرّر الهاتف دون أن تنظر: يدك مخفية.</string>
+    <string name="handover_go">أنا هنا، لنلعب</string>
+
+    <!-- Comptage d'une manche -->
+    <string name="round_title">الجولة %1$d</string>
+    <string name="round_domino">دومينو لـ%1$s: +%2$d</string>
+    <string name="round_blocked">قفلت! اليد الأخف: %1$s، +%2$d</string>
+    <string name="round_blocked_tie">قفلت بالتعادل: لا أحد يسجّل</string>
+    <string name="round_hand">النقاط الباقية مع %1$s: %2$d</string>
+    <string name="round_score">%1$s: %2$d من %3$d نقطة</string>
+    <string name="round_next">الجولة التالية</string>
+
+    <!-- Issue -->
+    <string name="seed_line">اللعبة رقم %1$s · البصمة %2$s</string>
+    <string name="lost_title">الفوز في هذه اللعبة لـ%1$s</string>
+    <string name="lost_score">النتيجة: %1$d مقابل %2$d</string>
+    <string name="lost_replay">إعادة اللعبة نفسها</string>
+    <string name="win_title_0">دومينو!</string>
+    <string name="win_title_1">لعب رائع!</string>
+    <string name="win_title_2">أرفع لك القبعة!</string>
+    <string name="win_title_3">قوي جدًا!</string>
+    <string name="win_title_4">لا يُقهر!</string>
+    <string name="win_title_5">يا لها من يد!</string>
+    <string name="win_title_6">سيّد الطاولة!</string>
+    <string name="win_title_7">بطل!</string>
+    <string name="win_praise_single">بلا تلميح، ومن أول محاولة.</string>
+    <string name="win_praise_3">%1$d مقابل %2$d، بلا تلميح ولا جولة خاسرة.</string>
+    <string name="win_praise_hints">%1$d مقابل %2$d، مع قليل من المساعدة.</string>
+    <plurals name="win_praise_lost">
+        <item quantity="zero">%1$d مقابل %2$d، رغم خسارة %3$d جولة.</item>
+        <item quantity="one">%1$d مقابل %2$d، رغم خسارة جولة واحدة.</item>
+        <item quantity="two">%1$d مقابل %2$d، رغم خسارة جولتين.</item>
+        <item quantity="few">%1$d مقابل %2$d، رغم خسارة %3$d جولات.</item>
+        <item quantity="many">%1$d مقابل %2$d، رغم خسارة %3$d جولة.</item>
+        <item quantity="other">%1$d مقابل %2$d، رغم خسارة %3$d جولة.</item>
+    </plurals>
+    <string name="win_continue">متابعة</string>
+    <string name="win_new_deal">لعبة جديدة</string>
+    <string name="win_duo">أحسنت يا لاعب %1$d! %2$d مقابل %3$d.</string>
+    <string name="win_chest_open">فُتح صندوق مرحلة «%1$s»: مفرش جديد!</string>
+    <string name="win_unlock">في التحدي القادم: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">لاعبان على الهاتف نفسه: تتبادلانه في كل دور، وتبقى يد الآخر مخفية.</string>
+    <string name="setup_format">الطاولة</string>
+    <string name="setup_duel">وجهًا لوجه</string>
+    <string name="setup_duel_text">واحد ضد واحد، سبعة أحجار لكل لاعب، وأربعة عشر حجرًا نائمة.</string>
+    <string name="setup_teams">أربعة لاعبين</string>
+    <string name="setup_teams_text">اثنان ضد اثنين، والشريك قبالتك.</string>
+    <string name="setup_opponent">خصمك</string>
+    <string name="setup_opponents">خصماك</string>
+    <string name="setup_partner">شريكك</string>
+    <string name="setup_target">النتيجة المطلوبة</string>
+    <string name="setup_target_single">جولة واحدة فقط</string>
+    <string name="setup_target_points">%1$d نقطة</string>
+    <string name="setup_play">العب</string>
+    <string name="setup_resume">متابعة اللعبة الجارية</string>
+    <string name="setup_score">الألعاب الحرّة: فزت بـ%1$d من %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">ضع حجرًا يحمل الرقم نفسه الذي على أحد طرفي السلسلة. الأحجار التي تناسب ترتفع قليلًا.</string>
+    <string name="how_2">لا شيء يناسب؟ المس «أمرّر». وحين لا يعود أحد قادرًا على اللعب، تُقفل اللعبة.</string>
+    <string name="how_3">من يضع آخر أحجاره يربح النقاط الباقية في الأيدي الأخرى. تُلعب اللعبة حتى 100.</string>
+    <string name="how_4">لكل لعبة رقمها: الرقم نفسه يوزّع الأحجار نفسها تمامًا.</string>
+    <string name="settings_fair">لا إعلانات هنا، ولا مشتريات، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">الدفتر</string>
+    <string name="album_progress">%1$d / %2$d من التحديات</string>
+    <string name="album_locked">يُفتح في التحدي %1$d</string>
+    <string name="album_stamp_done">ختم مكتسب</string>
+    <string name="album_stamp_todo">ختم ينتظرك</string>
+    <string name="album_cloths">المفارش</string>
+    <string name="album_cloths_text">كل صندوق يفتح مفرشًا جديدًا من القماش الأفريقي. المس المفرش الذي تريده.</string>
+    <string name="album_cloth">المفرش رقم %1$d</string>
+    <string name="album_cloth_locked">المفرش رقم %1$d، ما زال مقفلًا</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">%1$d تحدٍّ فزت به بعد البطولة</item>
+        <item quantity="one">تحدٍّ واحد فزت به بعد البطولة</item>
+        <item quantity="two">تحدّيان فزت بهما بعد البطولة</item>
+        <item quantity="few">%1$d تحديات فزت بها بعد البطولة</item>
+        <item quantity="many">%1$d تحديًا فزت به بعد البطولة</item>
+        <item quantity="other">%1$d تحدٍّ فزت به بعد البطولة</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

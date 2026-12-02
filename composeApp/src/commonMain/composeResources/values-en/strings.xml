@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume challenge %1$d</string>
+    <string name="home_daily_locked">Challenge of the day after %1$d challenges</string>
+    <string name="home_daily_done">Challenge of the day won</string>
+    <string name="upcoming">Coming soon: %1$s (challenge %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d challenge</item>
+        <item quantity="other">Chest in %1$d challenges</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">The Yard</string>
+    <string name="stage_1">Under the Mango Tree</string>
+    <string name="stage_2">The Evening Tea Circle</string>
+    <string name="stage_3">The Real Game</string>
+    <string name="stage_4">The Table for Four</string>
+    <string name="stage_5">The Grand Tournament</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_boude">passing</string>
+    <string name="feature_boude_text">When nothing fits, you pass, and the game can get blocked.</string>
+    <string name="feature_points">points</string>
+    <string name="feature_points_text">Going out scores the points left in the other hand: games to 50.</string>
+    <string name="feature_hundred">games to 100</string>
+    <string name="feature_hundred_text">The real game: first to 100 points wins.</string>
+    <string name="feature_teams">the table for four</string>
+    <string name="feature_teams_text">Two against two: your partner sits across from you.</string>
+    <string name="feature_tournament">the grand tournament</string>
+    <string name="feature_tournament_text">Four players, games to 100, against Mama Adjoa, who counts everything.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Challenge %1$d</string>
+    <string name="game_daily">Challenge of the day</string>
+    <string name="game_free">Free game</string>
+    <string name="game_duo">Two players</string>
+    <string name="game_hard">Tough challenge</string>
+    <string name="game_beyond">Beyond the tournament</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_single_round">Single round</string>
+    <string name="game_score">%1$s %2$d – %3$d %4$s · to %5$d</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">Hint</string>
+    <string name="tool_pass">I pass</string>
+    <string name="tool_restart">Start over</string>
+
+    <!-- Dominos et table -->
+    <string name="tile_label">the %1$d-%2$d</string>
+    <string name="tile_double">the double %1$d</string>
+    <string name="end_left">on the left</string>
+    <string name="end_right">on the right</string>
+    <string name="end_target">Play %1$s, on the %2$d</string>
+    <string name="line_empty">Empty table: the first domino goes in the middle</string>
+    <string name="line_label">Chain of %3$d dominoes, open ends: %1$d and %2$d</string>
+    <string name="state_playable">fits the chain</string>
+    <string name="state_waiting">doesn't fit right now</string>
+    <string name="player_name">Player %1$d</string>
+    <string name="team_us">Us</string>
+    <string name="team_them">Them</string>
+    <string name="bubble_pass">Pass!</string>
+    <string name="bubble_domino">Domino!</string>
+    <string name="bubble_blocked">Blocked!</string>
+
+    <!-- Voisins -->
+    <string name="opponent_sekou">Sékou</string>
+    <string name="opponent_bintou">Bintou</string>
+    <string name="opponent_ablaye">Uncle Ablaye</string>
+    <string name="opponent_adjoa">Mama Adjoa</string>
+    <string name="opponent_sekou_text">He plays on instinct: a random domino, preferably a big one.</string>
+    <string name="opponent_bintou_text">Always in a hurry: she gets rid of her biggest dominoes first.</string>
+    <string name="opponent_ablaye_text">He keeps a varied hand so he never has to pass.</string>
+    <string name="opponent_adjoa_text">She counts the dominoes played: she knows who will have to pass, and when to block the game.</string>
+
+    <!-- Bandeau -->
+    <string name="status_turn">Your turn: a %1$d or a %2$d</string>
+    <string name="status_turn_same">Your turn: a %1$d, on either end</string>
+    <string name="status_open">Your turn to open: play %1$s</string>
+    <string name="status_open_any">Your turn to open: play any domino you like</string>
+    <string name="status_choose_end">This domino fits both ends: tap the end where it should go</string>
+    <string name="status_must_pass">Nothing fits on the %1$d or the %2$d: tap “I pass”</string>
+    <string name="status_thinking">%1$s is thinking…</string>
+
+    <!-- Refus -->
+    <string name="refused_no_match">It needs the same number as one end: %1$d or %2$d</string>
+    <string name="refused_not_your_turn">Wait for your turn</string>
+    <string name="refused_wrong_end">This domino goes on the other end</string>
+    <string name="refused_must_open">The round opens with %1$s</string>
+    <string name="refused_must_play">You have a domino that fits: you can only pass when nothing does</string>
+    <string name="refused_not_in_hand">That domino isn't in your hand</string>
+    <string name="refused_round_over">The round is over: time to count</string>
+    <string name="refused_game_over">The game is over</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_play">Same number against same number: tap the shining domino.</string>
+    <string name="lesson_two_ends">The chain has two ends: tap the domino, then the end where it goes.</string>
+    <string name="lesson_boude">Nothing fits? Tap “I pass”: it's the next player's turn.</string>
+    <string name="lesson_points">Play your last domino: you score the points left in the other hand.</string>
+    <string name="lesson_closed">If nobody can play any more, the game is blocked: the lightest hand wins.</string>
+    <string name="lesson_partner">With four players, your partner sits across from you: their points count with yours.</string>
+    <string name="lesson_count">Count the dominoes played: put down the one that makes your neighbour pass.</string>
+
+    <!-- Indices -->
+    <string name="hint_must_pass">No domino fits either end: pass.</string>
+    <string name="hint_open">Open the round with %1$s, your biggest double.</string>
+    <string name="hint_only">Only one move possible: %1$s %2$s.</string>
+    <string name="hint_last">Play %1$s: it's your last one. Domino!</string>
+    <string name="hint_starve">Play %1$s %2$s: %3$s has no %4$d left and will have to pass.</string>
+    <string name="hint_close">Play %1$s: nobody will be able to play, and your hand is the lightest.</string>
+    <string name="hint_double">Play %1$s %2$s: doubles are hard to place, so put it down while it still fits.</string>
+    <string name="hint_heavy">Play %1$s %2$s: get rid of your big points before the end.</string>
+    <string name="hint_keep">Play %1$s %2$s: you keep a good mix of numbers for later.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_doubles">A double got stuck in your hand. Play your doubles early: they're hard to place.</string>
+    <string name="tip_variety">You had to pass a lot. Keep a good mix of numbers so you can follow.</string>
+    <string name="tip_count">The game got blocked against you. Count the dominoes played before you block it.</string>
+    <string name="tip_heavy">Too many points left in your hand at the end. Play the big dominoes first.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved: you'll find it just as you left it.</string>
+    <string name="pause_rules">Table rules</string>
+    <string name="rule_match">Play a domino with the same number as one of the two ends of the chain.</string>
+    <string name="rule_boude">If nothing fits, you pass. When nobody can play any more, the game is blocked.</string>
+    <string name="rule_points">Whoever plays their last domino scores the points left in the other hands. Blocked game: the lightest hand scores.</string>
+    <string name="rule_partner">With four players, your partner sits across from you: you score together.</string>
+    <string name="rule_single">A single round: whoever wins it wins the game.</string>
+    <string name="rule_target">First to %1$d points wins the game.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Restart the game</string>
+    <string name="pause_home">Home</string>
+
+    <!-- À deux -->
+    <string name="handover_title">Player %1$d's turn</string>
+    <string name="handover_text">Pass the phone without peeking: your hand is hidden.</string>
+    <string name="handover_go">It's me, let's play</string>
+
+    <!-- Comptage d'une manche -->
+    <string name="round_title">Round %1$d</string>
+    <string name="round_domino">Domino for %1$s: +%2$d</string>
+    <string name="round_blocked">Blocked! Lightest hand: %1$s, +%2$d</string>
+    <string name="round_blocked_tie">Blocked with a tie: nobody scores</string>
+    <string name="round_hand">%1$s is left with %2$d points</string>
+    <string name="round_score">%1$s: %2$d of %3$d points</string>
+    <string name="round_next">Next round</string>
+
+    <!-- Issue -->
+    <string name="seed_line">Game no. %1$s · fingerprint %2$s</string>
+    <string name="lost_title">%1$s wins this game</string>
+    <string name="lost_score">Score: %1$d to %2$d</string>
+    <string name="lost_replay">Replay the same game</string>
+    <string name="win_title_0">Domino!</string>
+    <string name="win_title_1">Well played!</string>
+    <string name="win_title_2">Hats off!</string>
+    <string name="win_title_3">Too good!</string>
+    <string name="win_title_4">Unbeatable!</string>
+    <string name="win_title_5">What a hand!</string>
+    <string name="win_title_6">The boss!</string>
+    <string name="win_title_7">Champion!</string>
+    <string name="win_praise_single">No hints, first try.</string>
+    <string name="win_praise_3">%1$d to %2$d, with no hints and no round lost.</string>
+    <string name="win_praise_hints">%1$d to %2$d, with a little help.</string>
+    <plurals name="win_praise_lost">
+        <item quantity="one">%1$d to %2$d, despite %3$d round lost.</item>
+        <item quantity="other">%1$d to %2$d, despite %3$d rounds lost.</item>
+    </plurals>
+    <string name="win_continue">Continue</string>
+    <string name="win_new_deal">New game</string>
+    <string name="win_duo">Well done, player %1$d! %2$d to %3$d.</string>
+    <string name="win_chest_open">Chest of “%1$s” opened: a new tablecloth!</string>
+    <string name="win_unlock">Next challenge: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Two players on the same phone: you pass it back and forth each turn, and the other hand stays hidden.</string>
+    <string name="setup_format">The table</string>
+    <string name="setup_duel">Head to head</string>
+    <string name="setup_duel_text">One against one, seven dominoes each, fourteen left sleeping.</string>
+    <string name="setup_teams">Four players</string>
+    <string name="setup_teams_text">Two against two, your partner across from you.</string>
+    <string name="setup_opponent">Your opponent</string>
+    <string name="setup_opponents">Your two opponents</string>
+    <string name="setup_partner">Your partner</string>
+    <string name="setup_target">Target score</string>
+    <string name="setup_target_single">A single round</string>
+    <string name="setup_target_points">%1$d points</string>
+    <string name="setup_play">Play</string>
+    <string name="setup_resume">Resume the current game</string>
+    <string name="setup_score">Free games: %1$d won out of %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Play a domino with the same number as one of the two ends of the chain. The dominoes that fit lift up.</string>
+    <string name="how_2">Nothing fits? Tap “I pass”. When nobody can play any more, the game is blocked.</string>
+    <string name="how_3">Whoever plays their last domino scores the points left in the other hands. Games are played to 100.</string>
+    <string name="how_4">Every game has its own number: the same number deals exactly the same dominoes again.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Notebook</string>
+    <string name="album_progress">%1$d / %2$d challenges</string>
+    <string name="album_locked">Opens at challenge %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <string name="album_cloths">Tablecloths</string>
+    <string name="album_cloths_text">Each chest unlocks a new wax-print tablecloth. Tap the one you want.</string>
+    <string name="album_cloth">Tablecloth no. %1$d</string>
+    <string name="album_cloth_locked">Tablecloth no. %1$d, still locked</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d challenge won beyond the tournament</item>
+        <item quantity="other">%1$d challenges won beyond the tournament</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>
