@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">چیلنج %1$d جاری رکھیں</string>
+    <string name="home_daily_locked">%1$d چیلنجوں کے بعد آج کا چیلنج</string>
+    <string name="home_daily_done">آج کا چیلنج جیت لیا</string>
+    <string name="upcoming">جلد آ رہا ہے: %1$s (چیلنج %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d چیلنج بعد صندوق</item>
+        <item quantity="other">%1$d چیلنج بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">آنگن</string>
+    <string name="stage_1">آم کے پیڑ تلے</string>
+    <string name="stage_2">شام کی چائے کی بیٹھک</string>
+    <string name="stage_3">اصل بازی</string>
+    <string name="stage_4">چار کی میز</string>
+    <string name="stage_5">بڑا ٹورنامنٹ</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_boude">پاس کرنا</string>
+    <string name="feature_boude_text">جب کچھ نہ لگے تو پاس کریں، اور بازی بند بھی ہو سکتی ہے۔</string>
+    <string name="feature_points">پوائنٹ</string>
+    <string name="feature_points_text">سب سے پہلے گوٹیاں ختم کرنے پر دوسرے کے ہاتھ میں بچے پوائنٹ ملتے ہیں: 50 کی بازی۔</string>
+    <string name="feature_hundred">100 کی بازی</string>
+    <string name="feature_hundred_text">اصل بازی: جو پہلے 100 پوائنٹ بنائے، وہ جیتے۔</string>
+    <string name="feature_teams">چار کی میز</string>
+    <string name="feature_teams_text">دو کے مقابلے میں دو: آپ کا ساتھی آپ کے سامنے بیٹھتا ہے۔</string>
+    <string name="feature_tournament">بڑا ٹورنامنٹ</string>
+    <string name="feature_tournament_text">چار کھلاڑی، 100 کی بازی، سامنے ادجوا اماں، جو سب کچھ گنتی ہیں۔</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">چیلنج %1$d</string>
+    <string name="game_daily">آج کا چیلنج</string>
+    <string name="game_free">کھلی بازی</string>
+    <string name="game_duo">دو کھلاڑی</string>
+    <string name="game_hard">کڑا چیلنج</string>
+    <string name="game_beyond">ٹورنامنٹ سے آگے</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_single_round">ایک ہی راؤنڈ</string>
+    <string name="game_score">%1$s %2$d – %3$d %4$s · %5$d تک</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_pass">میں پاس</string>
+    <string name="tool_restart">دوبارہ شروع</string>
+
+    <!-- Dominos et table -->
+    <string name="tile_label">%1$d-%2$d</string>
+    <string name="tile_double">ڈبل %1$d</string>
+    <string name="end_left">بائیں طرف</string>
+    <string name="end_right">دائیں طرف</string>
+    <string name="end_target">%1$s رکھیں، %2$d پر</string>
+    <string name="line_empty">میز خالی ہے: پہلی گوٹی بیچ میں رکھی جاتی ہے</string>
+    <string name="line_label">لڑی میں %3$d گوٹیاں، کھلے سرے: %1$d اور %2$d</string>
+    <string name="state_playable">لڑی میں لگتی ہے</string>
+    <string name="state_waiting">ابھی نہیں لگتی</string>
+    <string name="player_name">کھلاڑی %1$d</string>
+    <string name="team_us">ہم</string>
+    <string name="team_them">وہ</string>
+    <string name="bubble_pass">پاس!</string>
+    <string name="bubble_domino">ڈومینو!</string>
+    <string name="bubble_blocked">بند!</string>
+
+    <!-- Voisins -->
+    <string name="opponent_sekou">سیکو</string>
+    <string name="opponent_bintou">بنتو</string>
+    <string name="opponent_ablaye">ابلائے چچا</string>
+    <string name="opponent_adjoa">ادجوا اماں</string>
+    <string name="opponent_sekou_text">وہ اندازے سے کھیلتا ہے: کوئی بھی گوٹی، ہو سکے تو بڑی۔</string>
+    <string name="opponent_bintou_text">ہمیشہ جلدی میں: وہ سب سے پہلے اپنی سب سے بڑی گوٹیاں نکالتی ہے۔</string>
+    <string name="opponent_ablaye_text">وہ ہاتھ میں طرح طرح کے نمبر رکھتا ہے تاکہ کبھی پاس نہ کرنا پڑے۔</string>
+    <string name="opponent_adjoa_text">وہ نکلی ہوئی گوٹیاں گنتی ہیں: جانتی ہیں کہ کون پاس کرے گا، اور بازی کب بند کرنی ہے۔</string>
+
+    <!-- Bandeau -->
+    <string name="status_turn">آپ کی باری: %1$d یا %2$d</string>
+    <string name="status_turn_same">آپ کی باری: %1$d، کسی بھی سرے پر</string>
+    <string name="status_open">آپ شروع کریں: %1$s رکھیں</string>
+    <string name="status_open_any">آپ شروع کریں: جو گوٹی چاہیں رکھیں</string>
+    <string name="status_choose_end">یہ گوٹی دونوں سروں پر لگتی ہے: جس سرے پر رکھنی ہے، اسے چھوئیں</string>
+    <string name="status_must_pass">نہ %1$d پر کچھ لگتا ہے نہ %2$d پر: “میں پاس” چھوئیں</string>
+    <string name="status_thinking">%1$s سوچ رہے ہیں…</string>
+
+    <!-- Refus -->
+    <string name="refused_no_match">کسی ایک سرے جیسا نمبر چاہیے: %1$d یا %2$d</string>
+    <string name="refused_not_your_turn">اپنی باری کا انتظار کریں</string>
+    <string name="refused_wrong_end">یہ گوٹی دوسرے سرے پر لگے گی</string>
+    <string name="refused_must_open">یہ راؤنڈ %1$s سے شروع ہوتا ہے</string>
+    <string name="refused_must_play">آپ کے پاس لگنے والی گوٹی ہے: پاس تبھی کرتے ہیں جب کچھ نہ لگے</string>
+    <string name="refused_not_in_hand">یہ گوٹی آپ کے ہاتھ میں نہیں ہے</string>
+    <string name="refused_round_over">راؤنڈ ختم: اب گنتی</string>
+    <string name="refused_game_over">بازی ختم ہو گئی</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_play">ایک جیسے نمبر سے ایک جیسا نمبر: چمکتی گوٹی کو چھوئیں۔</string>
+    <string name="lesson_two_ends">لڑی کے دو سرے ہیں: پہلے گوٹی چھوئیں، پھر وہ سرا جہاں اسے لگانا ہے۔</string>
+    <string name="lesson_boude">کچھ نہیں لگتا؟ “میں پاس” چھوئیں: اب اگلے کی باری۔</string>
+    <string name="lesson_points">اپنی آخری گوٹی رکھیں: دوسرے کے ہاتھ میں بچے پوائنٹ آپ کے۔</string>
+    <string name="lesson_closed">اگر کوئی بھی چال نہ چل سکے تو بازی بند: سب سے ہلکا ہاتھ جیتتا ہے۔</string>
+    <string name="lesson_partner">چار کھلاڑیوں میں آپ کا ساتھی سامنے ہے: اس کے پوائنٹ آپ کے پوائنٹ میں جڑتے ہیں۔</string>
+    <string name="lesson_count">نکلی ہوئی گوٹیاں گنیں: وہ گوٹی رکھیں جس سے پڑوسی کو پاس کرنا پڑے۔</string>
+
+    <!-- Indices -->
+    <string name="hint_must_pass">کسی بھی سرے پر کوئی گوٹی نہیں لگتی: پاس کریں۔</string>
+    <string name="hint_open">راؤنڈ %1$s سے شروع کریں، یہ آپ کا سب سے بڑا ڈبل ہے۔</string>
+    <string name="hint_only">بس ایک ہی چال ممکن ہے: %1$s %2$s۔</string>
+    <string name="hint_last">%1$s رکھیں: یہ آپ کی آخری گوٹی ہے۔ ڈومینو!</string>
+    <string name="hint_starve">%1$s %2$s رکھیں: %3$s کے پاس اب کوئی %4$d نہیں بچا، پاس کرنا پڑے گا۔</string>
+    <string name="hint_close">%1$s رکھیں: اب کوئی چال نہیں چل سکے گا، اور آپ کا ہاتھ سب سے ہلکا ہے۔</string>
+    <string name="hint_double">%1$s %2$s رکھیں: ڈبل مشکل سے لگتا ہے، جگہ رہتے ہی لگا دیں۔</string>
+    <string name="hint_heavy">%1$s %2$s رکھیں: ختم ہونے سے پہلے بڑے پوائنٹ نکال دیں۔</string>
+    <string name="hint_keep">%1$s %2$s رکھیں: آگے کے لیے طرح طرح کے نمبر بچے رہیں گے۔</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_doubles">ایک ڈبل آپ کے ہاتھ میں رہ گیا۔ ڈبل جلدی رکھیں: وہ مشکل سے لگتے ہیں۔</string>
+    <string name="tip_variety">آپ کو بار بار پاس کرنا پڑا۔ طرح طرح کے نمبر رکھیں تاکہ چال چلتی رہے۔</string>
+    <string name="tip_count">بازی آپ کے خلاف بند ہوئی۔ بند کرنے سے پہلے نکلی ہوئی گوٹیاں گنیں۔</string>
+    <string name="tip_heavy">آخر میں ہاتھ میں بہت زیادہ پوائنٹ بچے۔ بڑی گوٹیاں پہلے رکھیں۔</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">بازی محفوظ ہے: واپس آنے پر سب ویسا ہی ملے گا۔</string>
+    <string name="pause_rules">میز کے اصول</string>
+    <string name="rule_match">ایسی گوٹی رکھیں جس کا نمبر لڑی کے دونوں میں سے کسی ایک سرے جیسا ہو۔</string>
+    <string name="rule_boude">کچھ نہ لگے تو پاس کریں۔ جب کوئی بھی چال نہ چل سکے تو بازی بند ہو جاتی ہے۔</string>
+    <string name="rule_points">جو اپنی آخری گوٹی رکھتا ہے، اسے باقی ہاتھوں میں بچے پوائنٹ ملتے ہیں۔ بازی بند ہو تو سب سے ہلکے ہاتھ کو پوائنٹ ملتے ہیں۔</string>
+    <string name="rule_partner">چار کھلاڑیوں میں ساتھی سامنے بیٹھتا ہے: آپ دونوں مل کر پوائنٹ گنتے ہیں۔</string>
+    <string name="rule_single">بس ایک راؤنڈ: جو اسے جیتے، وہی بازی جیتے۔</string>
+    <string name="rule_target">جو پہلے %1$d پوائنٹ بنائے، وہ بازی جیتتا ہے۔</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">بازی دوبارہ شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- À deux -->
+    <string name="handover_title">کھلاڑی %1$d کی باری</string>
+    <string name="handover_text">بغیر جھانکے فون آگے بڑھائیں: آپ کی گوٹیاں چھپی ہوئی ہیں۔</string>
+    <string name="handover_go">میں ہوں، چلیں کھیلیں</string>
+
+    <!-- Comptage d'une manche -->
+    <string name="round_title">راؤنڈ %1$d</string>
+    <string name="round_domino">%1$s کا ڈومینو: +%2$d</string>
+    <string name="round_blocked">بند! سب سے ہلکا ہاتھ: %1$s، +%2$d</string>
+    <string name="round_blocked_tie">بند اور برابری: کسی کو پوائنٹ نہیں</string>
+    <string name="round_hand">%1$s کے پاس %2$d پوائنٹ بچے</string>
+    <string name="round_score">%1$s: %3$d میں سے %2$d پوائنٹ</string>
+    <string name="round_next">اگلا راؤنڈ</string>
+
+    <!-- Issue -->
+    <string name="seed_line">بازی نمبر %1$s · چھاپ %2$s</string>
+    <string name="lost_title">یہ بازی %1$s نے جیتی</string>
+    <string name="lost_score">اسکور: %1$d – %2$d</string>
+    <string name="lost_replay">یہی بازی دوبارہ کھیلیں</string>
+    <string name="win_title_0">ڈومینو!</string>
+    <string name="win_title_1">بہت خوب کھیلے!</string>
+    <string name="win_title_2">واہ، کمال!</string>
+    <string name="win_title_3">زبردست!</string>
+    <string name="win_title_4">کوئی مقابلہ نہیں!</string>
+    <string name="win_title_5">کیا ہاتھ تھا!</string>
+    <string name="win_title_6">میز کے استاد!</string>
+    <string name="win_title_7">چیمپئن!</string>
+    <string name="win_praise_single">بغیر اشارے کے، پہلی ہی بار میں۔</string>
+    <string name="win_praise_3">%1$d – %2$d، بغیر اشارے اور بغیر کوئی راؤنڈ ہارے۔</string>
+    <string name="win_praise_hints">%1$d – %2$d، تھوڑی سی مدد کے ساتھ۔</string>
+    <plurals name="win_praise_lost">
+        <item quantity="one">%1$d – %2$d، %3$d راؤنڈ ہار کر بھی۔</item>
+        <item quantity="other">%1$d – %2$d، %3$d راؤنڈ ہار کر بھی۔</item>
+    </plurals>
+    <string name="win_continue">آگے بڑھیں</string>
+    <string name="win_new_deal">نئی بازی</string>
+    <string name="win_duo">شاباش، کھلاڑی %1$d! %2$d – %3$d۔</string>
+    <string name="win_chest_open">“%1$s” کا صندوق کھل گیا: ایک نیا میز پوش!</string>
+    <string name="win_unlock">اگلے چیلنج میں: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">ایک ہی فون پر دو کھلاڑی: ہر باری پر فون ایک دوسرے کو دیں، دوسرے کی گوٹیاں چھپی رہتی ہیں۔</string>
+    <string name="setup_format">میز</string>
+    <string name="setup_duel">آمنے سامنے</string>
+    <string name="setup_duel_text">ایک کے مقابلے میں ایک، ہر ایک کو سات گوٹیاں، چودہ الٹی پڑی رہتی ہیں۔</string>
+    <string name="setup_teams">چار کھلاڑی</string>
+    <string name="setup_teams_text">دو کے مقابلے میں دو، ساتھی سامنے۔</string>
+    <string name="setup_opponent">آپ کا حریف</string>
+    <string name="setup_opponents">آپ کے دونوں حریف</string>
+    <string name="setup_partner">آپ کا ساتھی</string>
+    <string name="setup_target">ہدف اسکور</string>
+    <string name="setup_target_single">بس ایک راؤنڈ</string>
+    <string name="setup_target_points">%1$d پوائنٹ</string>
+    <string name="setup_play">کھیلیں</string>
+    <string name="setup_resume">جاری بازی دوبارہ شروع کریں</string>
+    <string name="setup_score">کھلی بازیاں: %2$d میں سے %1$d جیتیں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">ارتعاش</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">ایسی گوٹی رکھیں جس کا نمبر لڑی کے کسی ایک سرے جیسا ہو۔ جو گوٹیاں لگتی ہیں، وہ تھوڑی اوپر اٹھ جاتی ہیں۔</string>
+    <string name="how_2">کچھ نہیں لگتا؟ “میں پاس” چھوئیں۔ جب کوئی بھی چال نہ چل سکے تو بازی بند ہو جاتی ہے۔</string>
+    <string name="how_3">جو اپنی آخری گوٹی رکھتا ہے، اسے باقی ہاتھوں میں بچے پوائنٹ ملتے ہیں۔ بازی 100 تک چلتی ہے۔</string>
+    <string name="how_4">ہر بازی کا اپنا نمبر ہوتا ہے: وہی نمبر بالکل وہی گوٹیاں دوبارہ بانٹتا ہے۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ خریداری، نہ جانیں، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹا دیں</string>
+    <string name="settings_reset_confirm">سب کچھ مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">ڈائری</string>
+    <string name="album_progress">%1$d / %2$d چیلنج</string>
+    <string name="album_locked">چیلنج %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر جیتنا باقی</string>
+    <string name="album_cloths">میز پوش</string>
+    <string name="album_cloths_text">ہر صندوق ایک نیا افریقی چھاپے والا میز پوش کھولتا ہے۔ جو پسند ہو، اسے چھوئیں۔</string>
+    <string name="album_cloth">میز پوش نمبر %1$d</string>
+    <string name="album_cloth_locked">میز پوش نمبر %1$d، ابھی بند</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">بہترین سلسلہ: %1$d دن</item>
+        <item quantity="other">بہترین سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">ٹورنامنٹ سے آگے %1$d چیلنج جیتا</item>
+        <item quantity="other">ٹورنامنٹ سے آگے %1$d چیلنج جیتے</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">चुनौती %1$d जारी रखें</string>
+    <string name="home_daily_locked">%1$d चुनौतियों के बाद आज की चुनौती</string>
+    <string name="home_daily_done">आज की चुनौती जीत ली</string>
+    <string name="upcoming">जल्द आ रहा है: %1$s (चुनौती %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d तारा</item>
+        <item quantity="other">%1$d तारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d चुनौती बाद संदूक</item>
+        <item quantity="other">%1$d चुनौतियों बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">आँगन</string>
+    <string name="stage_1">आम के पेड़ तले</string>
+    <string name="stage_2">शाम की चाय-बैठक</string>
+    <string name="stage_3">असली बाज़ी</string>
+    <string name="stage_4">चार की मेज़</string>
+    <string name="stage_5">बड़ा टूर्नामेंट</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_boude">पास करना</string>
+    <string name="feature_boude_text">जब कुछ न लगे, तो पास करें, और बाज़ी बंद भी हो सकती है।</string>
+    <string name="feature_points">अंक</string>
+    <string name="feature_points_text">सबसे पहले गोटियाँ खत्म करने पर दूसरे के हाथ में बचे अंक मिलते हैं: 50 की बाज़ी।</string>
+    <string name="feature_hundred">100 की बाज़ी</string>
+    <string name="feature_hundred_text">असली बाज़ी: जो पहले 100 अंक बनाए, वह जीते।</string>
+    <string name="feature_teams">चार की मेज़</string>
+    <string name="feature_teams_text">दो के मुकाबले दो: आपका साथी आपके सामने बैठता है।</string>
+    <string name="feature_tournament">बड़ा टूर्नामेंट</string>
+    <string name="feature_tournament_text">चार खिलाड़ी, 100 की बाज़ी, सामने अदजोआ अम्मा, जो सब कुछ गिनती हैं।</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">चुनौती %1$d</string>
+    <string name="game_daily">आज की चुनौती</string>
+    <string name="game_free">खुली बाज़ी</string>
+    <string name="game_duo">दो खिलाड़ी</string>
+    <string name="game_hard">कड़ी चुनौती</string>
+    <string name="game_beyond">टूर्नामेंट से आगे</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_single_round">एक ही राउंड</string>
+    <string name="game_score">%1$s %2$d – %3$d %4$s · %5$d तक</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_pass">मैं पास</string>
+    <string name="tool_restart">फिर से शुरू</string>
+
+    <!-- Dominos et table -->
+    <string name="tile_label">%1$d-%2$d</string>
+    <string name="tile_double">डबल %1$d</string>
+    <string name="end_left">बाईं ओर</string>
+    <string name="end_right">दाईं ओर</string>
+    <string name="end_target">%1$s रखें, %2$d पर</string>
+    <string name="line_empty">मेज़ खाली है: पहली गोटी बीच में रखी जाती है</string>
+    <string name="line_label">लड़ी में %3$d गोटियाँ, खुले सिरे: %1$d और %2$d</string>
+    <string name="state_playable">लड़ी में लगती है</string>
+    <string name="state_waiting">अभी नहीं लगती</string>
+    <string name="player_name">खिलाड़ी %1$d</string>
+    <string name="team_us">हम</string>
+    <string name="team_them">वे</string>
+    <string name="bubble_pass">पास!</string>
+    <string name="bubble_domino">डोमिनो!</string>
+    <string name="bubble_blocked">बंद!</string>
+
+    <!-- Voisins -->
+    <string name="opponent_sekou">सेकू</string>
+    <string name="opponent_bintou">बिंतू</string>
+    <string name="opponent_ablaye">अबलाये चाचा</string>
+    <string name="opponent_adjoa">अदजोआ अम्मा</string>
+    <string name="opponent_sekou_text">वह अंदाज़े से खेलता है: कोई भी गोटी, हो सके तो बड़ी।</string>
+    <string name="opponent_bintou_text">हमेशा जल्दी में: वह सबसे पहले अपनी सबसे बड़ी गोटियाँ निकालती है।</string>
+    <string name="opponent_ablaye_text">वह हाथ में तरह-तरह के अंक रखता है ताकि कभी पास न करना पड़े।</string>
+    <string name="opponent_adjoa_text">वे निकली हुई गोटियाँ गिनती हैं: जानती हैं कि कौन पास करेगा, और बाज़ी कब बंद करनी है।</string>
+
+    <!-- Bandeau -->
+    <string name="status_turn">आपकी बारी: %1$d या %2$d</string>
+    <string name="status_turn_same">आपकी बारी: %1$d, किसी भी सिरे पर</string>
+    <string name="status_open">आप शुरू करें: %1$s रखें</string>
+    <string name="status_open_any">आप शुरू करें: जो गोटी चाहें रखें</string>
+    <string name="status_choose_end">यह गोटी दोनों सिरों पर लगती है: जिस सिरे पर रखनी है, उसे छुएँ</string>
+    <string name="status_must_pass">%1$d और %2$d, दोनों पर कुछ नहीं लगता: “मैं पास” छुएँ</string>
+    <string name="status_thinking">%1$s सोच रहे हैं…</string>
+
+    <!-- Refus -->
+    <string name="refused_no_match">किसी एक सिरे जैसा अंक चाहिए: %1$d या %2$d</string>
+    <string name="refused_not_your_turn">अपनी बारी का इंतज़ार करें</string>
+    <string name="refused_wrong_end">यह गोटी दूसरे सिरे पर लगेगी</string>
+    <string name="refused_must_open">यह राउंड %1$s से शुरू होता है</string>
+    <string name="refused_must_play">आपके पास लगने वाली गोटी है: पास तभी करते हैं जब कुछ न लगे</string>
+    <string name="refused_not_in_hand">यह गोटी आपके हाथ में नहीं है</string>
+    <string name="refused_round_over">राउंड खत्म: अब गिनती</string>
+    <string name="refused_game_over">बाज़ी खत्म हो गई</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_play">एक जैसे अंक से एक जैसा अंक: चमकती गोटी छुएँ।</string>
+    <string name="lesson_two_ends">लड़ी के दो सिरे हैं: पहले गोटी छुएँ, फिर वह सिरा जहाँ उसे लगाना है।</string>
+    <string name="lesson_boude">कुछ नहीं लगता? “मैं पास” छुएँ: अब अगले की बारी।</string>
+    <string name="lesson_points">अपनी आखिरी गोटी रखें: दूसरे के हाथ में बचे अंक आपके।</string>
+    <string name="lesson_closed">अगर कोई भी चाल न चल सके, तो बाज़ी बंद: सबसे हल्का हाथ जीतता है।</string>
+    <string name="lesson_partner">चार खिलाड़ियों में आपका साथी सामने है: उसके अंक आपके अंकों में जुड़ते हैं।</string>
+    <string name="lesson_count">निकली हुई गोटियाँ गिनें: वह गोटी रखें जिससे पड़ोसी को पास करना पड़े।</string>
+
+    <!-- Indices -->
+    <string name="hint_must_pass">किसी भी सिरे पर कोई गोटी नहीं लगती: पास करें।</string>
+    <string name="hint_open">राउंड %1$s से शुरू करें, यह आपका सबसे बड़ा डबल है।</string>
+    <string name="hint_only">बस एक ही चाल है: %1$s %2$s।</string>
+    <string name="hint_last">%1$s रखें: यह आपकी आखिरी गोटी है। डोमिनो!</string>
+    <string name="hint_starve">%1$s %2$s रखें: %3$s के पास अब कोई %4$d नहीं बचा, पास करना पड़ेगा।</string>
+    <string name="hint_close">%1$s रखें: अब कोई चाल नहीं चल पाएगा, और आपका हाथ सबसे हल्का है।</string>
+    <string name="hint_double">%1$s %2$s रखें: डबल मुश्किल से लगता है, जगह रहते ही लगा दें।</string>
+    <string name="hint_heavy">%1$s %2$s रखें: खत्म होने से पहले बड़े अंक निकाल दें।</string>
+    <string name="hint_keep">%1$s %2$s रखें: आगे के लिए तरह-तरह के अंक बचे रहेंगे।</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_doubles">एक डबल आपके हाथ में रह गया। डबल जल्दी रखें: वे मुश्किल से लगते हैं।</string>
+    <string name="tip_variety">आपको बार-बार पास करना पड़ा। तरह-तरह के अंक रखें ताकि चाल चलती रहे।</string>
+    <string name="tip_count">बाज़ी आपके खिलाफ़ बंद हुई। बंद करने से पहले निकली हुई गोटियाँ गिनें।</string>
+    <string name="tip_heavy">आखिर में हाथ में बहुत अंक बचे। बड़ी गोटियाँ पहले रखें।</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">बाज़ी सहेज ली गई है: लौटने पर सब वैसा ही मिलेगा।</string>
+    <string name="pause_rules">मेज़ के नियम</string>
+    <string name="rule_match">ऐसी गोटी रखें जिसका अंक लड़ी के दोनों में से किसी एक सिरे जैसा हो।</string>
+    <string name="rule_boude">कुछ न लगे तो पास करें। जब कोई भी चाल न चल सके, तो बाज़ी बंद हो जाती है।</string>
+    <string name="rule_points">जो अपनी आखिरी गोटी रखता है, उसे बाकी हाथों में बचे अंक मिलते हैं। बाज़ी बंद हो तो सबसे हल्के हाथ को अंक मिलते हैं।</string>
+    <string name="rule_partner">चार खिलाड़ियों में साथी सामने बैठता है: आप दोनों मिलकर अंक गिनते हैं।</string>
+    <string name="rule_single">बस एक राउंड: जो उसे जीते, वही बाज़ी जीते।</string>
+    <string name="rule_target">जो पहले %1$d अंक बनाए, वह बाज़ी जीतता है।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">बाज़ी फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- À deux -->
+    <string name="handover_title">खिलाड़ी %1$d की बारी</string>
+    <string name="handover_text">बिना झाँके फ़ोन आगे बढ़ाएँ: आपकी गोटियाँ छिपी हैं।</string>
+    <string name="handover_go">मैं हूँ, चलो खेलें</string>
+
+    <!-- Comptage d'une manche -->
+    <string name="round_title">राउंड %1$d</string>
+    <string name="round_domino">%1$s का डोमिनो: +%2$d</string>
+    <string name="round_blocked">बंद! सबसे हल्का हाथ: %1$s, +%2$d</string>
+    <string name="round_blocked_tie">बंद और बराबरी: किसी को अंक नहीं</string>
+    <string name="round_hand">%1$s के पास %2$d अंक बचे</string>
+    <string name="round_score">%1$s: %3$d में से %2$d अंक</string>
+    <string name="round_next">अगला राउंड</string>
+
+    <!-- Issue -->
+    <string name="seed_line">बाज़ी नं. %1$s · छाप %2$s</string>
+    <string name="lost_title">यह बाज़ी %1$s ने जीती</string>
+    <string name="lost_score">स्कोर: %1$d – %2$d</string>
+    <string name="lost_replay">यही बाज़ी फिर से खेलें</string>
+    <string name="win_title_0">डोमिनो!</string>
+    <string name="win_title_1">बढ़िया खेले!</string>
+    <string name="win_title_2">वाह, कमाल!</string>
+    <string name="win_title_3">ज़बरदस्त!</string>
+    <string name="win_title_4">कोई टक्कर नहीं!</string>
+    <string name="win_title_5">क्या हाथ था!</string>
+    <string name="win_title_6">मेज़ के उस्ताद!</string>
+    <string name="win_title_7">चैंपियन!</string>
+    <string name="win_praise_single">बिना संकेत, पहली ही बार में।</string>
+    <string name="win_praise_3">%1$d – %2$d, बिना संकेत और बिना कोई राउंड हारे।</string>
+    <string name="win_praise_hints">%1$d – %2$d, थोड़ी मदद के साथ।</string>
+    <plurals name="win_praise_lost">
+        <item quantity="one">%1$d – %2$d, %3$d राउंड हारकर भी।</item>
+        <item quantity="other">%1$d – %2$d, %3$d राउंड हारकर भी।</item>
+    </plurals>
+    <string name="win_continue">आगे बढ़ें</string>
+    <string name="win_new_deal">नई बाज़ी</string>
+    <string name="win_duo">शाबाश, खिलाड़ी %1$d! %2$d – %3$d।</string>
+    <string name="win_chest_open">“%1$s” का संदूक खुला: एक नया मेज़पोश!</string>
+    <string name="win_unlock">अगली चुनौती में: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">एक ही फ़ोन पर दो खिलाड़ी: हर बारी पर फ़ोन एक-दूसरे को दें, दूसरे की गोटियाँ छिपी रहती हैं।</string>
+    <string name="setup_format">मेज़</string>
+    <string name="setup_duel">आमने-सामने</string>
+    <string name="setup_duel_text">एक के मुकाबले एक, सबको सात गोटियाँ, चौदह उलटी पड़ी रहती हैं।</string>
+    <string name="setup_teams">चार खिलाड़ी</string>
+    <string name="setup_teams_text">दो के मुकाबले दो, साथी सामने।</string>
+    <string name="setup_opponent">आपका विरोधी</string>
+    <string name="setup_opponents">आपके दोनों विरोधी</string>
+    <string name="setup_partner">आपका साथी</string>
+    <string name="setup_target">लक्ष्य स्कोर</string>
+    <string name="setup_target_single">बस एक राउंड</string>
+    <string name="setup_target_points">%1$d अंक</string>
+    <string name="setup_play">खेलें</string>
+    <string name="setup_resume">चल रही बाज़ी जारी रखें</string>
+    <string name="setup_score">खुली बाज़ियाँ: %2$d में से %1$d जीतीं</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">ऐसी गोटी रखें जिसका अंक लड़ी के किसी एक सिरे जैसा हो। जो गोटियाँ लगती हैं, वे थोड़ी ऊपर उठ जाती हैं।</string>
+    <string name="how_2">कुछ नहीं लगता? “मैं पास” छुएँ। जब कोई भी चाल न चल सके, तो बाज़ी बंद हो जाती है।</string>
+    <string name="how_3">जो अपनी आखिरी गोटी रखता है, उसे बाकी हाथों में बचे अंक मिलते हैं। बाज़ी 100 तक चलती है।</string>
+    <string name="how_4">हर बाज़ी का अपना नंबर होता है: वही नंबर ठीक वही गोटियाँ फिर से बाँटता है।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न ख़रीदारी, न जानें, न इंतज़ार, न खाता। सब कुछ ऑफ़लाइन चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब कुछ मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">डायरी</string>
+    <string name="album_progress">%1$d / %2$d चुनौतियाँ</string>
+    <string name="album_locked">चुनौती %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी बाकी</string>
+    <string name="album_cloths">मेज़पोश</string>
+    <string name="album_cloths_text">हर संदूक एक नया अफ़्रीकी छापे वाला मेज़पोश खोलता है। जो पसंद हो, उसे छुएँ।</string>
+    <string name="album_cloth">मेज़पोश नं. %1$d</string>
+    <string name="album_cloth_locked">मेज़पोश नं. %1$d, अभी बंद</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबा सिलसिला: %1$d दिन</item>
+        <item quantity="other">सबसे लंबा सिलसिला: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">टूर्नामेंट से आगे %1$d चुनौती जीती</item>
+        <item quantity="other">टूर्नामेंट से आगे %1$d चुनौतियाँ जीतीं</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

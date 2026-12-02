@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir con el reto %1$d</string>
+    <string name="home_daily_locked">Reto del día tras %1$d retos</string>
+    <string name="home_daily_done">Reto del día ganado</string>
+    <string name="upcoming">Próximamente: %1$s (reto %2$d)</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d reto</item>
+        <item quantity="other">Cofre en %1$d retos</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la campagne -->
+    <string name="stage_0">El patio</string>
+    <string name="stage_1">Bajo el mango</string>
+    <string name="stage_2">La tertulia del té</string>
+    <string name="stage_3">La partida de verdad</string>
+    <string name="stage_4">La mesa de cuatro</string>
+    <string name="stage_5">El gran torneo</string>
+
+    <!-- Nouveautés de la campagne -->
+    <string name="feature_boude">pasar</string>
+    <string name="feature_boude_text">Cuando no te entra nada, pasas, y la partida se puede trancar.</string>
+    <string name="feature_points">los puntos</string>
+    <string name="feature_points_text">Dominar te da los puntos que quedan en la mano del otro: partidas a 50.</string>
+    <string name="feature_hundred">la partida a 100</string>
+    <string name="feature_hundred_text">La partida de verdad: el primero en llegar a 100 puntos gana.</string>
+    <string name="feature_teams">la mesa de cuatro</string>
+    <string name="feature_teams_text">Dos contra dos: tu compañero se sienta enfrente.</string>
+    <string name="feature_tournament">el gran torneo</string>
+    <string name="feature_tournament_text">A cuatro y a 100, contra Mami Adjoa, que lo cuenta todo.</string>
+
+    <!-- Barre de partie -->
+    <string name="game_challenge">Reto %1$d</string>
+    <string name="game_daily">Reto del día</string>
+    <string name="game_free">Partida libre</string>
+    <string name="game_duo">Dos jugadores</string>
+    <string name="game_hard">Reto difícil</string>
+    <string name="game_beyond">Más allá del torneo</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_single_round">A una mano</string>
+    <string name="game_score">%1$s %2$d – %3$d %4$s · a %5$d</string>
+
+    <!-- Outils -->
+    <string name="tool_hint">Pista</string>
+    <string name="tool_pass">Paso</string>
+    <string name="tool_restart">Empezar de nuevo</string>
+
+    <!-- Dominos et table -->
+    <string name="tile_label">el %1$d-%2$d</string>
+    <string name="tile_double">el doble %1$d</string>
+    <string name="end_left">a la izquierda</string>
+    <string name="end_right">a la derecha</string>
+    <string name="end_target">Poner %1$s, sobre el %2$d</string>
+    <string name="line_empty">Mesa vacía: la primera ficha va en el centro</string>
+    <string name="line_label">Cadena de %3$d fichas, puntas abiertas: %1$d y %2$d</string>
+    <string name="state_playable">entra en la cadena</string>
+    <string name="state_waiting">no entra por ahora</string>
+    <string name="player_name">Jugador %1$d</string>
+    <string name="team_us">Nosotros</string>
+    <string name="team_them">Ellos</string>
+    <string name="bubble_pass">¡Paso!</string>
+    <string name="bubble_domino">¡Dominó!</string>
+    <string name="bubble_blocked">¡Tranque!</string>
+
+    <!-- Voisins -->
+    <string name="opponent_sekou">Sékou</string>
+    <string name="opponent_bintou">Bintou</string>
+    <string name="opponent_ablaye">Tío Ablaye</string>
+    <string name="opponent_adjoa">Mami Adjoa</string>
+    <string name="opponent_sekou_text">Juega por instinto: una ficha al azar, mejor si es grande.</string>
+    <string name="opponent_bintou_text">Siempre con prisa: se quita primero sus fichas más grandes.</string>
+    <string name="opponent_ablaye_text">Guarda una mano variada para no tener que pasar nunca.</string>
+    <string name="opponent_adjoa_text">Cuenta las fichas que han salido: sabe quién va a pasar y cuándo trancar.</string>
+
+    <!-- Bandeau -->
+    <string name="status_turn">Te toca: un %1$d o un %2$d</string>
+    <string name="status_turn_same">Te toca: un %1$d, en cualquiera de las dos puntas</string>
+    <string name="status_open">Te toca abrir: pon %1$s</string>
+    <string name="status_open_any">Te toca abrir: pon la ficha que quieras</string>
+    <string name="status_choose_end">Esta ficha entra por las dos puntas: toca dónde ponerla</string>
+    <string name="status_must_pass">Nada entra en el %1$d ni en el %2$d: toca «Paso»</string>
+    <string name="status_thinking">%1$s está pensando…</string>
+
+    <!-- Refus -->
+    <string name="refused_no_match">Hace falta el mismo número que una punta: %1$d o %2$d</string>
+    <string name="refused_not_your_turn">Espera tu turno</string>
+    <string name="refused_wrong_end">Esta ficha va en la otra punta</string>
+    <string name="refused_must_open">La mano se abre con %1$s</string>
+    <string name="refused_must_play">Tienes una ficha que entra: solo se pasa cuando no entra nada</string>
+    <string name="refused_not_in_hand">Esa ficha no está en tu mano</string>
+    <string name="refused_round_over">La mano ha terminado: toca contar</string>
+    <string name="refused_game_over">La partida ha terminado</string>
+
+    <!-- Tutoriels -->
+    <string name="lesson_play">Mismo número contra mismo número: toca la ficha que brilla.</string>
+    <string name="lesson_two_ends">La cadena tiene dos puntas: toca la ficha y luego la punta donde va.</string>
+    <string name="lesson_boude">¿No entra nada? Toca «Paso»: le toca al siguiente.</string>
+    <string name="lesson_points">Pon tu última ficha: te llevas los puntos que le quedan al otro.</string>
+    <string name="lesson_closed">Si ya nadie puede jugar, la partida se tranca: gana la mano más ligera.</string>
+    <string name="lesson_partner">A cuatro, tu compañero está enfrente: sus puntos cuentan con los tuyos.</string>
+    <string name="lesson_count">Cuenta las fichas que han salido: pon la que hace pasar a tu vecino.</string>
+
+    <!-- Indices -->
+    <string name="hint_must_pass">Ninguna ficha entra en las puntas: pasa.</string>
+    <string name="hint_open">Abre la mano con %1$s, tu doble más grande.</string>
+    <string name="hint_only">Solo hay una jugada posible: %1$s %2$s.</string>
+    <string name="hint_last">Pon %1$s: es la última. ¡Dominó!</string>
+    <string name="hint_starve">Pon %1$s %2$s: a %3$s no le queda ningún %4$d y tendrá que pasar.</string>
+    <string name="hint_close">Pon %1$s: ya nadie podrá jugar, y tu mano es la más ligera.</string>
+    <string name="hint_double">Pon %1$s %2$s: los dobles cuestan de colocar, ponlo mientras tenga sitio.</string>
+    <string name="hint_heavy">Pon %1$s %2$s: quítate los puntos gordos antes del final.</string>
+    <string name="hint_keep">Pon %1$s %2$s: así guardas números variados para después.</string>
+
+    <!-- Après une défaite -->
+    <string name="tip_doubles">Se te quedó un doble en la mano. Pon los dobles pronto: cuestan de colocar.</string>
+    <string name="tip_variety">Has pasado muchas veces. Guarda números variados para poder seguir.</string>
+    <string name="tip_count">La partida se trancó en tu contra. Cuenta las fichas que han salido antes de trancar.</string>
+    <string name="tip_heavy">Demasiados puntos en tu mano al final. Pon primero las fichas grandes.</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">La partida está guardada: la encontrarás tal como la dejaste.</string>
+    <string name="pause_rules">Reglas de la mesa</string>
+    <string name="rule_match">Pon una ficha con el mismo número que una de las dos puntas de la cadena.</string>
+    <string name="rule_boude">Si no te entra nada, pasas. Cuando ya nadie puede jugar, la partida se tranca.</string>
+    <string name="rule_points">Quien pone su última ficha se lleva los puntos que quedan en las otras manos. Si hay tranque, puntúa la mano más ligera.</string>
+    <string name="rule_partner">A cuatro, tu compañero está enfrente: sumáis los puntos juntos.</string>
+    <string name="rule_single">Una sola mano: quien la gana, gana la partida.</string>
+    <string name="rule_target">El primero en llegar a %1$d puntos gana la partida.</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Reiniciar la partida</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- À deux -->
+    <string name="handover_title">Turno del jugador %1$d</string>
+    <string name="handover_text">Pasa el teléfono sin mirar: tu mano está oculta.</string>
+    <string name="handover_go">Soy yo, a jugar</string>
+
+    <!-- Comptage d'une manche -->
+    <string name="round_title">Mano %1$d</string>
+    <string name="round_domino">%1$s domina: +%2$d</string>
+    <string name="round_blocked">¡Tranque! Mano más ligera: %1$s, +%2$d</string>
+    <string name="round_blocked_tie">Tranque con empate: nadie puntúa</string>
+    <string name="round_hand">A %1$s le quedan %2$d puntos</string>
+    <string name="round_score">%1$s: %2$d de %3$d puntos</string>
+    <string name="round_next">Siguiente mano</string>
+
+    <!-- Issue -->
+    <string name="seed_line">Partida n.º %1$s · huella %2$s</string>
+    <string name="lost_title">%1$s gana esta partida</string>
+    <string name="lost_score">Marcador: %1$d a %2$d</string>
+    <string name="lost_replay">Volver a jugar la misma partida</string>
+    <string name="win_title_0">¡Dominó!</string>
+    <string name="win_title_1">¡Bien jugado!</string>
+    <string name="win_title_2">¡Chapó!</string>
+    <string name="win_title_3">¡Qué crack!</string>
+    <string name="win_title_4">¡Imbatible!</string>
+    <string name="win_title_5">¡Vaya mano!</string>
+    <string name="win_title_6">¡El jefe!</string>
+    <string name="win_title_7">¡Campeón!</string>
+    <string name="win_praise_single">Sin pistas, a la primera.</string>
+    <string name="win_praise_3">%1$d a %2$d, sin pistas ni manos perdidas.</string>
+    <string name="win_praise_hints">%1$d a %2$d, con una ayudita.</string>
+    <plurals name="win_praise_lost">
+        <item quantity="one">%1$d a %2$d, pese a %3$d mano perdida.</item>
+        <item quantity="other">%1$d a %2$d, pese a %3$d manos perdidas.</item>
+    </plurals>
+    <string name="win_continue">Continuar</string>
+    <string name="win_new_deal">Nueva partida</string>
+    <string name="win_duo">¡Bravo, jugador %1$d! %2$d a %3$d.</string>
+    <string name="win_chest_open">Cofre de la etapa «%1$s» abierto: ¡un mantel nuevo!</string>
+    <string name="win_unlock">En el próximo reto: %1$s</string>
+
+    <!-- Partie libre -->
+    <string name="setup_duo_text">Dos jugadores en el mismo teléfono: os lo pasáis en cada turno y la mano del otro queda oculta.</string>
+    <string name="setup_format">La mesa</string>
+    <string name="setup_duel">Mano a mano</string>
+    <string name="setup_duel_text">Uno contra uno, siete fichas cada uno y catorce dormidas.</string>
+    <string name="setup_teams">A cuatro</string>
+    <string name="setup_teams_text">Dos contra dos, con el compañero enfrente.</string>
+    <string name="setup_opponent">Tu rival</string>
+    <string name="setup_opponents">Tus dos rivales</string>
+    <string name="setup_partner">Tu compañero</string>
+    <string name="setup_target">Puntuación objetivo</string>
+    <string name="setup_target_single">Una sola mano</string>
+    <string name="setup_target_points">%1$d puntos</string>
+    <string name="setup_play">Jugar</string>
+    <string name="setup_resume">Seguir con la partida en curso</string>
+    <string name="setup_score">Partidas libres: %1$d ganadas de %2$d</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo se juega</string>
+    <string name="how_1">Pon una ficha con el mismo número que una de las dos puntas de la cadena. Las fichas que entran se levantan.</string>
+    <string name="how_2">¿No entra nada? Toca «Paso». Cuando ya nadie puede jugar, la partida se tranca.</string>
+    <string name="how_3">Quien pone su última ficha se lleva los puntos que quedan en las otras manos. Se juega a 100.</string>
+    <string name="how_4">Cada partida tiene su número: el mismo número reparte exactamente las mismas fichas.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Libreta</string>
+    <string name="album_progress">%1$d / %2$d retos</string>
+    <string name="album_locked">Se abre en el reto %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <string name="album_cloths">Manteles</string>
+    <string name="album_cloths_text">Cada cofre abre un mantel nuevo de tela wax. Toca el que quieras.</string>
+    <string name="album_cloth">Mantel n.º %1$d</string>
+    <string name="album_cloth_locked">Mantel n.º %1$d, aún cerrado</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">%1$d reto ganado más allá del torneo</item>
+        <item quantity="other">%1$d retos ganados más allá del torneo</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>
