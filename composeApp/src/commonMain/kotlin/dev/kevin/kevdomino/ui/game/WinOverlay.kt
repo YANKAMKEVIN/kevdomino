@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,8 +62,8 @@ import dev.kevin.kevdomino.ui.components.Mascot
 import dev.kevin.kevdomino.ui.components.Mood
 import dev.kevin.kevdomino.ui.components.OutlinedText
 import dev.kevin.kevdomino.ui.components.Panel
-import dev.kevin.kevdomino.ui.components.ProgressPill
 import dev.kevin.kevdomino.ui.components.QuartierIcons
+import dev.kevin.kevdomino.ui.components.Tally
 import dev.kevin.kevdomino.ui.text.label
 import dev.kevin.kevdomino.ui.text.stageName
 import dev.kevin.kevdomino.ui.text.victoryTitle
@@ -241,7 +242,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Tally(Campaign.STAGE - overlay.toChest, Campaign.STAGE) }
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = QuartierTheme.type.label,

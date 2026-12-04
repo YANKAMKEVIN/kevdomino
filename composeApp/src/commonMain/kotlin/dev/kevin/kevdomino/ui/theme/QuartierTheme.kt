@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** Thème du jeu : sable clair, encre brune, violet bissap pour agir ; Material 3 pour les composants système. */
+/** Thème du jeu : la table du maquis (vert bouteille, ivoire, craie) ; Material 3 pour les composants système. */
 @Composable
 fun QuartierTheme(content: @Composable () -> Unit) {
     val scheme =
@@ -15,9 +15,9 @@ fun QuartierTheme(content: @Composable () -> Unit) {
             onPrimary = QuartierColors.White,
             secondary = QuartierColors.Sun,
             onSecondary = QuartierColors.Ink,
-            background = QuartierColors.Sand,
-            onBackground = QuartierColors.Ink,
-            surface = QuartierColors.Paper,
+            background = QuartierColors.Table,
+            onBackground = QuartierColors.Chalk,
+            surface = QuartierColors.Ivory,
             onSurface = QuartierColors.Ink,
             surfaceVariant = QuartierColors.SandDeep,
             onSurfaceVariant = QuartierColors.InkSoft,

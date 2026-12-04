@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -21,6 +23,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevdomino.domain.campaign.Campaign
 import dev.kevin.kevdomino.game.GameEvent
 import dev.kevin.kevdomino.game.GameMode
@@ -43,6 +46,7 @@ import dev.kevin.kevdomino.resources.tool_restart
 import dev.kevin.kevdomino.ui.components.GhostHand
 import dev.kevin.kevdomino.ui.components.QuartierIcons
 import dev.kevin.kevdomino.ui.components.RoundIconButton
+import dev.kevin.kevdomino.ui.components.Slate
 import dev.kevin.kevdomino.ui.components.pulse
 import dev.kevin.kevdomino.ui.text.stageName
 import dev.kevin.kevdomino.ui.text.teamName
@@ -52,29 +56,49 @@ import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, la partie et son score au centre, recommencer à droite. */
+/**
+ * Barre du haut : la tuile de pause, l'ardoise de la partie (son nom à la craie, le score dessous à la
+ * craie jaune), la tuile pour recommencer.
+ */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = Dimens.topBar).padding(horizontal = Spacing.m, vertical = Spacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
         RoundIconButton(
             QuartierIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
-            Modifier.align(Alignment.CenterStart).testTag("pause"),
+            Modifier.testTag("pause"),
         )
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+        Slate(Modifier.weight(1f), compact = true) {
             val (title, subtitle) = titles(state)
-            Text(title, style = QuartierTheme.type.heading, modifier = Modifier.semantics { heading() })
-            Text(subtitle, style = QuartierTheme.type.label)
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    title,
+                    style = QuartierTheme.type.chalk,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(
+                    subtitle,
+                    style = QuartierTheme.type.onTable.copy(color = QuartierColors.ChalkYellow),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         RoundIconButton(
             QuartierIcons.Restart,
             stringResource(Res.string.tool_restart),
             { onEvent(GameEvent.RestartClicked) },
-            Modifier.align(Alignment.CenterEnd).testTag("recommencer"),
+            Modifier.testTag("recommencer"),
             enabled = state.overlay == Overlay.None,
         )
     }
@@ -116,8 +140,8 @@ private fun titles(state: GameUiState): Pair<String, String> {
 }
 
 /**
- * Les outils sous le pouce : « Je boude » (seulement quand rien ne va : la règle l'impose, l'outil le
- * dit) et l'indice (gratuit, sans limite, il explique sans jouer).
+ * Les outils sous le pouce, sur l'ardoise du bas : « Je boude » (seulement quand rien ne va : la règle
+ * l'impose, l'outil le dit) et l'indice (gratuit, sans limite, il explique sans jouer).
  */
 @Composable
 fun GameToolBar(
@@ -125,29 +149,33 @@ fun GameToolBar(
     onEvent: (GameEvent) -> Unit,
 ) {
     val free = state.overlay == Overlay.None
-    Row(
-        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val pointed = state.pointer == Pointer.AtPass && free
-        Box(contentAlignment = Alignment.Center) {
-            Tool(
-                QuartierIcons.Pass,
-                stringResource(Res.string.tool_pass),
-                "bouder",
-                enabled = free && state.myTurn && state.mustPass,
-                urgent = free && state.myTurn && state.mustPass,
-            ) { onEvent(GameEvent.PassClicked) }
-            if (pointed) GhostHand(Modifier.offset(x = Spacing.l, y = Spacing.l))
-        }
-        Tool(QuartierIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = free && state.myTurn) {
-            onEvent(GameEvent.HintClicked)
+    Box(Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.m, vertical = Spacing.xs)) {
+        Slate(Modifier.fillMaxSize(), compact = true) {
+            Row(
+                Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val pointed = state.pointer == Pointer.AtPass && free
+                Box(contentAlignment = Alignment.Center) {
+                    Tool(
+                        QuartierIcons.Pass,
+                        stringResource(Res.string.tool_pass),
+                        "bouder",
+                        enabled = free && state.myTurn && state.mustPass,
+                        urgent = free && state.myTurn && state.mustPass,
+                    ) { onEvent(GameEvent.PassClicked) }
+                    if (pointed) GhostHand(Modifier.offset(x = Spacing.l, y = Spacing.l))
+                }
+                Tool(QuartierIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = free && state.myTurn) {
+                    onEvent(GameEvent.HintClicked)
+                }
+            }
         }
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre ; [selected] le remplit de soleil. */
+/** Un outil : une tuile à icône et son nom à la craie à côté. [urgent] la fait battre, en jaune craie. */
 @Composable
 private fun Tool(
     icon: ImageVector,
@@ -159,10 +187,10 @@ private fun Tool(
     onClick: () -> Unit,
 ) {
     val beat by pulse(urgent)
-    Column(
+    Row(
         Modifier.widthIn(min = Dimens.toolWidth),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         RoundIconButton(
             icon = icon,
@@ -170,7 +198,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (selected || urgent) QuartierColors.Sun else QuartierColors.Paper,
+            background = if (selected || urgent) QuartierColors.ChalkYellow else QuartierColors.Ivory,
             modifier =
                 Modifier
                     .testTag(tag)
@@ -182,7 +210,8 @@ private fun Tool(
         )
         Text(
             label,
-            style = QuartierTheme.type.label.copy(color = if (enabled) QuartierColors.Ink else QuartierColors.InkSoft),
+            style = QuartierTheme.type.chalk.copy(color = if (enabled) QuartierColors.Chalk else QuartierColors.ChalkFaint),
+            maxLines = 2,
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

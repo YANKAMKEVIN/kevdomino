@@ -33,6 +33,11 @@ object QuartierIcons {
     }
     val Check: ImageVector by lazy { stroke("fait", "M5 12.500l4.500 4.500L19 7.500") }
 
+    /** Coffre : le bout du chemin de la campagne, au bout des bâtons de comptage. */
+    val Chest: ImageVector by lazy {
+        stroke("coffre", "M4 11h16v8a1 1 0 01-1 1H5a1 1 0 01-1-1z", "M4 11c0-4 3.500-6 8-6s8 2 8 6", "M12 13v3")
+    }
+
     /** Calendrier : le défi du jour. */
     val Calendar: ImageVector by lazy {
         stroke(

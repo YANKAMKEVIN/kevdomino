@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
+private const val DAILY_FROM_START = Campaign.STAGE
+
 data class HomeUiState(
     /** Prochain défi de la campagne. */
     val level: Int = 1,
@@ -31,6 +33,8 @@ data class HomeUiState(
     val nextFeature: Feature? = Feature.BOUDE,
     /** Le défi du jour s'ouvre une fois la première étape gagnée. */
     val dailyOpen: Boolean = false,
+    /** Défis à gagner encore avant que le défi du jour ne s'ouvre (0 quand il est ouvert). */
+    val toDaily: Int = DAILY_FROM_START,
     val dailyDone: Boolean = false,
     val streak: Int = 0,
     val version: String = "",
@@ -84,6 +88,7 @@ class HomeViewModel(
             toChest = Campaign.toNextChest(p.won),
             nextFeature = Campaign.upcoming(p.level),
             dailyOpen = p.won >= DAILY_FROM,
+            toDaily = (DAILY_FROM - p.won).coerceAtLeast(0),
             dailyDone = p.daily.lastWin == day,
             streak = Daily.liveStreak(day, p.daily.lastWin, p.daily.streak),
             version = config.version,

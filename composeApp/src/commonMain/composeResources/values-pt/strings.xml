@@ -4,8 +4,12 @@
 
     <!-- Accueil -->
     <string name="home_resume">Continuar o desafio %1$d</string>
-    <string name="home_daily_locked">Desafio do dia depois de %1$d desafios</string>
     <string name="home_daily_done">Desafio do dia vencido</string>
+    <string name="home_play">Colocar</string>
+    <plurals name="home_daily_flips">
+        <item quantity="one">Vira daqui a %1$d desafio</item>
+        <item quantity="other">Vira daqui a %1$d desafios</item>
+    </plurals>
     <string name="upcoming">Em breve: %1$s (desafio %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d estrela</item>

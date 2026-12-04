@@ -31,6 +31,25 @@ Contenu : 60 défis en 6 étapes (la cour, sous le manguier, le grin du soir, la
 coffre (et une nouvelle nappe de pagne) toutes les 10 victoires ; un défi du jour qui fait grandir une
 série ; la partie libre, seul contre les voisins ou à deux sur le même téléphone.
 
+## Identité : la table du maquis
+
+Le menu est un objet du monde du jeu. Cinq choix que ne partage aucun autre jeu du catalogue :
+
+- **matière** : une table peinte vert bouteille (plus claire sous la lampe, grain de peinture, coins dans
+  l'ombre), des tuiles en os ivoire à rivet de laiton, une ardoise à cadre de bois écrite à la craie ;
+- **lettrage** : Bowlby One sur les tuiles, Gochi Hand (craie) sur l'ardoise et la table, Nunito pour le
+  texte courant des cartes d'ivoire ; police du système hors écriture latine ;
+- **bouton** : un domino couché (des points, le trait du milieu et son rivet, le libellé) ; le défi du
+  jour encore fermé est une tuile retournée au dos rayé rouge, qui dit quand elle se retournera ;
+- **verbe** : « Poser » ;
+- **mouvement** : à l'ouverture, les tuiles du titre claquent sur la table l'une après l'autre (rien ne
+  bouge plus ensuite ; aucune animation dans les parcours automatisés).
+
+Le titre s'épelle en tuiles pour les écritures à lettres isolées (latin, cyrillique, CJK) ; ailleurs il
+s'écrit à la craie (`TitleSpelling`, testé). La nappe de pagne du plateau reste celle de la partie.
+`./gradlew :composeApp:desktopTest --tests '*CapturesTest*'` enregistre les écrans (accueil en six
+langues et à 320 dp, partie, pause, victoire, table, carnet, réglages) dans `composeApp/build/captures`.
+
 ## Architecture
 
 Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Android et iOS.
@@ -79,5 +98,6 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
+Polices Bowlby One (Vernon Adams), Gochi Hand (Huerta Tipográfica) et Nunito, sous SIL Open Font
+License 1.1. Sons, musique, icône et illustrations créés pour
 le jeu, par synthèse et dessin en code.

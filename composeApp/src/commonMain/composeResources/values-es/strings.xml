@@ -4,8 +4,12 @@
 
     <!-- Accueil -->
     <string name="home_resume">Seguir con el reto %1$d</string>
-    <string name="home_daily_locked">Reto del día tras %1$d retos</string>
     <string name="home_daily_done">Reto del día ganado</string>
+    <string name="home_play">Poner</string>
+    <plurals name="home_daily_flips">
+        <item quantity="one">Se voltea en %1$d reto</item>
+        <item quantity="other">Se voltea en %1$d retos</item>
+    </plurals>
     <string name="upcoming">Próximamente: %1$s (reto %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d estrella</item>

@@ -115,7 +115,7 @@ fun SettingsScreenContent(
             )
             Text(
                 stringResource(Res.string.settings_version, state.version),
-                style = QuartierTheme.type.caption,
+                style = QuartierTheme.type.onTable,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
