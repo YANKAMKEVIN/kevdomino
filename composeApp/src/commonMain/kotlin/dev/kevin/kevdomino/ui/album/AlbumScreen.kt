@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,10 +51,11 @@ import dev.kevin.kevdomino.resources.album_title
 import dev.kevin.kevdomino.resources.back
 import dev.kevin.kevdomino.resources.setup_score
 import dev.kevin.kevdomino.resources.stars
+import dev.kevin.kevdomino.ui.components.LocalOnIvory
 import dev.kevin.kevdomino.ui.components.MenuScaffold
 import dev.kevin.kevdomino.ui.components.Panel
-import dev.kevin.kevdomino.ui.components.ProgressPill
 import dev.kevin.kevdomino.ui.components.QuartierIcons
+import dev.kevin.kevdomino.ui.components.Tally
 import dev.kevin.kevdomino.ui.text.stageName
 import dev.kevin.kevdomino.ui.theme.CLOTHS
 import dev.kevin.kevdomino.ui.theme.Dimens
@@ -90,15 +92,15 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = QuartierTheme.type.bodyStrong,
+                style = QuartierTheme.type.onTable.copy(color = QuartierColors.ChalkYellow),
             )
-            state.stages.forEach { Stage(it) }
+            CompositionLocalProvider(LocalOnIvory provides true) { state.stages.forEach { Stage(it) } }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = QuartierTheme.type.body)
+                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = QuartierTheme.type.onTable)
             }
             Cloths(state, onChooseCloth)
             if (state.tablePlayed > 0) {
-                Text(stringResource(Res.string.setup_score, state.tableWins, state.tablePlayed), style = QuartierTheme.type.body)
+                Text(stringResource(Res.string.setup_score, state.tableWins, state.tablePlayed), style = QuartierTheme.type.onTable)
             }
         }
     }
@@ -123,7 +125,7 @@ private fun Stage(card: StageCard) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(stageName(card.index)), style = QuartierTheme.type.heading)
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                Tally(card.won, Campaign.STAGE)
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),

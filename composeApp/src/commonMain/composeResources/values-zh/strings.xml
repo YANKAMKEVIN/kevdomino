@@ -4,8 +4,11 @@
 
     <!-- Accueil -->
     <string name="home_resume">继续挑战 %1$d</string>
-    <string name="home_daily_locked">完成 %1$d 个挑战后开启每日挑战</string>
     <string name="home_daily_done">今日挑战已获胜</string>
+    <string name="home_play">出牌</string>
+    <plurals name="home_daily_flips">
+        <item quantity="other">再过 %1$d 个挑战翻开</item>
+    </plurals>
     <string name="upcoming">即将解锁：%1$s（挑战 %2$d）</string>
     <plurals name="stars">
         <item quantity="other">%1$d 颗星</item>

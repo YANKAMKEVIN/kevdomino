@@ -93,7 +93,7 @@ fun SetupScreenContent(
             Modifier.verticalScroll(rememberScrollState()).padding(bottom = Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
-            if (setup.duo) Text(stringResource(Res.string.setup_duo_text), style = QuartierTheme.type.body)
+            if (setup.duo) Text(stringResource(Res.string.setup_duo_text), style = QuartierTheme.type.onTable)
             Panel(Modifier.fillMaxWidth()) {
                 Heading(stringResource(Res.string.setup_format))
                 Choice(
@@ -131,7 +131,7 @@ fun SetupScreenContent(
             if (!setup.duo && state.played > 0) {
                 Text(
                     stringResource(Res.string.setup_score, state.wins, state.played),
-                    style = QuartierTheme.type.label,
+                    style = QuartierTheme.type.onTable,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )

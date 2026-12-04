@@ -1,10 +1,7 @@
 package dev.kevin.kevdomino.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -12,61 +9,57 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import dev.kevin.kevdomino.ui.theme.Dimens
 import dev.kevin.kevdomino.ui.theme.QuartierColors
 import dev.kevin.kevdomino.ui.theme.QuartierTheme
 import dev.kevin.kevdomino.ui.theme.Spacing
 
-/** Fond de tous les écrans : sable clair qui fonce doucement vers le bas, contenu dans la zone sûre. */
-@Composable
-fun ScreenBackground(
-    modifier: Modifier = Modifier,
-    content: @Composable BoxScope.() -> Unit,
-) {
-    Box(
-        modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(QuartierColors.Sand, QuartierColors.SandDeep)))
-            .safeDrawingPadding(),
-        content = content,
-    )
-}
-
-/** Carte de papier : le support des textes hors du plateau. */
+/**
+ * Carte d'ivoire : le support des textes hors du plateau, taillé dans l'os des tuiles (tranche dessous,
+ * coins de tuile). Ce qui s'y écrit prend l'encre brune ([LocalOnIvory]).
+ */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier
-            .clip(RoundedCornerShape(Dimens.cardRadius))
-            .background(QuartierColors.Paper)
-            .border(Dimens.border, QuartierColors.SandLine, RoundedCornerShape(Dimens.cardRadius))
-            .padding(Spacing.l),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
-        content = content,
-    )
+    val shape = RoundedCornerShape(Dimens.tileCorner)
+    CompositionLocalProvider(LocalOnIvory provides true) {
+        Column(
+            modifier
+                .drawBehind {
+                    val corner = CornerRadius(Dimens.tileCorner.toPx())
+                    drawRoundRect(QuartierColors.IvoryLip, Offset(0f, Dimens.tileLip.toPx()), size, corner)
+                }.clip(shape)
+                .background(Brush.verticalGradient(listOf(QuartierColors.Ivory, QuartierColors.IvoryDeep)))
+                .padding(Spacing.l),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+            content = content,
+        )
+    }
 }
 
-/** Écran secondaire (réglages, carnet) : bouton retour, titre, contenu centré de largeur bornée. */
+/** Écran secondaire (réglages, carnet, table) : retour, titre à la craie sur la table, contenu centré de largeur bornée. */
 @Composable
 fun MenuScaffold(
     title: String,
@@ -79,7 +72,13 @@ fun MenuScaffold(
         Column(Modifier.fillMaxSize().padding(horizontal = Spacing.l)) {
             Row(Modifier.fillMaxWidth().height(Dimens.topBar), verticalAlignment = Alignment.CenterVertically) {
                 RoundIconButton(QuartierIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
-                Text(title, style = QuartierTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
+                Text(
+                    title,
+                    style = QuartierTheme.type.chalkTitle,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = Spacing.m).semantics { heading() },
+                )
             }
             Column(
                 Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
@@ -110,27 +109,4 @@ fun StarRow(
     }
 }
 
-/** Jauge de progression en pilule (vers le prochain coffre). */
-@Composable
-fun ProgressPill(
-    fraction: Float,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier
-            .height(Dimens.progressBar)
-            .clip(CircleShape)
-            .background(QuartierColors.SandLine),
-    ) {
-        Box(
-            Modifier
-                .fillMaxWidth(fraction.coerceIn(MIN_FILL, 1f))
-                .height(Dimens.progressBar)
-                .clip(CircleShape)
-                .background(Brush.horizontalGradient(listOf(QuartierColors.Sun, QuartierColors.SunDeep))),
-        )
-    }
-}
-
 const val MAX_STARS = 3
-private const val MIN_FILL = 0.04f

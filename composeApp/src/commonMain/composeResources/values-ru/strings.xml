@@ -4,8 +4,14 @@
 
     <!-- Accueil -->
     <string name="home_resume">Продолжить испытание %1$d</string>
-    <string name="home_daily_locked">Испытание дня — после %1$d испытаний</string>
     <string name="home_daily_done">Испытание дня пройдено</string>
+    <string name="home_play">Выложить</string>
+    <plurals name="home_daily_flips">
+        <item quantity="one">Откроется через %1$d испытание</item>
+        <item quantity="few">Откроется через %1$d испытания</item>
+        <item quantity="many">Откроется через %1$d испытаний</item>
+        <item quantity="other">Откроется через %1$d испытания</item>
+    </plurals>
     <string name="upcoming">Скоро: %1$s (испытание %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d звезда</item>

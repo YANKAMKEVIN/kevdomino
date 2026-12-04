@@ -4,8 +4,12 @@
 
     <!-- Accueil -->
     <string name="home_resume">चुनौती %1$d जारी रखें</string>
-    <string name="home_daily_locked">%1$d चुनौतियों के बाद आज की चुनौती</string>
     <string name="home_daily_done">आज की चुनौती जीत ली</string>
+    <string name="home_play">रखें</string>
+    <plurals name="home_daily_flips">
+        <item quantity="one">%1$d चुनौती बाद पलटेगा</item>
+        <item quantity="other">%1$d चुनौतियों बाद पलटेगा</item>
+    </plurals>
     <string name="upcoming">जल्द आ रहा है: %1$s (चुनौती %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d तारा</item>

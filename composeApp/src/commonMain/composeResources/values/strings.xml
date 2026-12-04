@@ -5,8 +5,12 @@
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le défi %1$d</string>
-    <string name="home_daily_locked">Défi du jour après %1$d défis</string>
     <string name="home_daily_done">Défi du jour gagné</string>
+    <string name="home_play">Poser</string>
+    <plurals name="home_daily_flips">
+        <item quantity="one">Se retourne dans %1$d défi</item>
+        <item quantity="other">Se retourne dans %1$d défis</item>
+    </plurals>
     <string name="upcoming">Bientôt : %1$s (défi %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>

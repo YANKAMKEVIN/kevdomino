@@ -12,9 +12,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * La palette est vérifiée, pas supposée : contraste des textes (WCAG), points lisibles sur l'ivoire,
- * nappes assez claires pour l'encre, et équipes qui restent distinctes entre elles et de la couleur
- * d'action pour les trois daltonismes (simulation de Machado, 2009).
+ * La palette est vérifiée, pas supposée : contraste des textes (WCAG) sur l'ivoire, l'ardoise, la table
+ * peinte et le dos rouge des tuiles, points lisibles sur l'ivoire, nappes assez claires pour l'encre, et
+ * équipes qui restent distinctes entre elles, de la couleur d'action et de la table verte pour les trois
+ * daltonismes (simulation de Machado, 2009).
  */
 class PaletteTest {
     private fun linear(c: Float): Double = if (c <= 0.04045f) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)
@@ -57,25 +58,66 @@ class PaletteTest {
         val pairs =
             listOf(
                 "encre sur papier" to (QuartierColors.Ink to QuartierColors.Paper),
-                "encre sur sable" to (QuartierColors.Ink to QuartierColors.Sand),
                 "encre sur sable fonce" to (QuartierColors.Ink to QuartierColors.SandDeep),
                 "encre sur jaune" to (QuartierColors.Ink to QuartierColors.Sun),
                 "encre douce sur papier" to (QuartierColors.InkSoft to QuartierColors.Paper),
-                "encre douce sur sable" to (QuartierColors.InkSoft to QuartierColors.Sand),
                 "encre douce sur sable fonce" to (QuartierColors.InkSoft to QuartierColors.SandDeep),
                 "blanc sur le bouton d'action" to (QuartierColors.White to QuartierColors.Action),
                 "blanc sur son contour de bouton" to (QuartierColors.White to QuartierColors.ActionDeep),
-                "blanc sur le voile" to (QuartierColors.White to Color(0xFF2A1608)),
+                "blanc sur le voile" to (QuartierColors.White to QuartierColors.Scrim.copy(alpha = 1f)),
+                "craie sur le voile" to (QuartierColors.Chalk to QuartierColors.Scrim.copy(alpha = 1f)),
                 "blanc sur la pastille d'alerte" to (QuartierColors.White to QuartierColors.Danger),
                 "blanc sur la bulle de bouderie" to (QuartierColors.White to QuartierColors.InkSoft),
                 "blanc sur le score de notre equipe" to (QuartierColors.White to QuartierColors.Us),
                 "blanc sur le score de l'autre equipe" to (QuartierColors.White to QuartierColors.Them),
                 "points sur l'ivoire" to (QuartierColors.Pip to QuartierColors.TileFace),
+                // La table du maquis.
+                "craie sur l'ardoise" to (QuartierColors.Chalk to QuartierColors.Slate),
+                "craie jaune sur l'ardoise" to (QuartierColors.ChalkYellow to QuartierColors.Slate),
+                "craie sur la table" to (QuartierColors.Chalk to QuartierColors.Table),
+                "craie sur la table sous la lampe" to (QuartierColors.Chalk to QuartierColors.TableLight),
+                "craie sur la table dans les coins" to (QuartierColors.Chalk to QuartierColors.TableDeep),
+                "craie jaune sur la table" to (QuartierColors.ChalkYellow to QuartierColors.Table),
+                "encre des tuiles sur l'ivoire" to (QuartierColors.TileInk to QuartierColors.Ivory),
+                "encre des tuiles sur l'ivoire ombre" to (QuartierColors.TileInk to QuartierColors.IvoryDeep),
+                "encre sur l'ivoire" to (QuartierColors.Ink to QuartierColors.Ivory),
+                "encre sur l'ivoire ombre" to (QuartierColors.Ink to QuartierColors.IvoryDeep),
+                "encre douce sur l'ivoire" to (QuartierColors.InkSoft to QuartierColors.Ivory),
+                "encre douce sur l'ivoire ombre" to (QuartierColors.InkSoft to QuartierColors.IvoryDeep),
+                "crayon sur l'ivoire" to (QuartierColors.Pencil to QuartierColors.Ivory),
+                "crayon sur l'ivoire ombre" to (QuartierColors.Pencil to QuartierColors.IvoryDeep),
+                "ivoire sur le dos rouge" to (QuartierColors.Ivory to QuartierColors.BackRed),
+                "ivoire sur la rayure sombre du dos" to (QuartierColors.Ivory to QuartierColors.BackRedDeep),
+                "creme sur le dos rouge" to (QuartierColors.BackText to QuartierColors.BackRed),
+                "creme sur la rayure sombre du dos" to (QuartierColors.BackText to QuartierColors.BackRedDeep),
+                "encre des tuiles sur l'outil jaune" to (QuartierColors.TileInk to QuartierColors.ChalkYellow),
             ) + CLOTHS.mapIndexed { i, cloth -> "encre sur la nappe $i" to (QuartierColors.Ink to cloth.base) } +
                 CLOTHS.mapIndexed { i, cloth -> "encre sur le motif de la nappe $i" to (QuartierColors.Ink to cloth.motif) }
         pairs.forEach { (name, colors) ->
             val ratio = contrast(colors.first, colors.second)
             assertTrue(ratio >= TEXT_CONTRAST, "$name : $ratio")
+        }
+    }
+
+    @Test
+    fun `les grands titres a la craie jaune se lisent jusque sous la lampe`() {
+        // « du quartier » et les titres des écrans : grand texte (WCAG : 3 pour 1 au moins).
+        val ratio = contrast(QuartierColors.ChalkYellow, QuartierColors.TableLight)
+        assertTrue(ratio >= LARGE_TEXT_CONTRAST, "craie jaune sous la lampe : $ratio")
+    }
+
+    @Test
+    fun `les signes sur l'ardoise et la table se voient`() {
+        val symbols =
+            listOf(
+                "cadre jaune d'un conseil sur la table" to (QuartierColors.ChalkYellow to QuartierColors.Table),
+                "icone d'alerte sur l'ardoise" to (QuartierColors.ChalkRed to QuartierColors.Slate),
+                "icone de conseil sur l'ardoise" to (QuartierColors.ChalkYellow to QuartierColors.Slate),
+                "tuile ivoire sur la table" to (QuartierColors.Ivory to QuartierColors.Table),
+            )
+        symbols.forEach { (name, colors) ->
+            val ratio = contrast(colors.first, colors.second)
+            assertTrue(ratio >= SYMBOL_CONTRAST, "$name : $ratio")
         }
     }
 
@@ -95,6 +137,9 @@ class PaletteTest {
             val us = lab(simulate(teamColor(0), matrix))
             val them = lab(simulate(teamColor(1), matrix))
             val action = lab(simulate(QuartierColors.Action, matrix))
+            val table = lab(simulate(QuartierColors.Table, matrix))
+            assertTrue(distance(us, table) >= MIN_DISTANCE, "$view : notre equipe se fond dans la table")
+            assertTrue(distance(them, table) >= MIN_DISTANCE, "$view : l'autre equipe se fond dans la table")
             assertTrue(distance(us, them) >= MIN_DISTANCE, "$view : les deux equipes se confondent")
             assertTrue(distance(us, action) >= MIN_DISTANCE, "$view : notre equipe trop proche de l'action")
             assertTrue(distance(them, action) >= MIN_DISTANCE, "$view : l'autre equipe trop proche de l'action")
@@ -104,6 +149,7 @@ class PaletteTest {
     private companion object {
         const val TEXT_CONTRAST = 4.5
         const val SYMBOL_CONTRAST = 3.0
+        const val LARGE_TEXT_CONTRAST = 3.0
 
         /** Écart de couleur (ΔE 1976) en dessous duquel deux teintes se confondent d'un coup d'œil. */
         const val MIN_DISTANCE = 12.0

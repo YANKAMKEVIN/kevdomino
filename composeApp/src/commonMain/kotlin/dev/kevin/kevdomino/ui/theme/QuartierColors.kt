@@ -3,13 +3,57 @@ package dev.kevin.kevdomino.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Palette du quartier : fond crème, encre brune, dominos en os ivoire posés sur une nappe de pagne.
- * Une seule couleur d'action, le bleu-vert des teintures du marché, que ni les équipes ni les nappes
- * n'utilisent. Les deux équipes (terre cuite et indigo) restent distinctes pour les trois daltonismes
- * (vérifié par les tests) et portent chacune leur symbole : le soleil pour nous, la lune pour eux.
+ * Palette de « la table du maquis » : une table peinte vert bouteille (plus claire sous la lampe, au
+ * centre), des tuiles en os ivoire à rivet de laiton, une ardoise à cadre de bois où l'on écrit à la
+ * craie (blanche pour dire, jaune pour souligner), et le dos rayé rouge d'une tuile retournée.
+ * Sur l'ivoire, l'encre brune des textes ; sur la table et l'ardoise, la craie. Les cartes de texte
+ * (réglages, carnet, fenêtres) sont de l'ivoire, comme les tuiles. La nappe de pagne reste celle du plateau.
+ * Une seule couleur d'action pour les commandes système (curseurs, interrupteurs, coches), le bleu-vert
+ * des teintures du marché, que ni les équipes ni les nappes n'utilisent. Les deux équipes (terre cuite
+ * et indigo) restent distinctes pour les trois daltonismes et de la table verte (vérifié par les tests)
+ * et portent chacune leur symbole : le soleil pour nous, la lune pour eux.
  */
 object QuartierColors {
-    val Sand = Color(0xFFFAF0DC)
+    /** La table peinte : son vert bouteille, plus clair au centre, plus sombre dans les coins. */
+    val Table = Color(0xFF0B4E3D)
+    val TableLight = Color(0xFF147A5F)
+    val TableDeep = Color(0xFF073528)
+
+    /** Le grain de la peinture (points clairs) et la vignette des coins. */
+    val TableGrain = Color(0x12FFFFFF)
+    val TableVignette = Color(0x66021A13)
+
+    /** L'ardoise, son cadre de bois, la craie blanche et la craie jaune. */
+    val Slate = Color(0xFF1E2623)
+    val SlateFrame = Color(0xFF8A5A2B)
+    val SlateFrameDeep = Color(0xFF5E3B19)
+    val Chalk = Color(0xFFF3F1E4)
+    val ChalkYellow = Color(0xFFF9D65C)
+    val ChalkFaint = Color(0x59F3F1E4)
+    val ChalkDust = Color(0x0FF3F1E4)
+
+    /** Alerte écrite à la craie rouge sur l'ardoise (cadre du bandeau quand un coup est refusé). */
+    val ChalkRed = Color(0xFFF07A62)
+
+    /** L'os ivoire des boutons-tuiles, sa tranche (la lèvre du relief) et l'encre noire des lettres. */
+    val Ivory = Color(0xFFFBF6E6)
+    val IvoryDeep = Color(0xFFEBE3CB)
+    val IvoryLip = Color(0xFFB9AE8E)
+    val TileInk = Color(0xFF141414)
+
+    /** Le crayon brun des petites mentions sur l'ivoire (« défi 3 » sous « Poser »). */
+    val Pencil = Color(0xFF7A4E22)
+
+    /** Le rivet de laiton du milieu des tuiles. */
+    val Brass = Color(0xFFF7DE8C)
+    val BrassDeep = Color(0xFFA9801F)
+
+    /** Le dos d'une tuile retournée : rayures rouges, sa tranche, et l'écriture crème dessus. */
+    val BackRed = Color(0xFFC2362B)
+    val BackRedDeep = Color(0xFFA8281F)
+    val BackRedLip = Color(0xFF6E160F)
+    val BackText = Color(0xFFFBE9B0)
+
     val SandDeep = Color(0xFFF1E0C0)
     val SandLine = Color(0xFFDCC498)
     val Paper = Color(0xFFFFFBF2)
@@ -24,7 +68,9 @@ object QuartierColors {
     val Danger = Color(0xFFA8281C)
     val White = Color(0xFFFFFFFF)
     val Shadow = Color(0x33301808)
-    val Scrim = Color(0xB82A1608)
+
+    /** Le voile des fenêtres : la table dans la pénombre. */
+    val Scrim = Color(0xC8031510)
 
     /** Le bois du bord de la table. */
     val Wood = Color(0xFF8C5A32)

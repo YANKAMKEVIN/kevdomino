@@ -27,7 +27,7 @@ object Dimens {
     val border = 2.dp
     val contentMaxWidth = 520.dp
     val menuMaxWidth = 320.dp
-    val cardRadius = 20.dp
+    val cardRadius = 12.dp
     val dialogRadius = 28.dp
     val topBar = 56.dp
     val toolBar = 80.dp
@@ -51,4 +51,39 @@ object Dimens {
     val portraitSmall = 52.dp
     val backSwatch = 54.dp
     val modeIcon = 60.dp
+
+    /** Boutons-tuiles (dominos couchés) : le principal, les modes, leur relief et leur rivet. */
+    val tileButton = 64.dp
+    val tileButtonMode = 52.dp
+    val tileCorner = 8.dp
+    val tileLip = 4.dp
+    val tileDrop = 8.dp
+    val tileDivider = 2.dp
+    val tileDividerInset = 6.dp
+    val rivet = 12.dp
+    val rivetSmall = 9.dp
+    val highlight = 3.dp
+    val stripe = 7.dp
+
+    /** Bouton à icône : une petite tuile carrée. */
+    val iconTileCorner = 10.dp
+
+    /** Ardoise : épaisseur du cadre de bois, coin, ombre portée. */
+    val slateFrame = 5.dp
+    val slateCorner = 4.dp
+    val slateDrop = 4.dp
+
+    /** Titre en tuiles : largeur maximale d'une tuile, écart entre deux tuiles. */
+    val titleTile = 46.dp
+    val titleTileGap = 4.dp
+
+    /** Bâtons de comptage à la craie : hauteur d'un bâton, épaisseur du trait. */
+    val tally = 18.dp
+    val tallyStroke = 2.dp
+
+    /** Grain de la peinture de la table : pas de la grille et rayon d'un point. */
+    val grain = 5.dp
+    val grainDot = 0.6.dp
+    val chalkIcon = 18.dp
+    val mascotHome = 132.dp
 }

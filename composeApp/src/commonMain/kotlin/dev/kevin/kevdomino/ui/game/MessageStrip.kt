@@ -1,7 +1,5 @@
 package dev.kevin.kevdomino.ui.game
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -9,13 +7,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -36,6 +32,7 @@ import dev.kevin.kevdomino.resources.status_turn
 import dev.kevin.kevdomino.resources.status_turn_same
 import dev.kevin.kevdomino.resources.upcoming
 import dev.kevin.kevdomino.ui.components.QuartierIcons
+import dev.kevin.kevdomino.ui.components.Slate
 import dev.kevin.kevdomino.ui.text.adviceText
 import dev.kevin.kevdomino.ui.text.label
 import dev.kevin.kevdomino.ui.text.refusalText
@@ -49,11 +46,12 @@ import dev.kevin.kevdomino.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 private enum class Tone(
-    val border: Color,
+    val frame: Color,
+    val ink: Color,
 ) {
-    INFO(QuartierColors.SandLine),
-    ADVICE(QuartierColors.Sun),
-    WARNING(QuartierColors.Danger),
+    INFO(QuartierColors.SlateFrame, QuartierColors.Chalk),
+    ADVICE(QuartierColors.ChalkYellow, QuartierColors.ChalkYellow),
+    WARNING(QuartierColors.BackRed, QuartierColors.ChalkRed),
 }
 
 private class Message(
@@ -63,9 +61,10 @@ private class Message(
 )
 
 /**
- * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
+ * Bandeau de conseil, une petite ardoise de hauteur fixe : une seule phrase à la craie à la fois, la plus utile sur le moment
  * (pourquoi le coup est refusé, l'indice demandé, la consigne du tutoriel, les bouts ouverts, qui
- * réfléchit, la nouveauté qui arrive). Le ton se lit aussi à l'icône, jamais à la seule couleur du cadre.
+ * réfléchit, la nouveauté qui arrive). Le cadre de bois se peint en jaune pour un conseil, en rouge pour
+ * une alerte ; le ton se lit aussi à l'icône, jamais à la seule couleur du cadre.
  */
 @Composable
 fun MessageStrip(
@@ -78,21 +77,19 @@ fun MessageStrip(
         contentAlignment = Alignment.Center,
     ) {
         if (message != null) {
-            Row(
+            Slate(
                 Modifier
-                    .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(QuartierColors.Paper)
-                    .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
-                    .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
                     .testTag("conseil")
                     .semantics { liveRegion = LiveRegionMode.Polite },
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                verticalAlignment = Alignment.CenterVertically,
+                frame = message.tone.frame,
+                compact = true,
             ) {
-                if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = QuartierColors.Ink, modifier = Modifier.size(Dimens.star))
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+                    if (message.icon != null) {
+                        Icon(message.icon, contentDescription = null, tint = message.tone.ink, modifier = Modifier.size(Dimens.chalkIcon))
+                    }
+                    Text(message.text, style = QuartierTheme.type.onTable, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                Text(message.text, style = QuartierTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

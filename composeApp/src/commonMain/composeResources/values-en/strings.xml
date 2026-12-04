@@ -4,8 +4,12 @@
 
     <!-- Accueil -->
     <string name="home_resume">Resume challenge %1$d</string>
-    <string name="home_daily_locked">Challenge of the day after %1$d challenges</string>
     <string name="home_daily_done">Challenge of the day won</string>
+    <string name="home_play">Lay down</string>
+    <plurals name="home_daily_flips">
+        <item quantity="one">Turns over in %1$d challenge</item>
+        <item quantity="other">Turns over in %1$d challenges</item>
+    </plurals>
     <string name="upcoming">Coming soon: %1$s (challenge %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d star</item>

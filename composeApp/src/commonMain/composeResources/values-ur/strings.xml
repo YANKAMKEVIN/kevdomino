@@ -4,8 +4,12 @@
 
     <!-- Accueil -->
     <string name="home_resume">چیلنج %1$d جاری رکھیں</string>
-    <string name="home_daily_locked">%1$d چیلنجوں کے بعد آج کا چیلنج</string>
     <string name="home_daily_done">آج کا چیلنج جیت لیا</string>
+    <string name="home_play">رکھیں</string>
+    <plurals name="home_daily_flips">
+        <item quantity="one">%1$d چیلنج بعد پلٹے گا</item>
+        <item quantity="other">%1$d چیلنج بعد پلٹے گا</item>
+    </plurals>
     <string name="upcoming">جلد آ رہا ہے: %1$s (چیلنج %2$d)</string>
     <plurals name="stars">
         <item quantity="one">%1$d ستارہ</item>
